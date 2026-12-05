@@ -1,0 +1,2550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitKids Quest — Aventura Mágica en Movimiento</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-core"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-converter"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tone@14.8.49/build/Tone.js"></script>
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.5/peerjs.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(180deg, #9be2ff 0%, #dcf4ff 32%, #fff8e6 68%, #d7f7d4 100%);
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-title {
+            font-family: 'Fredoka', sans-serif;
+        }
+        /* Estilo Toybox / Pixar 3D Card */
+        .pixar-card {
+            background: #ffffff;
+            border: 3px solid #e2e8f0;
+            border-bottom-width: 8px;
+            border-radius: 30px;
+            box-shadow: 0 14px 28px -10px rgba(30, 58, 138, 0.14), inset 0 3px 0 rgba(255, 255, 255, 0.9);
+        }
+        .pixar-card-warm {
+            background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+            border: 3px solid #fde68a;
+            border-bottom: 8px solid #f59e0b;
+            border-radius: 30px;
+            box-shadow: 0 16px 32px -12px rgba(245, 158, 11, 0.25);
+        }
+        /* Botones Chunky 3D */
+        .btn-3d {
+            position: relative;
+            transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.18), inset 0 3px 0 rgba(255, 255, 255, 0.45);
+        }
+        .btn-3d:hover {
+            filter: brightness(1.05);
+        }
+        .btn-3d:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+        }
+        .btn-green { background: linear-gradient(180deg, #34d399 0%, #059669 100%); border: 2px solid #047857; color: #ffffff; }
+        .btn-blue { background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%); border: 2px solid #0369a1; color: #ffffff; }
+        .btn-orange { background: linear-gradient(180deg, #fbbf24 0%, #ea580c 100%); border: 2px solid #c2410c; color: #ffffff; }
+        .btn-coral { background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%); border: 2px solid #be123c; color: #ffffff; }
+        .btn-cream { background: linear-gradient(180deg, #ffffff 0%, #fef3c7 100%); border: 2px solid #f59e0b; color: #92400e; }
+
+        #camCanvas {
+            transform: scaleX(-1);
+        }
+        @keyframes floatSoft {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .float-soft {
+            animation: floatSoft 3s ease-in-out infinite;
+        }
+        .custom-scroll::-webkit-scrollbar { width: 7px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 999px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #38bdf8; border-radius: 999px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-200 selection:text-slate-900">
+
+    <!-- Decorative Pixar-style Sky Clouds -->
+    <div class="fixed inset-x-0 top-0 h-56 pointer-events-none overflow-hidden z-0 opacity-75">
+        <svg viewBox="0 0 1200 200" class="w-full h-full" preserveAspectRatio="none">
+            <g fill="#ffffff" opacity="0.85">
+                <circle cx="120" cy="70" r="38"/><circle cx="155" cy="60" r="46"/><circle cx="195" cy="75" r="34"/>
+                <circle cx="620" cy="48" r="30"/><circle cx="655" cy="40" r="38"/><circle cx="690" cy="52" r="28"/>
+                <circle cx="1010" cy="82" r="42"/><circle cx="1055" cy="70" r="52"/><circle cx="1105" cy="86" r="36"/>
+            </g>
+        </svg>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="fixed top-20 right-4 z-[140] flex flex-col gap-2 pointer-events-none max-w-xs"></div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 px-4 md:px-6 py-3 bg-white/90 backdrop-blur-md border-b-4 border-sky-200 shadow-sm">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <!-- Custom 3D-style Mascot Badge -->
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-b from-amber-300 via-orange-400 to-rose-500 border-2 border-b-4 border-rose-700 flex items-center justify-center shadow-md float-soft">
+                    <svg viewBox="0 0 40 40" class="w-8 h-8">
+                        <circle cx="20" cy="20" r="15" fill="#fde047"/>
+                        <ellipse cx="15" cy="14" rx="4" ry="2.5" fill="#fffbeb" opacity="0.7"/>
+                        <circle cx="15" cy="19" r="2.6" fill="#1e293b"/><circle cx="14.2" cy="18" r="1" fill="#fff"/>
+                        <circle cx="25" cy="19" r="2.6" fill="#1e293b"/><circle cx="24.2" cy="18" r="1" fill="#fff"/>
+                        <path d="M14 25 Q20 30 26 25" stroke="#9a3412" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-xl md:text-2xl font-bold tracking-tight text-slate-900">FitKids <span class="text-sky-500">Quest</span></h1>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-amber-300 text-amber-950 border-2 border-amber-500 shadow-sm">AVENTURA</span>
+                    </div>
+                    <p class="text-xs text-slate-500 font-extrabold">¡Corre, salta, derrota monstruos y lidera el ranking!</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 flex-wrap">
+                <!-- Player Profile Pill -->
+                <button id="openProfileBtn" class="btn-3d btn-cream rounded-2xl px-3.5 py-1.5 text-xs font-black flex items-center gap-2">
+                    <span id="headerAvatar" class="text-xl">🦁</span>
+                    <span id="headerName" class="max-w-[90px] truncate">Explorador</span>
+                    <span class="text-amber-400">|</span>
+                    <span class="text-sky-700"><span id="headerPoints">0</span> pts</span>
+                    <span class="px-2 py-0.5 rounded-xl bg-amber-400 text-amber-950 text-[10px]">Nv.<span id="headerLevel">1</span></span>
+                </button>
+
+                <!-- Sound Toggle -->
+                <button id="soundToggleBtn" class="btn-3d btn-green px-3 py-2 rounded-2xl text-xs font-black flex items-center gap-1.5" title="Sonidos y Voz">
+                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                    <span id="soundLabel" class="hidden sm:inline">Sonido: ON</span>
+                </button>
+
+                <!-- Simulation Mode Toggle -->
+                <button id="toggleSimBtn" class="btn-3d btn-blue px-3.5 py-2 rounded-2xl text-xs font-black flex items-center gap-1.5">
+                    <i data-lucide="gamepad-2" class="w-4 h-4"></i>
+                    <span id="simBtnText">Simulación: OFF</span>
+                </button>
+
+                <!-- TV + Mobile PeerJS Link -->
+                <button id="openCastLinkBtn" class="btn-3d btn-cream px-3 py-2 rounded-2xl text-xs font-black flex items-center gap-1.5">
+                    <span>📺</span>
+                    <span id="castLinkBtnText">TV + Celular</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation Tabs -->
+    <nav class="relative z-10 max-w-6xl w-full mx-auto px-4 md:px-6 pt-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex bg-white p-1.5 rounded-2xl border-2 border-b-4 border-sky-200 shadow-sm gap-1.5">
+            <button id="navGamesBtn" class="px-4 py-2 rounded-xl text-xs md:text-sm font-black bg-sky-500 text-white shadow-sm transition flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                Minijuegos
+            </button>
+            <button id="navRankingBtn" class="px-4 py-2 rounded-xl text-xs md:text-sm font-black text-slate-600 hover:bg-sky-50 transition flex items-center gap-1.5">
+                <i data-lucide="trophy" class="w-4 h-4 text-amber-500"></i>
+                Ranking
+            </button>
+            <button id="navBadgesBtn" class="px-4 py-2 rounded-xl text-xs md:text-sm font-black text-slate-600 hover:bg-sky-50 transition flex items-center gap-1.5">
+                <i data-lucide="award" class="w-4 h-4 text-emerald-500"></i>
+                Medallas
+            </button>
+        </div>
+
+        <span id="modelStatus" class="px-3.5 py-1.5 rounded-full text-xs font-black bg-amber-100 text-amber-900 border-2 border-amber-300 shadow-sm">
+            Cargando Cámara IA...
+        </span>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto p-4 md:p-6">
+
+        <!-- SECTION 1: MINIGAMES HUB -->
+        <section id="viewGames" class="space-y-6">
+            <!-- Hero Banner Pixar Style -->
+            <div class="pixar-card-warm p-5 md:p-7 flex flex-col md:flex-row items-center justify-between gap-5">
+                <div class="flex flex-col gap-2">
+                    <span class="inline-flex items-center gap-1.5 self-start px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-300 to-yellow-300 border-2 border-amber-500 text-amber-950 text-xs font-black uppercase tracking-wide shadow-sm">
+                        🎬 ¡Tu Aventura Empieza Aquí!
+                    </span>
+                    <h2 class="text-2xl md:text-4xl font-bold text-slate-900 leading-tight">¡Muévete como un Héroe de Película!</h2>
+                    <p class="text-sm text-slate-600 font-bold max-w-xl">
+                        Elige un mundo para jugar con tu cámara detectando tus movimientos reales, o activa <strong>Simulación</strong> para jugar con botones y teclado.
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-4 bg-white px-5 py-3.5 rounded-3xl border-2 border-b-4 border-amber-300 shadow-sm shrink-0">
+                    <div class="text-center">
+                        <div class="text-[11px] font-black uppercase text-slate-400">Tu Puesto</div>
+                        <div id="heroRankPos" class="font-title text-3xl font-bold text-orange-500">#--</div>
+                    </div>
+                    <div class="w-0.5 h-10 bg-amber-100"></div>
+                    <div class="text-center">
+                        <div class="text-[11px] font-black uppercase text-slate-400">Estrellas</div>
+                        <div id="heroStars" class="font-title text-3xl font-bold text-sky-500">0 ⭐</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Minijames Grid with Handcrafted Pixar-style SVGs -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Card 1: Camino de Héroes -->
+                <article class="pixar-card p-5 flex flex-col justify-between gap-4 border-emerald-200 border-b-emerald-400 hover:-translate-y-1 transition-transform">
+                    <div class="flex flex-col gap-3">
+                        <div class="h-40 rounded-2xl overflow-hidden border-2 border-emerald-300 relative shadow-inner bg-gradient-to-b from-sky-300 via-sky-200 to-emerald-300">
+                            <svg viewBox="0 0 300 160" class="w-full h-full">
+                                <defs>
+                                    <radialGradient id="slimeGrad" cx="40%" cy="35%" r="65%">
+                                        <stop offset="0%" stop-color="#86efac"/>
+                                        <stop offset="55%" stop-color="#22c55e"/>
+                                        <stop offset="100%" stop-color="#15803d"/>
+                                    </radialGradient>
+                                    <radialGradient id="heroBody" cx="35%" cy="30%" r="70%">
+                                        <stop offset="0%" stop-color="#fde047"/>
+                                        <stop offset="100%" stop-color="#ea580c"/>
+                                    </radialGradient>
+                                </defs>
+                                <!-- Hills & Path -->
+                                <path d="M0 115 Q80 80 160 110 T300 105 L300 160 L0 160 Z" fill="#4ade80"/>
+                                <path d="M0 130 Q150 110 300 132 L300 160 L0 160 Z" fill="#fde68a"/>
+                                <!-- Shadows -->
+                                <ellipse cx="82" cy="142" rx="28" ry="7" fill="#000" opacity="0.18"/>
+                                <ellipse cx="218" cy="140" rx="34" ry="8" fill="#000" opacity="0.18"/>
+                                <!-- Cute Hero Sphere Character -->
+                                <path d="M58 105 Q40 120 48 135 L68 125 Z" fill="#ef4444"/>
+                                <circle cx="82" cy="108" r="26" fill="url(#heroBody)" stroke="#9a3412" stroke-width="2.5"/>
+                                <ellipse cx="74" cy="94" rx="9" ry="5" fill="#fff" opacity="0.45"/>
+                                <circle cx="75" cy="106" r="4.5" fill="#1e293b"/><circle cx="73.5" cy="104.5" r="1.6" fill="#fff"/>
+                                <circle cx="91" cy="106" r="4.5" fill="#1e293b"/><circle cx="89.5" cy="104.5" r="1.6" fill="#fff"/>
+                                <path d="M77 116 Q83 122 90 116" stroke="#7c2d12" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                <!-- Energy Bolt -->
+                                <path d="M122 104 L145 96 L138 106 L160 102 L135 114 L142 106 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+                                <!-- Cute Pixar Slime Monster -->
+                                <path d="M185 135 Q185 82 218 82 Q252 82 252 135 Z" fill="url(#slimeGrad)" stroke="#166534" stroke-width="2.5"/>
+                                <ellipse cx="206" cy="96" rx="10" ry="5" fill="#fff" opacity="0.5"/>
+                                <circle cx="206" cy="112" r="6" fill="#fff"/><circle cx="205" cy="112" r="3.2" fill="#0f172a"/><circle cx="204" cy="110.5" r="1.2" fill="#fff"/>
+                                <circle cx="228" cy="112" r="6" fill="#fff"/><circle cx="227" cy="112" r="3.2" fill="#0f172a"/><circle cx="226" cy="110.5" r="1.2" fill="#fff"/>
+                                <path d="M210 124 Q218 129 226 124" stroke="#14532d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                            </svg>
+                            <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-amber-300 border-2 border-amber-500 text-amber-950 text-[10px] font-black uppercase shadow-sm">¡Aventura!</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">1. Camino de Héroes</h3>
+                            <p class="text-xs text-slate-600 font-bold mt-1 leading-relaxed">
+                                ¡Corre por el sendero mágico! Cuando un monstruo bloquee el paso, derrótalo haciendo <strong>Sentadillas</strong>, <strong>Jumping Jacks</strong> o <strong>Brazos Arriba</strong>.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 text-[11px] font-extrabold">
+                            <span class="px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-200">🏃 Correr en el lugar</span>
+                            <span class="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-900 border border-amber-200">⚔️ 4 Jefes</span>
+                        </div>
+                    </div>
+                    <button data-game="runner" class="launch-game-btn btn-3d btn-green w-full py-3.5 rounded-2xl font-title text-base font-bold flex items-center justify-center gap-2">
+                        <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                        ¡A Correr!
+                    </button>
+                </article>
+
+                <!-- Card 2: Lluvia de Estrellas -->
+                <article class="pixar-card p-5 flex flex-col justify-between gap-4 border-sky-200 border-b-sky-400 hover:-translate-y-1 transition-transform">
+                    <div class="flex flex-col gap-3">
+                        <div class="h-40 rounded-2xl overflow-hidden border-2 border-indigo-300 relative shadow-inner bg-gradient-to-b from-indigo-900 via-blue-800 to-sky-500">
+                            <svg viewBox="0 0 300 160" class="w-full h-full">
+                                <defs>
+                                    <radialGradient id="star3d" cx="35%" cy="30%" r="70%">
+                                        <stop offset="0%" stop-color="#fef08a"/>
+                                        <stop offset="65%" stop-color="#facc15"/>
+                                        <stop offset="100%" stop-color="#d97706"/>
+                                    </radialGradient>
+                                </defs>
+                                <!-- Twinkles -->
+                                <circle cx="40" cy="30" r="2.5" fill="#fff" opacity="0.7"/>
+                                <circle cx="250" cy="40" r="3" fill="#fff" opacity="0.8"/>
+                                <circle cx="150" cy="22" r="2" fill="#fff" opacity="0.6"/>
+                                <!-- Big Pixar Star -->
+                                <g transform="translate(115, 22)">
+                                    <polygon points="35,2 44,24 68,26 50,42 55,65 35,53 15,65 20,42 2,26 26,24" fill="url(#star3d)" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/>
+                                    <circle cx="28" cy="34" r="3.2" fill="#1e293b"/><circle cx="27" cy="32.8" r="1.2" fill="#fff"/>
+                                    <circle cx="42" cy="34" r="3.2" fill="#1e293b"/><circle cx="41" cy="32.8" r="1.2" fill="#fff"/>
+                                    <path d="M31 42 Q35 46 39 42" stroke="#92400e" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                </g>
+                                <!-- Gem -->
+                                <polygon points="225,52 242,68 225,90 208,68" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2"/>
+                                <!-- Basket -->
+                                <rect x="102" y="124" width="96" height="20" rx="10" fill="#fbbf24" stroke="#b45309" stroke-width="2.5"/>
+                                <ellipse cx="150" cy="129" rx="34" ry="3" fill="#fef3c7" opacity="0.7"/>
+                            </svg>
+                            <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-sky-300 border-2 border-sky-500 text-sky-950 text-[10px] font-black uppercase shadow-sm">Reflejos</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">2. Lluvia de Estrellas</h3>
+                            <p class="text-xs text-slate-600 font-bold mt-1 leading-relaxed">
+                                ¡Mueve tus manos o inclínate a los lados para atrapar estrellas y gemas brillantes, pero esquiva las rocas espaciales!
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 text-[11px] font-extrabold">
+                            <span class="px-2.5 py-1 rounded-xl bg-sky-100 text-sky-800 border border-sky-200">🙌 Manos / Lateral</span>
+                            <span class="px-2.5 py-1 rounded-xl bg-indigo-100 text-indigo-800 border border-indigo-200">⏱️ 45 segundos</span>
+                        </div>
+                    </div>
+                    <button data-game="stars" class="launch-game-btn btn-3d btn-blue w-full py-3.5 rounded-2xl font-title text-base font-bold flex items-center justify-center gap-2">
+                        <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                        ¡Atrapar Estrellas!
+                    </button>
+                </article>
+
+                <!-- Card 3: Cohete Turbo -->
+                <article class="pixar-card p-5 flex flex-col justify-between gap-4 border-orange-200 border-b-orange-400 hover:-translate-y-1 transition-transform">
+                    <div class="flex flex-col gap-3">
+                        <div class="h-40 rounded-2xl overflow-hidden border-2 border-orange-300 relative shadow-inner bg-gradient-to-b from-slate-900 via-purple-900 to-rose-700">
+                            <svg viewBox="0 0 300 160" class="w-full h-full">
+                                <!-- Moon -->
+                                <circle cx="242" cy="40" r="24" fill="#fef08a" stroke="#eab308" stroke-width="2"/>
+                                <circle cx="234" cy="34" r="4" fill="#fde047"/><circle cx="250" cy="46" r="5" fill="#fde047"/>
+                                <!-- Rocket Flame -->
+                                <path d="M136 112 Q150 155 164 112 Z" fill="#fb923c"/>
+                                <path d="M142 112 Q150 140 158 112 Z" fill="#fef08a"/>
+                                <!-- Rocket Body Toy Story style -->
+                                <path d="M126 105 L112 122 L132 114 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+                                <path d="M174 105 L188 122 L168 114 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+                                <path d="M150 25 Q178 60 172 114 L128 114 Q122 60 150 25 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5"/>
+                                <path d="M150 25 Q164 42 167 56 L133 56 Q136 42 150 25 Z" fill="#ef4444"/>
+                                <circle cx="150" cy="78" r="13" fill="#38bdf8" stroke="#0284c7" stroke-width="3"/>
+                                <ellipse cx="146" cy="74" rx="4" ry="2.5" fill="#fff" opacity="0.8"/>
+                            </svg>
+                            <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-rose-300 border-2 border-rose-500 text-rose-950 text-[10px] font-black uppercase shadow-sm">Espacial</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">3. Cohete Turbo</h3>
+                            <p class="text-xs text-slate-600 font-bold mt-1 leading-relaxed">
+                                ¡Carga el tanque haciendo los ejercicios que pide el capitán! Llega a la Luna antes de que se acabe el tiempo.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 text-[11px] font-extrabold">
+                            <span class="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-900 border border-amber-200">⚡ Combo rápido</span>
+                            <span class="px-2.5 py-1 rounded-xl bg-rose-100 text-rose-800 border border-rose-200">🌕 Meta Lunar</span>
+                        </div>
+                    </div>
+                    <button data-game="rocket" class="launch-game-btn btn-3d btn-orange w-full py-3.5 rounded-2xl font-title text-base font-bold flex items-center justify-center gap-2">
+                        <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                        ¡Despegar!
+                    </button>
+                </article>
+
+                <!-- Card 4: Penales RA -->
+                <article class="pixar-card p-5 flex flex-col justify-between gap-4 border-lime-300 border-b-emerald-500 hover:-translate-y-1 transition-transform">
+                    <div class="flex flex-col gap-3">
+                        <div class="h-40 rounded-2xl overflow-hidden border-2 border-emerald-300 relative shadow-inner bg-gradient-to-b from-sky-300 via-emerald-400 to-green-600">
+                            <svg viewBox="0 0 300 160" class="w-full h-full">
+                                <rect x="65" y="20" width="170" height="72" fill="rgba(255,255,255,0.2)" stroke="#ffffff" stroke-width="5" rx="4"/>
+                                <path d="M95 20 L95 92 M125 20 L125 92 M155 20 L155 92 M185 20 L185 92 M215 20 L215 92 M65 44 L235 44 M65 68 L235 68" stroke="#fff" stroke-width="1.5" opacity="0.5"/>
+                                <circle cx="150" cy="64" r="18" fill="#fb923c" stroke="#9a3412" stroke-width="2.5"/>
+                                <circle cx="144" cy="61" r="3" fill="#1e293b"/><circle cx="156" cy="61" r="3" fill="#1e293b"/>
+                                <path d="M144 70 Q150 74 156 70" stroke="#7c2d12" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                <circle cx="122" cy="68" r="9" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+                                <circle cx="178" cy="68" r="9" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+                                <ellipse cx="150" cy="144" rx="22" ry="5" fill="#000" opacity="0.22"/>
+                                <circle cx="150" cy="124" r="19" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+                                <polygon points="150,115 157,121 154,130 146,130 143,121" fill="#1e293b"/>
+                            </svg>
+                            <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-lime-300 border-2 border-emerald-600 text-emerald-950 text-[10px] font-black uppercase shadow-sm">¡Nuevo RA!</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">4. Penales RA</h3>
+                            <p class="text-xs text-slate-600 font-bold mt-1 leading-relaxed">
+                                ¡Pantalla dividida! Arriba te ves pateando una pelota de Realidad Aumentada, y abajo ves tu tiro contra el arquero.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 text-[11px] font-extrabold">
+                            <span class="px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-200">⚽ Patear en cámara</span>
+                            <span class="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-900 border border-amber-200">🥅 5 Penales</span>
+                        </div>
+                    </div>
+                    <button data-game="penalty" class="launch-game-btn btn-3d btn-green w-full py-3.5 rounded-2xl font-title text-base font-bold flex items-center justify-center gap-2">
+                        <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                        ¡Patear Penales!
+                    </button>
+                </article>
+            </div>
+
+            <!-- Quick Ranking Preview + Recent Matches -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-7 pixar-card p-5 flex flex-col gap-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                            <span>🏆</span> Top 5 del Ranking
+                        </h3>
+                        <button id="seeFullRankingBtn" class="text-xs font-black text-sky-600 hover:underline">Ver ranking completo →</button>
+                    </div>
+                    <div id="miniRankingList" class="space-y-2"></div>
+                </div>
+
+                <div class="lg:col-span-5 pixar-card p-5 flex flex-col gap-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                            <span>📜</span> Últimas Partidas
+                        </h3>
+                        <button id="clearHistoryBtn" class="text-xs font-black text-rose-500 hover:underline">Limpiar</button>
+                    </div>
+                    <div id="recentGamesList" class="space-y-2 max-h-56 overflow-y-auto custom-scroll pr-1 text-xs">
+                        <p class="text-slate-400 text-center py-6 font-bold">¡Juega tu primer minijuego para sumar puntos!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: FULL RANKING -->
+        <section id="viewRanking" class="hidden space-y-5">
+            <div class="pixar-card p-5 md:p-7 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2">🏆 Tabla de Posiciones</h2>
+                        <p class="text-xs text-slate-500 font-bold">¡Suma puntos en cualquier minijuego para subir al podio!</p>
+                    </div>
+                    <button id="editProfileFromRankBtn" class="btn-3d btn-cream px-4 py-2 rounded-2xl text-xs font-black">
+                        Cambiar Nombre / Avatar
+                    </button>
+                </div>
+
+                <!-- Podium Top 3 -->
+                <div id="podiumContainer" class="grid grid-cols-3 gap-3 pt-4"></div>
+
+                <!-- Full Leaderboard Table -->
+                <div id="fullRankingList" class="space-y-2.5 pt-2"></div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: BADGES / MEDALS -->
+        <section id="viewBadges" class="hidden space-y-5">
+            <div class="pixar-card p-5 md:p-7 space-y-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2">🎖️ Tus Medallas de Héroe</h2>
+                    <p class="text-xs text-slate-500 font-bold">Completa misiones en los minijuegos para desbloquear todas las medallas.</p>
+                </div>
+                <div id="badgesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- TUTORIAL MODAL (BEFORE STARTING EACH GAME) -->
+    <div id="tutorialModal" class="hidden fixed inset-0 z-[105] bg-slate-900/65 backdrop-blur-sm overflow-y-auto p-4">
+        <div class="min-h-full flex items-center justify-center">
+            <div class="pixar-card-warm max-w-lg w-full p-6 space-y-5">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span id="tutEmoji" class="text-4xl">🏃‍♂️</span>
+                        <div>
+                            <span class="text-[11px] font-black uppercase tracking-wider text-orange-600">¿Cómo se juega?</span>
+                            <h3 id="tutTitle" class="text-2xl font-bold text-slate-900">Camino de Héroes</h3>
+                        </div>
+                    </div>
+                    <button id="closeTutorialBtn" class="p-2 rounded-2xl bg-white border-2 border-slate-200 text-slate-500 hover:text-slate-900">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Mode indicator -->
+                <div id="tutModeBadge" class="px-4 py-2.5 rounded-2xl bg-sky-50 border-2 border-sky-200 text-xs font-extrabold text-sky-900 flex items-center gap-2">
+                    <span>📷</span>
+                    <span id="tutModeText">Modo Cámara IA: ¡Ponte frente a la cámara con espacio para moverte!</span>
+                </div>
+
+                <!-- 3 Simple Steps -->
+                <div id="tutStepsList" class="space-y-2.5"></div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                    <button id="confirmStartGameBtn" class="btn-3d btn-green flex-1 py-3.5 rounded-2xl font-title text-lg font-bold flex items-center justify-center gap-2">
+                        <i data-lucide="play" class="w-5 h-5 fill-current"></i>
+                        ¡Entendido, a Jugar!
+                    </button>
+                    <button id="cancelTutorialBtn" class="btn-3d btn-cream px-5 py-3.5 rounded-2xl font-title text-base font-bold">
+                        Volver
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROFILE MODAL -->
+    <div id="profileModal" class="hidden fixed inset-0 z-[110] bg-slate-900/65 backdrop-blur-sm overflow-y-auto p-4">
+        <div class="min-h-full flex items-center justify-center">
+            <div class="pixar-card max-w-md w-full p-6 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xl font-bold text-slate-900">Tu Perfil de Héroe</h3>
+                    <button id="closeProfileBtn" class="p-1.5 rounded-xl bg-slate-100 text-slate-500 hover:text-slate-900">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                    <label for="playerNameInput" class="text-xs font-black uppercase text-slate-500">Tu Nombre o Apodo</label>
+                    <input id="playerNameInput" type="text" maxlength="16" placeholder="Ej: Súper Leo" class="bg-white border-2 border-sky-300 rounded-2xl px-4 py-2.5 text-sm font-bold text-slate-800 focus:border-sky-500 outline-none">
+                </div>
+                <div class="flex flex-col gap-2">
+                    <span class="text-xs font-black uppercase text-slate-500">Elige tu Avatar</span>
+                    <div id="avatarPicker" class="grid grid-cols-6 gap-2"></div>
+                </div>
+                <button id="saveProfileBtn" class="btn-3d btn-blue w-full py-3 rounded-2xl font-title text-base font-bold">
+                    Guardar Perfil
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FULLSCREEN GAMEPLAY ARENA -->
+    <div id="gameArena" class="hidden fixed inset-0 z-[90] bg-slate-950">
+        <div class="w-full h-full flex flex-col">
+            <!-- Top HUD -->
+            <div class="shrink-0 bg-white border-b-4 border-sky-300 px-3 md:px-5 py-2.5 flex items-center justify-between gap-2 z-30">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span id="arenaAvatar" class="text-2xl">🦁</span>
+                    <div class="min-w-0">
+                        <h2 id="arenaGameTitle" class="text-sm md:text-lg font-bold text-slate-900 truncate">Camino de Héroes</h2>
+                        <p id="arenaInstruction" class="text-[11px] font-extrabold text-emerald-600 truncate">¡Corre en el lugar para avanzar!</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 md:gap-3 shrink-0">
+                    <div class="px-3 py-1 rounded-2xl bg-amber-100 border-2 border-amber-400 text-amber-950 font-black text-xs md:text-sm">
+                        ⭐ <span id="arenaScore">0</span> pts
+                    </div>
+                    <div id="arenaTimerBadge" class="px-3 py-1 rounded-2xl bg-sky-100 border-2 border-sky-400 text-sky-950 font-black text-xs md:text-sm">
+                        ⏱️ <span id="arenaTimer">--</span>
+                    </div>
+                    <button id="exitArenaBtn" class="btn-3d btn-coral px-3.5 py-1.5 rounded-xl font-black text-xs">
+                        Salir
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Game Viewport -->
+            <div class="flex-1 relative overflow-hidden bg-slate-900 flex items-center justify-center">
+                <canvas id="gameCanvas" class="w-full h-full block"></canvas>
+
+                <!-- Camera PiP Mirror (Top-Right) -->
+                <div id="camPipBox" class="absolute top-3 right-3 w-36 h-28 sm:w-48 sm:h-36 rounded-2xl overflow-hidden border-4 border-white shadow-2xl bg-slate-950 z-20 flex items-center justify-center">
+                    <video id="video" class="hidden" playsinline muted></video>
+                    <canvas id="camCanvas" class="w-full h-full object-cover"></canvas>
+                    <span id="camStatusTag" class="absolute bottom-1 left-1 right-1 text-center text-[9px] font-black px-1.5 py-0.5 rounded-md bg-slate-900/80 text-white">
+                        Cámara IA
+                    </span>
+                </div>
+
+                <!-- Action Prompt Overlay (Top-Left) -->
+                <div id="arenaBanner" class="hidden absolute top-3 left-3 max-w-[55%] bg-white border-3 border-b-6 border-amber-400 rounded-3xl px-4 py-3 shadow-2xl z-20">
+                    <div id="arenaBannerTitle" class="text-xs font-black uppercase text-rose-600">¡ENEMIGO EN EL CAMINO!</div>
+                    <div id="arenaBannerDesc" class="font-title text-base md:text-lg font-bold text-slate-900">Haz 4 Sentadillas (0/4)</div>
+                </div>
+
+                <!-- Pose Calibration & Countdown Overlay -->
+                <div id="prepOverlay" class="hidden absolute inset-0 z-40 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+                    <div class="pixar-card-warm max-w-md w-full p-6 text-center space-y-4">
+                        <div id="prepIcon" class="text-5xl float-soft">👀</div>
+                        <h3 id="prepTitle" class="font-title text-2xl font-bold text-slate-900">Buscando tu posición...</h3>
+                        <p id="prepDesc" class="text-sm font-bold text-slate-600">Ubícate frente a la cámara para que veamos todo tu cuerpo.</p>
+                        <div id="prepCountdownNum" class="hidden font-title text-7xl font-bold text-orange-500">3</div>
+                        <button id="simReadyPoseBtn" class="hidden btn-3d btn-green w-full py-3 rounded-2xl font-title text-base font-bold">
+                            ✅ ¡Estoy en Posición! (Iniciar Cuenta)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Simulation / Touch Controls Bar (Bottom) -->
+                <div id="arenaControls" class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-center gap-2 z-30">
+                    <div id="simRunnerBtns" class="hidden flex-wrap items-center justify-center gap-2 bg-white/95 p-2 rounded-2xl border-2 border-b-4 border-emerald-400 shadow-xl">
+                        <button id="simRunBtn" class="btn-3d btn-green px-4 py-2 rounded-xl font-black text-xs">
+                            🏃 Correr (+Paso)
+                        </button>
+                        <button id="simExerciseBtn" class="btn-3d btn-orange px-4 py-2 rounded-xl font-black text-xs">
+                            ⚡ Hacer Ejercicio (+1 Rep)
+                        </button>
+                        <label class="flex items-center gap-1.5 px-2 text-xs font-black text-slate-700 cursor-pointer">
+                            <input id="simAutoCheck" type="checkbox" class="rounded text-emerald-500">
+                            Auto-Jugar
+                        </label>
+                    </div>
+
+                    <div id="simStarsBtns" class="hidden items-center justify-center gap-3 bg-white/95 p-2 rounded-2xl border-2 border-b-4 border-sky-400 shadow-xl">
+                        <button id="simLeftBtn" class="btn-3d btn-blue px-5 py-2.5 rounded-xl font-black text-sm">
+                            ⬅️ Izquierda
+                        </button>
+                        <button id="simRightBtn" class="btn-3d btn-blue px-5 py-2.5 rounded-xl font-black text-sm">
+                            Derecha ➡️
+                        </button>
+                    </div>
+
+                    <div id="simRocketBtns" class="hidden items-center justify-center gap-2 bg-white/95 p-2 rounded-2xl border-2 border-b-4 border-orange-400 shadow-xl">
+                        <button id="simRocketRepBtn" class="btn-3d btn-orange px-5 py-2.5 rounded-xl font-black text-sm">
+                            🚀 ¡Impulso! (+1 Rep)
+                        </button>
+                    </div>
+
+                    <div id="simPenaltyBtns" class="hidden flex-wrap items-center justify-center gap-2 bg-white/95 p-2 rounded-2xl border-2 border-b-4 border-emerald-400 shadow-xl">
+                        <button id="simKickLeftBtn" class="btn-3d btn-green px-3.5 py-2 rounded-xl font-black text-xs">⚽ Patear Izquierda</button>
+                        <button id="simKickCenterBtn" class="btn-3d btn-orange px-3.5 py-2 rounded-xl font-black text-xs">⚽ Patear Centro</button>
+                        <button id="simKickRightBtn" class="btn-3d btn-blue px-3.5 py-2 rounded-xl font-black text-xs">⚽ Patear Derecha</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GAME OVER / VICTORY MODAL -->
+    <div id="resultModal" class="hidden fixed inset-0 z-[120] bg-slate-900/70 backdrop-blur-md overflow-y-auto p-4">
+        <div class="min-h-full flex items-center justify-center">
+            <div class="pixar-card-warm max-w-md w-full p-6 flex flex-col items-center text-center gap-4">
+                <div id="resultEmoji" class="text-6xl float-soft">🏆</div>
+                <div>
+                    <h3 id="resultTitle" class="text-2xl font-bold text-slate-900">¡Misión Cumplida!</h3>
+                    <p id="resultSubtitle" class="text-sm text-slate-600 font-bold mt-1">¡Estuviste increíble!</p>
+                </div>
+                <div class="w-full grid grid-cols-2 gap-3">
+                    <div class="bg-white border-2 border-amber-300 rounded-2xl p-3 shadow-sm">
+                        <div class="text-[10px] font-black uppercase text-amber-700">Puntos Ganados</div>
+                        <div id="resultPoints" class="font-title text-3xl font-bold text-orange-500">+0</div>
+                    </div>
+                    <div class="bg-white border-2 border-sky-300 rounded-2xl p-3 shadow-sm">
+                        <div class="text-[10px] font-black uppercase text-sky-700">Tu Puesto</div>
+                        <div id="resultRank" class="font-title text-3xl font-bold text-sky-600">#1</div>
+                    </div>
+                </div>
+                <div id="resultNewBadge" class="hidden w-full bg-emerald-100 border-2 border-emerald-400 rounded-2xl p-3 text-xs font-black text-emerald-900">
+                    🎖️ ¡Nueva medalla desbloqueada!
+                </div>
+                <div class="w-full flex gap-3">
+                    <button id="playAgainBtn" class="btn-3d btn-green flex-1 py-3 rounded-2xl font-title text-base font-bold">
+                        Jugar Otra Vez
+                    </button>
+                    <button id="closeResultBtn" class="btn-3d btn-blue flex-1 py-3 rounded-2xl font-title text-base font-bold">
+                        Ver Ranking
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TV + MOBILE PEERJS MODAL -->
+    <div id="castLinkModal" class="hidden fixed inset-0 z-[115] bg-slate-900/65 backdrop-blur-sm overflow-y-auto p-4">
+        <div class="min-h-full flex items-center justify-center">
+            <div class="pixar-card max-w-lg w-full p-6 space-y-5">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-3xl">📺</span>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">Jugar en Android TV + Celular</h3>
+                            <p class="text-xs font-bold text-slate-500">Conexión directa por Wi-Fi (PeerJS WebRTC)</p>
+                        </div>
+                    </div>
+                    <button id="closeCastLinkBtn" class="p-1.5 rounded-xl bg-slate-100 text-slate-500 hover:text-slate-900">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Option A: TV Receiver -->
+                    <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-4 flex flex-col justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="text-sm font-black text-sky-900">1. Estoy en la TV</div>
+                            <p class="text-xs font-bold text-slate-600">Genera un código para recibir los movimientos desde tu celular.</p>
+                        </div>
+                        <div id="tvCodeBox" class="hidden bg-white border-2 border-sky-400 rounded-xl p-2.5 text-center">
+                            <div class="text-[10px] font-black uppercase text-slate-400">Código de Sala</div>
+                            <div id="tvCodeDisplay" class="font-title text-3xl font-bold tracking-widest text-sky-600">----</div>
+                            <div id="tvConnStatus" class="text-[11px] font-extrabold text-amber-600 mt-1">Esperando celular...</div>
+                        </div>
+                        <button id="startTvModeBtn" class="btn-3d btn-blue w-full py-2.5 rounded-xl font-title text-sm font-bold">
+                            📺 Activar Modo TV
+                        </button>
+                    </div>
+
+                    <!-- Option B: Mobile Camera Sender -->
+                    <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 flex flex-col justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="text-sm font-black text-emerald-900">2. Estoy en el Celular</div>
+                            <p class="text-xs font-bold text-slate-600">Usa la cámara de tu móvil para controlar el juego en la TV.</p>
+                        </div>
+                        <input id="remoteCodeInput" type="text" maxlength="4" inputmode="numeric" placeholder="Código (ej: 4829)" class="w-full bg-white border-2 border-emerald-300 rounded-xl px-3 py-2 text-center font-title text-lg font-bold tracking-widest text-slate-800 outline-none focus:border-emerald-500">
+                        <button id="connectMobileBtn" class="btn-3d btn-green w-full py-2.5 rounded-xl font-title text-sm font-bold">
+                            📱 Conectar Cámara
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- REMOTE MOBILE CAMERA FULLSCREEN OVERLAY -->
+    <div id="remoteCamOverlay" class="hidden fixed inset-0 z-[130] bg-slate-950">
+        <div class="w-full h-full flex flex-col">
+            <div class="shrink-0 bg-white border-b-4 border-emerald-300 px-4 py-2.5 flex items-center justify-between gap-2">
+                <div>
+                    <h3 class="font-title text-base font-bold text-slate-900">📱 Cámara Remota → TV</h3>
+                    <p id="remoteSyncLabel" class="text-xs font-extrabold text-emerald-600">Conectado. Esperando juego en la TV...</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="flipRemoteCamBtn" class="btn-3d btn-blue px-3 py-1.5 rounded-xl text-xs font-black">🔄 Girar</button>
+                    <button id="disconnectRemoteBtn" class="btn-3d btn-coral px-3 py-1.5 rounded-xl text-xs font-black">Salir</button>
+                </div>
+            </div>
+            <div class="flex-1 relative bg-slate-900 flex items-center justify-center overflow-hidden">
+                <video id="remoteVideo" class="hidden" playsinline muted></video>
+                <canvas id="remoteCamCanvas" class="w-full h-full object-cover" style="transform: scaleX(-1);"></canvas>
+                <div class="absolute bottom-4 left-4 right-4 flex flex-wrap justify-center gap-2">
+                    <button id="remoteSendReadyBtn" class="btn-3d btn-orange px-4 py-2 rounded-xl text-xs font-black">✅ Listo</button>
+                    <button id="remoteSendStepBtn" class="btn-3d btn-green px-4 py-2 rounded-xl text-xs font-black">🏃 +Paso</button>
+                    <button id="remoteSendRepBtn" class="btn-3d btn-blue px-4 py-2 rounded-xl text-xs font-black">⚡ +Rep</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================
+        // CONSTANTS & TUTORIAL DATA
+        // =========================
+        const AVATARS = ['🦁', '🦊', '🦄', '🦖', '🤖', '🚀', '🐼', '🐸', '🐯', '🦸', '🐱', '🐬'];
+
+        const NPC_RANKING = [
+            { id: 'npc_1', name: 'Sofi', avatar: '🚀', points: 2450 },
+            { id: 'npc_2', name: 'Mateo', avatar: '🦖', points: 1850 },
+            { id: 'npc_3', name: 'Valen', avatar: '🦄', points: 1320 },
+            { id: 'npc_4', name: 'Tomi', avatar: '🤖', points: 890 },
+            { id: 'npc_5', name: 'Luli', avatar: '🦊', points: 480 }
+        ];
+
+        const BADGES = [
+            { id: 'first_game', icon: '🌟', name: 'Primer Paso', desc: 'Completa tu primer minijuego.' },
+            { id: 'monster_slayer', icon: '⚔️', name: 'Caza Monstruos', desc: 'Derrota 3 enemigos en Camino de Héroes.' },
+            { id: 'star_catcher', icon: '🌠', name: 'Cazador Estelar', desc: 'Consigue 250+ pts en Lluvia de Estrellas.' },
+            { id: 'rocket_moon', icon: '🚀', name: 'Viajero Lunar', desc: 'Alcanza la Luna en Cohete Turbo.' },
+            { id: 'top_three', icon: '🏆', name: 'Podio Campeón', desc: 'Llega al Top 3 del Ranking.' },
+            { id: 'points_1500', icon: '💎', name: 'Súper Atleta', desc: 'Acumula 1.500 puntos totales.' }
+        ];
+
+        const ENEMIES = [
+            { name: 'Slime Saltarín', color: '#22c55e', dark: '#15803d', exercise: 'jumping_jack', exLabel: 'Jumping Jacks', goal: 4 },
+            { name: 'Gólem de Roca', color: '#94a3b8', dark: '#475569', exercise: 'squat', exLabel: 'Sentadillas', goal: 4 },
+            { name: 'Murciélago Travieso', color: '#a855f7', dark: '#6b21a8', exercise: 'arms_up', exLabel: 'Brazos Arriba', goal: 5 },
+            { name: 'Dragón Chispa', color: '#f97316', dark: '#c2410c', exercise: 'squat', exLabel: 'Sentadillas', goal: 5 }
+        ];
+
+        const TUTORIALS = {
+            runner: {
+                emoji: '🏃‍♂️',
+                title: 'Camino de Héroes',
+                steps: [
+                    { icon: '🦵', text: 'Corre en el lugar levantando las rodillas para avanzar por el sendero mágico.' },
+                    { icon: '👾', text: 'Cuando aparezca un monstruo, mira qué ejercicio pide: Sentadillas, Jumping Jacks o Brazos Arriba.' },
+                    { icon: '⚡', text: '¡Cada repetición lanza un rayo de energía! Derrota a los 4 jefes para ganar.' }
+                ]
+            },
+            stars: {
+                emoji: '🌟',
+                title: 'Lluvia de Estrellas',
+                steps: [
+                    { icon: '🙌', text: 'Mueve tus manos de izquierda a derecha frente a la cámara (o usa las flechas) para mover tu canasta.' },
+                    { icon: '⭐', text: 'Atrapa estrellas (+30 pts) y gemas (+60 pts) para multiplicar tu combo.' },
+                    { icon: '☄️', text: '¡Esquiva las rocas espaciales para no perder puntos!' }
+                ]
+            },
+            rocket: {
+                emoji: '🚀',
+                title: 'Cohete Turbo',
+                steps: [
+                    { icon: '📋', text: 'Mira el cartel de la cabina: te pedirá Sentadillas, Jumping Jacks o Brazos Arriba.' },
+                    { icon: '🔥', text: 'Haz 4 repeticiones para cargar combustible y cambiar al siguiente ejercicio.' },
+                    { icon: '🌕', text: '¡Llega al 100% antes de que termine el tiempo para aterrizar en la Luna!' }
+                ]
+            },
+            penalty: {
+                emoji: '⚽',
+                title: 'Penales RA',
+                steps: [
+                    { icon: '📱', text: 'La pantalla se divide en dos: arriba te ves con una pelota virtual en el piso.' },
+                    { icon: '🦵', text: '¡Levanta la pierna para patear la pelota hacia la izquierda, centro o derecha!' },
+                    { icon: '🥅', text: 'Abajo verás volar tu tiro hacia el arco. ¡Engaña al arquero en los 5 penales!' }
+                ]
+            }
+        };
+
+        // =========================
+        // STATE
+        // =========================
+        let profile = {
+            name: 'Explorador',
+            avatar: '🦁',
+            points: 0,
+            stars: 0,
+            monstersDefeated: 0,
+            unlockedBadges: [],
+            history: []
+        };
+
+        let soundEnabled = true;
+        let isSimMode = false;
+        let detector = null;
+        let isCameraRunning = false;
+        let currentGame = null;
+        let pendingTutorialGame = null;
+        let gameLoopId = null;
+        let timerIntervalId = null;
+        let countdownIntervalId = null;
+        let poseHoldFrames = 0;
+
+        // PeerJS TV + Mobile State
+        let peerInstance = null;
+        let peerConn = null;
+        let tvRoomMode = false; // true when this device is TV receiving events from mobile
+        let remoteCamMode = false; // true when this device is mobile camera sending events to TV
+        let remoteFacingMode = 'user';
+        let remoteTvState = { game: null, phasePrep: 'IDLE', phase: 'RUNNING', targetExercise: 'squat' };
+
+        let stage = 'UP';
+        let runKneeSide = 'none';
+        let playerNormX = 0.5;
+        let prevAnkles = { left: null, right: null };
+        let gameState = {};
+
+        const video = document.getElementById('video');
+        const camCanvas = document.getElementById('camCanvas');
+        const camCtx = camCanvas.getContext('2d');
+        const gameCanvas = document.getElementById('gameCanvas');
+        const gCtx = gameCanvas.getContext('2d');
+
+        // =========================
+        // SAFE VISIBILITY HELPERS (Prevents layout glitches)
+        // =========================
+        function setFlexVisible(el, visible, displayClass = 'flex') {
+            if (!el) return;
+            if (visible) {
+                el.classList.remove('hidden');
+                if (displayClass) el.classList.add(displayClass);
+            } else {
+                el.classList.add('hidden');
+                if (displayClass) el.classList.remove(displayClass);
+            }
+        }
+
+        // =========================
+        // STORAGE & PROFILE
+        // =========================
+        function loadProfile() {
+            try {
+                const raw = localStorage.getItem('fitkids_quest_v1');
+                if (raw) profile = { ...profile, ...JSON.parse(raw) };
+            } catch (e) {}
+        }
+
+        function saveProfile() {
+            try {
+                localStorage.setItem('fitkids_quest_v1', JSON.stringify(profile));
+            } catch (e) {}
+        }
+
+        function getLevel(pts) {
+            return Math.floor(pts / 400) + 1;
+        }
+
+        function getLeaderboard() {
+            const list = [
+                ...NPC_RANKING,
+                { id: 'me', name: profile.name, avatar: profile.avatar, points: profile.points, isMe: true }
+            ];
+            return list.sort((a, b) => b.points - a.points);
+        }
+
+        function getMyRank() {
+            return getLeaderboard().findIndex(p => p.isMe) + 1;
+        }
+
+        function updateAllUI() {
+            const lvl = getLevel(profile.points);
+            const rank = getMyRank();
+            document.getElementById('headerAvatar').textContent = profile.avatar;
+            document.getElementById('headerName').textContent = profile.name;
+            document.getElementById('headerPoints').textContent = profile.points;
+            document.getElementById('headerLevel').textContent = lvl;
+            document.getElementById('heroRankPos').textContent = `#${rank}`;
+            document.getElementById('heroStars').textContent = `${profile.stars} ⭐`;
+
+            renderMiniRanking();
+            renderFullRanking();
+            renderBadges();
+            renderRecentHistory();
+        }
+
+        function renderMiniRanking() {
+            const board = getLeaderboard().slice(0, 5);
+            const el = document.getElementById('miniRankingList');
+            el.innerHTML = board.map((p, idx) => {
+                const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+                return `
+                    <div class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl border-2 ${p.isMe ? 'bg-amber-50 border-amber-400 shadow-sm' : 'bg-slate-50/70 border-slate-100'}">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-6 text-center font-black text-sm">${medal}</span>
+                            <span class="text-xl">${p.avatar}</span>
+                            <span class="text-xs font-black ${p.isMe ? 'text-amber-950' : 'text-slate-800'}">${p.name} ${p.isMe ? '(Tú)' : ''}</span>
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-xl bg-white border border-sky-200 text-xs font-black text-sky-700">${p.points} pts</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderFullRanking() {
+            const board = getLeaderboard();
+            const podium = document.getElementById('podiumContainer');
+            const top3 = [board[1], board[0], board[2]].filter(Boolean);
+            const heights = ['h-24', 'h-32', 'h-20'];
+            const medals = ['🥈 2°', '🥇 1°', '🥉 3°'];
+
+            podium.innerHTML = top3.map((p, i) => `
+                <div class="flex flex-col items-center justify-end">
+                    <div class="text-3xl mb-1">${p.avatar}</div>
+                    <div class="text-xs font-black text-slate-800 truncate max-w-full">${p.name}</div>
+                    <div class="text-[11px] font-extrabold text-sky-600 mb-1">${p.points} pts</div>
+                    <div class="w-full ${heights[i]} rounded-t-3xl border-2 border-b-0 ${p.isMe ? 'bg-gradient-to-b from-amber-300 to-orange-400 border-amber-500' : 'bg-gradient-to-b from-sky-300 to-sky-500 border-sky-600'} flex items-center justify-center text-white font-title font-bold text-base shadow">
+                        ${medals[i]}
+                    </div>
+                </div>
+            `).join('');
+
+            const list = document.getElementById('fullRankingList');
+            list.innerHTML = board.map((p, idx) => `
+                <div class="flex items-center justify-between px-4 py-3 rounded-2xl border-2 ${p.isMe ? 'bg-amber-50 border-amber-400' : 'bg-white border-slate-200'}">
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 text-center font-black text-sm text-slate-500">#${idx + 1}</span>
+                        <span class="text-2xl">${p.avatar}</span>
+                        <div>
+                            <div class="text-sm font-black text-slate-900">${p.name} ${p.isMe ? '⭐ (Tú)' : ''}</div>
+                            <div class="text-[11px] text-slate-500 font-bold">Nivel ${getLevel(p.points)}</div>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1 rounded-xl bg-sky-100 border border-sky-200 text-sky-800 font-black text-xs">${p.points} pts</span>
+                </div>
+            `).join('');
+        }
+
+        function renderBadges() {
+            const grid = document.getElementById('badgesGrid');
+            grid.innerHTML = BADGES.map(b => {
+                const unlocked = profile.unlockedBadges.includes(b.id);
+                return `
+                    <div class="p-4 rounded-3xl border-2 border-b-4 flex items-center gap-3 ${unlocked ? 'bg-emerald-50 border-emerald-400 shadow-sm' : 'bg-slate-50 border-slate-200 opacity-65'}">
+                        <div class="w-14 h-14 rounded-2xl ${unlocked ? 'bg-white border-2 border-emerald-200 shadow-sm' : 'bg-slate-200'} flex items-center justify-center text-3xl shrink-0">
+                            ${unlocked ? b.icon : '🔒'}
+                        </div>
+                        <div>
+                            <div class="text-sm font-black text-slate-900">${b.name}</div>
+                            <div class="text-xs text-slate-600 font-bold">${b.desc}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderRecentHistory() {
+            const el = document.getElementById('recentGamesList');
+            if (!profile.history.length) {
+                el.innerHTML = '<p class="text-slate-400 text-center py-6 font-bold">¡Juega tu primer minijuego para sumar puntos!</p>';
+                return;
+            }
+            el.innerHTML = profile.history.slice(0, 8).map(h => `
+                <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-2xl px-3 py-2">
+                    <div>
+                        <span class="font-black text-slate-800">${h.title}</span>
+                        <span class="text-[10px] text-slate-400 ml-1 font-bold">${h.time}</span>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 font-black">+${h.points} pts</span>
+                </div>
+            `).join('');
+        }
+
+        // =========================
+        // SOUND & SPEECH
+        // =========================
+        function playTone(freq = 'C5', dur = '16n') {
+            if (!soundEnabled) return;
+            try {
+                if (Tone.context.state !== 'running') Tone.start();
+                const synth = new Tone.Synth().toDestination();
+                synth.triggerAttackRelease(freq, dur);
+            } catch (e) {}
+        }
+
+        function playVictoryFanfare() {
+            if (!soundEnabled) return;
+            try {
+                if (Tone.context.state !== 'running') Tone.start();
+                const synth = new Tone.Synth().toDestination();
+                synth.triggerAttackRelease('C5', '16n');
+                setTimeout(() => synth.triggerAttackRelease('E5', '16n'), 100);
+                setTimeout(() => synth.triggerAttackRelease('G5', '16n'), 200);
+                setTimeout(() => synth.triggerAttackRelease('C6', '8n'), 300);
+            } catch (e) {}
+        }
+
+        function speakKids(text) {
+            if (!soundEnabled || !('speechSynthesis' in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(text);
+                u.lang = 'es-ES';
+                u.rate = 1.08;
+                u.pitch = 1.15;
+                window.speechSynthesis.speak(u);
+            } catch (e) {}
+        }
+
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const colors = {
+                info: 'bg-white border-sky-400 text-sky-900',
+                success: 'bg-emerald-50 border-emerald-400 text-emerald-900',
+                warn: 'bg-amber-50 border-amber-400 text-amber-900'
+            };
+            const el = document.createElement('div');
+            el.className = `px-4 py-2.5 rounded-2xl border-2 border-b-4 text-xs font-black shadow-lg transition-all ${colors[type] || colors.info}`;
+            el.textContent = msg;
+            container.appendChild(el);
+            setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 2800);
+        }
+
+        // =========================
+        // MOVENET AI SETUP
+        // =========================
+        async function initDetector() {
+            const statusEl = document.getElementById('modelStatus');
+            try {
+                await tf.setBackend('webgl');
+                const model = poseDetection.SupportedModels.MoveNet;
+                detector = await poseDetection.createDetector(model, {
+                    modelType: poseDetection.movenet.modelType.SINGLEPOSE_LIGHTNING
+                });
+                statusEl.textContent = 'Cámara IA Lista';
+                statusEl.className = 'px-3.5 py-1.5 rounded-full text-xs font-black bg-emerald-100 text-emerald-900 border-2 border-emerald-300 shadow-sm';
+            } catch (e) {
+                statusEl.textContent = 'IA Offline (Usa Simulación)';
+                statusEl.className = 'px-3.5 py-1.5 rounded-full text-xs font-black bg-amber-100 text-amber-900 border-2 border-amber-300 shadow-sm';
+            }
+        }
+
+        function calculateAngle(a, b, c) {
+            const radians = Math.atan2(c.y - b.y, c.x - b.x) - Math.atan2(a.y - b.y, a.x - b.x);
+            let angle = Math.abs(radians * 180.0 / Math.PI);
+            if (angle > 180.0) angle = 360 - angle;
+            return Math.round(angle);
+        }
+
+        const CONNECTIONS = [
+            ['left_shoulder', 'right_shoulder'], ['left_shoulder', 'left_elbow'],
+            ['left_elbow', 'left_wrist'], ['right_shoulder', 'right_elbow'],
+            ['right_elbow', 'right_wrist'], ['left_shoulder', 'left_hip'],
+            ['right_shoulder', 'right_hip'], ['left_hip', 'right_hip'],
+            ['left_hip', 'left_knee'], ['left_knee', 'left_ankle'],
+            ['right_hip', 'right_knee'], ['right_knee', 'right_ankle']
+        ];
+
+        function drawSkeleton(context, keypoints) {
+            const kpMap = {};
+            keypoints.forEach(kp => kpMap[kp.name] = kp);
+            context.lineWidth = 4;
+            context.strokeStyle = '#38bdf8';
+            CONNECTIONS.forEach(([p1, p2]) => {
+                if (kpMap[p1]?.score > 0.28 && kpMap[p2]?.score > 0.28) {
+                    context.beginPath();
+                    context.moveTo(kpMap[p1].x, kpMap[p1].y);
+                    context.lineTo(kpMap[p2].x, kpMap[p2].y);
+                    context.stroke();
+                }
+            });
+            keypoints.forEach(kp => {
+                if (kp.score > 0.28) {
+                    context.beginPath();
+                    context.arc(kp.x, kp.y, 5, 0, Math.PI * 2);
+                    context.fillStyle = '#fde047';
+                    context.fill();
+                }
+            });
+        }
+
+        async function detectPoseLoop() {
+            if (!isCameraRunning || isSimMode || !currentGame) return;
+            camCtx.drawImage(video, 0, 0, camCanvas.width, camCanvas.height);
+            if (detector) {
+                try {
+                    const poses = await detector.estimatePoses(video);
+                    if (poses && poses.length > 0) {
+                        const kps = poses[0].keypoints;
+                        drawSkeleton(camCtx, kps);
+                        processPoseForActiveGame(kps);
+                    }
+                } catch (e) {}
+            }
+            requestAnimationFrame(detectPoseLoop);
+        }
+
+        function checkStartingPoseReady(kpMap) {
+            if (currentGame === 'penalty') {
+                if (gameState.ballState !== 'READY') {
+                    prevAnkles = { left: null, right: null };
+                    return;
+                }
+                const dir = detectBallImpact(kpMap, camCanvas.width, camCanvas.height);
+                if (dir) triggerPenaltyKick(dir);
+                return;
+            }
+
+            if (currentGame === 'stars') {
+                const hasHand = kpMap.left_wrist?.score > 0.28 || kpMap.right_wrist?.score > 0.28 || kpMap.nose?.score > 0.35;
+                const hasShoulder = kpMap.left_shoulder?.score > 0.25 || kpMap.right_shoulder?.score > 0.25;
+                return hasHand && hasShoulder;
+            }
+            const hasShoulder = kpMap.left_shoulder?.score > 0.25 || kpMap.right_shoulder?.score > 0.25;
+            const hasHip = kpMap.left_hip?.score > 0.25 || kpMap.right_hip?.score > 0.25;
+            const hasKnee = kpMap.left_knee?.score > 0.25 || kpMap.right_knee?.score > 0.25;
+            return hasShoulder && hasHip && hasKnee;
+        }
+
+        function detectBallImpact(kpMap, w, h) {
+            const ballX = 0.5;
+            const ballY = 0.80;
+            const hitRadius = 0.16;
+
+            for (const side of ['left', 'right']) {
+                const ankle = kpMap[`${side}_ankle`];
+                if (!ankle || ankle.score < 0.28) {
+                    prevAnkles[side] = null;
+                    continue;
+                }
+                const nx = 1 - (ankle.x / w);
+                const ny = ankle.y / h;
+                const prev = prevAnkles[side];
+                prevAnkles[side] = { x: nx, y: ny };
+
+                const dist = Math.hypot(nx - ballX, ny - ballY);
+                if (dist <= hitRadius && prev) {
+                    const dx = nx - prev.x;
+                    const dy = ny - prev.y;
+                    const speed = Math.hypot(dx, dy);
+                    if (speed >= 0.015) {
+                        prevAnkles = { left: null, right: null };
+                        const impactBias = (ballX - nx) * 0.6;
+                        const dirScore = dx + impactBias;
+                        if (dirScore < -0.022) return 'left';
+                        if (dirScore > 0.022) return 'right';
+                        return 'center';
+                    }
+                }
+            }
+            return null;
+        }
+
+        function processPoseForActiveGame(keypoints) {
+            const kpMap = {};
+            keypoints.forEach(k => kpMap[k.name] = k);
+
+            if (gameState.phasePrep === 'WAITING_POSE') {
+                if (checkStartingPoseReady(kpMap)) {
+                    poseHoldFrames++;
+                    if (poseHoldFrames >= 10) {
+                        startPrepCountdown();
+                    }
+                } else {
+                    poseHoldFrames = 0;
+                }
+                return;
+            }
+            if (gameState.phasePrep !== 'PLAYING') return;
+
+            if (currentGame === 'stars') {
+                const lWrist = kpMap.left_wrist;
+                const rWrist = kpMap.right_wrist;
+                const nose = kpMap.nose;
+                let rawX = null;
+                if (lWrist?.score > 0.3 && rWrist?.score > 0.3) {
+                    rawX = ((lWrist.x + rWrist.x) / 2) / camCanvas.width;
+                } else if (nose?.score > 0.3) {
+                    rawX = nose.x / camCanvas.width;
+                }
+                if (rawX !== null) {
+                    playerNormX = Math.max(0.08, Math.min(0.92, 1 - rawX));
+                }
+                return;
+            }
+
+            if (currentGame === 'runner' && gameState.phase === 'RUNNING') {
+                const lKnee = kpMap.left_knee;
+                const rKnee = kpMap.right_knee;
+                if (lKnee?.score > 0.28 && rKnee?.score > 0.28) {
+                    const diff = lKnee.y - rKnee.y;
+                    if (diff < -18 && runKneeSide !== 'left') {
+                        runKneeSide = 'left';
+                        onRunnerStep();
+                    } else if (diff > 18 && runKneeSide !== 'right') {
+                        runKneeSide = 'right';
+                        onRunnerStep();
+                    }
+                }
+                return;
+            }
+
+            const targetEx = currentGame === 'runner' ? gameState.enemy?.exercise : gameState.targetExercise;
+            if (!targetEx) return;
+
+            if (targetEx === 'squat') {
+                const trip = kpMap.left_hip?.score > 0.25 && kpMap.left_knee?.score > 0.25 && kpMap.left_ankle?.score > 0.25
+                    ? [kpMap.left_hip, kpMap.left_knee, kpMap.left_ankle]
+                    : [kpMap.right_hip, kpMap.right_knee, kpMap.right_ankle];
+                if (trip.every(p => p && p.score > 0.25)) {
+                    const ang = calculateAngle(...trip);
+                    if (ang <= 125 && stage === 'UP') stage = 'DOWN';
+                    else if (ang >= 155 && stage === 'DOWN') { stage = 'UP'; onExerciseRep(); }
+                }
+            } else if (targetEx === 'jumping_jack') {
+                const lTrip = [kpMap.left_hip, kpMap.left_shoulder, kpMap.left_wrist];
+                const rTrip = [kpMap.right_hip, kpMap.right_shoulder, kpMap.right_wrist];
+                const trip = lTrip.every(p => p?.score > 0.25) ? lTrip : rTrip;
+                if (trip.every(p => p && p.score > 0.25)) {
+                    const ang = calculateAngle(...trip);
+                    if (ang >= 120 && stage === 'UP') stage = 'DOWN';
+                    else if (ang <= 55 && stage === 'DOWN') { stage = 'UP'; onExerciseRep(); }
+                }
+            } else if (targetEx === 'arms_up') {
+                const lSh = kpMap.left_shoulder, lWr = kpMap.left_wrist;
+                const rSh = kpMap.right_shoulder, rWr = kpMap.right_wrist;
+                if (lSh?.score > 0.25 && lWr?.score > 0.25 && rSh?.score > 0.25 && rWr?.score > 0.25) {
+                    const up = lWr.y < lSh.y - 25 && rWr.y < rSh.y - 25;
+                    const down = lWr.y > lSh.y + 10 && rWr.y > rSh.y + 10;
+                    if (up && stage === 'UP') stage = 'DOWN';
+                    else if (down && stage === 'DOWN') { stage = 'UP'; onExerciseRep(); }
+                }
+            }
+        }
+
+        // =========================
+        // TUTORIAL FLOW BEFORE EACH GAME
+        // =========================
+        function openTutorial(gameType) {
+            pendingTutorialGame = gameType;
+            const tut = TUTORIALS[gameType];
+            document.getElementById('tutEmoji').textContent = tut.emoji;
+            document.getElementById('tutTitle').textContent = tut.title;
+
+            const modeText = isSimMode
+                ? 'Modo Simulación: Juega tocando los botones en pantalla, barra espaciadora o flechas.'
+                : 'Modo Cámara IA: Ubícate frente a la cámara con espacio para moverte.';
+            document.getElementById('tutModeText').textContent = modeText;
+
+            document.getElementById('tutStepsList').innerHTML = tut.steps.map((s, idx) => `
+                <div class="flex items-start gap-3 bg-white border-2 border-amber-200 rounded-2xl p-3 shadow-sm">
+                    <div class="w-8 h-8 rounded-xl bg-amber-300 text-amber-950 font-black text-sm flex items-center justify-center shrink-0">
+                        ${idx + 1}
+                    </div>
+                    <div class="text-xs md:text-sm font-bold text-slate-700 leading-snug">
+                        <span class="mr-1">${s.icon}</span>${s.text}
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('tutorialModal').classList.remove('hidden');
+        }
+
+        function closeTutorial() {
+            document.getElementById('tutorialModal').classList.add('hidden');
+        }
+
+        // =========================
+        // ARENA LAUNCH & CLEAN EXIT
+        // =========================
+        function resizeGameCanvas() {
+            const parent = gameCanvas.parentElement;
+            if (!parent) return;
+            gameCanvas.width = parent.clientWidth || 800;
+            gameCanvas.height = parent.clientHeight || 500;
+        }
+
+        async function launchGame(gameType) {
+            currentGame = gameType;
+            stage = 'UP';
+            runKneeSide = 'none';
+            playerNormX = 0.5;
+            clearInterval(timerIntervalId);
+            clearInterval(countdownIntervalId);
+            cancelAnimationFrame(gameLoopId);
+            poseHoldFrames = 0;
+
+            document.body.style.overflow = 'hidden';
+            document.getElementById('gameArena').classList.remove('hidden');
+            document.getElementById('arenaAvatar').textContent = profile.avatar;
+            document.getElementById('arenaScore').textContent = '0';
+            document.getElementById('arenaBanner').classList.add('hidden');
+
+            setFlexVisible(document.getElementById('simRunnerBtns'), false, 'flex');
+            setFlexVisible(document.getElementById('simStarsBtns'), false, 'flex');
+            setFlexVisible(document.getElementById('simRocketBtns'), false, 'flex');
+            setFlexVisible(document.getElementById('simPenaltyBtns'), false, 'flex');
+            document.getElementById('camPipBox').classList.toggle('hidden', gameType === 'penalty');
+
+            resizeGameCanvas();
+
+            if (gameType === 'runner') initRunnerGame();
+            else if (gameType === 'stars') initStarsGame();
+            else if (gameType === 'rocket') initRocketGame();
+            else if (gameType === 'penalty') initPenaltyGame();
+
+            showWaitingPoseOverlay();
+
+            if (tvRoomMode && peerConn && peerConn.open) {
+                document.getElementById('camStatusTag').textContent = '📱 Cámara en Celular';
+                camCtx.fillStyle = '#0f172a';
+                camCtx.fillRect(0, 0, camCanvas.width, camCanvas.height);
+                camCtx.fillStyle = '#34d399';
+                camCtx.font = 'bold 15px Nunito';
+                camCtx.textAlign = 'center';
+                camCtx.fillText('CELULAR CONECTADO', camCanvas.width / 2, camCanvas.height / 2);
+                syncStateToRemote();
+            } else if (isSimMode) {
+                document.getElementById('camStatusTag').textContent = 'Simulación Activa';
+                camCtx.fillStyle = '#0f172a';
+                camCtx.fillRect(0, 0, camCanvas.width, camCanvas.height);
+                camCtx.fillStyle = '#38bdf8';
+                camCtx.font = 'bold 16px Nunito';
+                camCtx.textAlign = 'center';
+                camCtx.fillText('MODO SIMULACIÓN', camCanvas.width / 2, camCanvas.height / 2);
+            } else {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480, facingMode: 'user' }, audio: false });
+                    video.srcObject = stream;
+                    await video.play();
+                    camCanvas.width = video.videoWidth || 640;
+                    camCanvas.height = video.videoHeight || 480;
+                    isCameraRunning = true;
+                    document.getElementById('camStatusTag').textContent = 'Cámara IA Activa';
+                    detectPoseLoop();
+                } catch (e) {
+                    document.getElementById('camStatusTag').textContent = 'Sin cámara — Usa botones';
+                    isSimMode = true;
+                    updateSimToggleUI();
+                    showToast('Sin cámara detectada. Activamos Simulación para que juegues.', 'warn');
+                    if (gameState.phasePrep === 'WAITING_POSE') {
+                        document.getElementById('simReadyPoseBtn').classList.remove('hidden');
+                    }
+                }
+            }
+
+            showGameSimControls();
+            gameLoopId = requestAnimationFrame(renderGameLoop);
+        }
+
+        function showGameSimControls() {
+            if (!isSimMode && currentGame !== 'stars') return;
+            if (currentGame === 'runner') setFlexVisible(document.getElementById('simRunnerBtns'), true, 'flex');
+            if (currentGame === 'stars') setFlexVisible(document.getElementById('simStarsBtns'), true, 'flex');
+            if (currentGame === 'rocket') setFlexVisible(document.getElementById('simRocketBtns'), true, 'flex');
+            if (currentGame === 'penalty') setFlexVisible(document.getElementById('simPenaltyBtns'), true, 'flex');
+        }
+
+        function showWaitingPoseOverlay() {
+            gameState.phasePrep = 'WAITING_POSE';
+            const overlay = document.getElementById('prepOverlay');
+            overlay.classList.remove('hidden');
+            document.getElementById('prepIcon').textContent = '👀';
+            document.getElementById('prepIcon').classList.remove('hidden');
+            document.getElementById('prepTitle').textContent = 'Buscando tu posición...';
+            document.getElementById('prepDesc').textContent = currentGame === 'stars'
+                ? 'Ponte frente a la cámara y levanta tus manos para empezar.'
+                : 'Ubícate frente a la cámara mostrando todo tu cuerpo.';
+            document.getElementById('prepCountdownNum').classList.add('hidden');
+            document.getElementById('simReadyPoseBtn').classList.toggle('hidden', !isSimMode);
+            speakKids('Ponte en posición frente a la cámara.');
+        }
+
+        function startPrepCountdown() {
+            if (gameState.phasePrep !== 'WAITING_POSE') return;
+            gameState.phasePrep = 'COUNTDOWN';
+            clearInterval(countdownIntervalId);
+            document.getElementById('simReadyPoseBtn').classList.add('hidden');
+            document.getElementById('prepIcon').classList.add('hidden');
+            document.getElementById('prepTitle').textContent = '¡Posición detectada!';
+            document.getElementById('prepDesc').textContent = 'Prepárate para comenzar...';
+            const numEl = document.getElementById('prepCountdownNum');
+            numEl.classList.remove('hidden');
+
+            let count = 3;
+            numEl.textContent = count;
+            playTone('E5', '16n');
+            speakKids('¡Listo! Tres');
+
+            countdownIntervalId = setInterval(() => {
+                count--;
+                if (count > 0) {
+                    numEl.textContent = count;
+                    playTone('E5', '16n');
+                    speakKids(count === 2 ? 'Dos' : 'Uno');
+                } else {
+                    clearInterval(countdownIntervalId);
+                    numEl.textContent = '¡YA!';
+                    playTone('C6', '8n');
+                    speakKids('¡Ya!');
+                    setTimeout(() => {
+                        document.getElementById('prepOverlay').classList.add('hidden');
+                        beginActivePlay();
+                    }, 550);
+                }
+            }, 900);
+        }
+
+        function beginActivePlay() {
+            gameState.phasePrep = 'PLAYING';
+            syncStateToRemote();
+            if (currentGame === 'runner') {
+                speakKids('¡Corre en el lugar por el camino!');
+            } else if (currentGame === 'stars') {
+                speakKids('¡Atrapa todas las estrellas!');
+                timerIntervalId = setInterval(() => {
+                    gameState.timeLeft--;
+                    document.getElementById('arenaTimer').textContent = `${gameState.timeLeft}s`;
+                    if (Math.random() < 0.85) spawnFallingItem();
+                    if (gameState.timeLeft <= 0) {
+                        finishGameWithScore(gameState.score, gameState.starsCaught, `¡Atrapaste ${gameState.starsCaught} estrellas mágicas!`);
+                    }
+                }, 1000);
+                spawnFallingItem();
+            } else if (currentGame === 'rocket') {
+                updateRocketBanner();
+                speakKids('¡Carga el cohete haciendo sentadillas!');
+                timerIntervalId = setInterval(() => {
+                    gameState.timeLeft--;
+                    document.getElementById('arenaTimer').textContent = `${gameState.timeLeft}s`;
+                    if (gameState.timeLeft <= 0) {
+                        const stars = Math.max(1, Math.floor(gameState.altitude / 25));
+                        finishGameWithScore(gameState.score, stars, `¡Tu cohete alcanzó ${gameState.altitude}% de altura espacial!`);
+                    }
+                }, 1000);
+            }
+        }
+
+        function exitArena(keepGameKey = false) {
+            clearInterval(timerIntervalId);
+            clearInterval(countdownIntervalId);
+            document.getElementById('prepOverlay').classList.add('hidden');
+            cancelAnimationFrame(gameLoopId);
+            isCameraRunning = false;
+            if (video.srcObject) {
+                video.srcObject.getTracks().forEach(t => t.stop());
+                video.srcObject = null;
+            }
+            document.getElementById('simAutoCheck').checked = false;
+            document.getElementById('gameArena').classList.add('hidden');
+            document.body.style.overflow = '';
+            if (!keepGameKey) currentGame = null;
+            syncStateToRemote();
+            updateAllUI();
+        }
+
+        function finishGameWithScore(pts, starsEarned, subtitle, title = '¡Misión Cumplida!') {
+            const finishedGame = currentGame;
+            exitArena(true);
+
+            profile.points += pts;
+            profile.stars += starsEarned;
+            if (finishedGame === 'runner') {
+                profile.monstersDefeated += (gameState.defeatedCount || 0);
+            }
+
+            const gameNames = { runner: 'Camino de Héroes', stars: 'Lluvia de Estrellas', rocket: 'Cohete Turbo', penalty: 'Penales RA' };
+            profile.history.unshift({
+                title: gameNames[finishedGame] || 'Minijuego',
+                points: pts,
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            });
+
+            const newBadges = [];
+            const unlock = (id) => {
+                if (!profile.unlockedBadges.includes(id)) {
+                    profile.unlockedBadges.push(id);
+                    newBadges.push(id);
+                }
+            };
+            unlock('first_game');
+            if (profile.monstersDefeated >= 3) unlock('monster_slayer');
+            if (finishedGame === 'stars' && pts >= 250) unlock('star_catcher');
+            if (finishedGame === 'rocket' && (gameState.altitude || 0) >= 100) unlock('rocket_moon');
+            if (getMyRank() <= 3) unlock('top_three');
+            if (profile.points >= 1500) unlock('points_1500');
+
+            saveProfile();
+            updateAllUI();
+
+            document.getElementById('resultTitle').textContent = title;
+            document.getElementById('resultSubtitle').textContent = subtitle;
+            document.getElementById('resultPoints').textContent = `+${pts}`;
+            document.getElementById('resultRank').textContent = `#${getMyRank()}`;
+            const badgeBox = document.getElementById('resultNewBadge');
+            if (newBadges.length) {
+                const b = BADGES.find(x => x.id === newBadges[0]);
+                badgeBox.textContent = `🎖️ ¡Nueva medalla: ${b.icon} ${b.name}!`;
+                badgeBox.classList.remove('hidden');
+            } else {
+                badgeBox.classList.add('hidden');
+            }
+            document.getElementById('resultModal').classList.remove('hidden');
+
+            playVictoryFanfare();
+            try { confetti({ particleCount: 90, spread: 75, origin: { y: 0.6 } }); } catch (e) {}
+            currentGame = finishedGame;
+        }
+
+        // =========================
+        // GAME 1: CAMINO DE HÉROES
+        // =========================
+        function initRunnerGame() {
+            document.getElementById('arenaGameTitle').textContent = 'Camino de Héroes';
+            document.getElementById('arenaInstruction').textContent = '¡Corre en el lugar para avanzar!';
+            document.getElementById('arenaTimer').textContent = '0/4 Jefes';
+
+            gameState = {
+                phase: 'RUNNING',
+                score: 0,
+                distance: 0,
+                nextEnemyDist: 100,
+                enemyIndex: 0,
+                defeatedCount: 0,
+                enemy: null,
+                enemyHp: 0,
+                enemyMaxHp: 0,
+                projectiles: [],
+                scrollX: 0,
+                heroBounce: 0
+            };
+            speakKids('¡Corre en el lugar por el camino para encontrar al primer monstruo!');
+        }
+
+        function onRunnerStep() {
+            if (currentGame !== 'runner' || gameState.phasePrep !== 'PLAYING' || gameState.phase !== 'RUNNING') return;
+            gameState.distance += 14;
+            gameState.scrollX += 38;
+            gameState.heroBounce = 15;
+            gameState.score += 10;
+            playTone('E4', '32n');
+            document.getElementById('arenaScore').textContent = gameState.score;
+
+            if (gameState.distance >= gameState.nextEnemyDist) {
+                startRunnerBattle();
+            }
+        }
+
+        function startRunnerBattle() {
+            const template = ENEMIES[gameState.enemyIndex % ENEMIES.length];
+            gameState.phase = 'BATTLE';
+            gameState.enemy = { ...template };
+            gameState.enemyHp = template.goal;
+            gameState.enemyMaxHp = template.goal;
+            stage = 'UP';
+
+            document.getElementById('arenaInstruction').textContent = `¡Derrota a ${template.name} haciendo ${template.exLabel}!`;
+            const banner = document.getElementById('arenaBanner');
+            banner.classList.remove('hidden');
+            document.getElementById('arenaBannerTitle').textContent = `⚔️ ¡${template.name.toUpperCase()} APARECIÓ!`;
+            document.getElementById('arenaBannerDesc').textContent = `Haz ${template.goal} ${template.exLabel} (0/${template.goal})`;
+            playTone('A4', '16n');
+            speakKids(`¡Cuidado! Apareció ${template.name}. ¡Haz ${template.goal} ${template.exLabel}!`);
+            syncStateToRemote();
+        }
+
+        function onExerciseRep() {
+            if (currentGame === 'runner' && gameState.phasePrep === 'PLAYING' && gameState.phase === 'BATTLE') {
+                gameState.enemyHp = Math.max(0, gameState.enemyHp - 1);
+                gameState.score += 35;
+                document.getElementById('arenaScore').textContent = gameState.score;
+
+                const done = gameState.enemyMaxHp - gameState.enemyHp;
+                document.getElementById('arenaBannerDesc').textContent = `Haz ${gameState.enemy.exLabel} (${done}/${gameState.enemyMaxHp})`;
+
+                gameState.projectiles.push({ progress: 0 });
+                playTone('G5', '16n');
+
+                if (gameState.enemyHp <= 0) {
+                    gameState.defeatedCount++;
+                    gameState.score += 120;
+                    document.getElementById('arenaScore').textContent = gameState.score;
+                    document.getElementById('arenaTimer').textContent = `${gameState.defeatedCount}/4 Jefes`;
+                    document.getElementById('arenaBanner').classList.add('hidden');
+                    playVictoryFanfare();
+
+                    if (gameState.defeatedCount >= 4) {
+                        finishGameWithScore(gameState.score, gameState.defeatedCount * 2, '¡Derrotaste a todos los monstruos del camino!');
+                        return;
+                    }
+
+                    gameState.enemyIndex++;
+                    gameState.phase = 'RUNNING';
+                    gameState.nextEnemyDist = gameState.distance + 100;
+                    document.getElementById('arenaInstruction').textContent = '¡Genial! ¡Sigue corriendo por el camino!';
+                    speakKids('¡Monstruo derrotado! ¡Sigue corriendo!');
+                    syncStateToRemote();
+                }
+            } else if (currentGame === 'rocket') {
+                onRocketRep();
+            }
+        }
+
+        // =========================
+        // GAME 2: LLUVIA DE ESTRELLAS
+        // =========================
+        function initStarsGame() {
+            document.getElementById('arenaGameTitle').textContent = 'Lluvia de Estrellas';
+            document.getElementById('arenaInstruction').textContent = '¡Mueve tus manos o usa las flechas para atrapar estrellas!';
+            gameState = {
+                score: 0,
+                starsCaught: 0,
+                combo: 1,
+                timeLeft: 45,
+                items: []
+            };
+            document.getElementById('arenaTimer').textContent = '45s';
+        }
+
+        function spawnFallingItem() {
+            const isRock = Math.random() < 0.24;
+            const isGem = !isRock && Math.random() < 0.22;
+            gameState.items.push({
+                x: Math.random() * 0.82 + 0.09,
+                y: -0.05,
+                speed: 0.0045 + Math.random() * 0.003,
+                type: isRock ? 'rock' : isGem ? 'gem' : 'star',
+                emoji: isRock ? '☄️' : isGem ? '💎' : '⭐',
+                pts: isRock ? -20 : isGem ? 60 : 30
+            });
+        }
+
+        // =========================
+        // GAME 3: COHETE TURBO
+        // =========================
+        function initRocketGame() {
+            document.getElementById('arenaGameTitle').textContent = 'Cohete Turbo';
+            const exercises = [
+                { key: 'squat', label: 'Sentadillas' },
+                { key: 'jumping_jack', label: 'Jumping Jacks' },
+                { key: 'arms_up', label: 'Brazos Arriba' }
+            ];
+            gameState = {
+                score: 0,
+                altitude: 0,
+                timeLeft: 35,
+                exercises,
+                exIdx: 0,
+                repsInPhase: 0,
+                targetExercise: 'squat',
+                flames: 0
+            };
+            document.getElementById('arenaTimer').textContent = '35s';
+        }
+
+        function updateRocketBanner() {
+            const cur = gameState.exercises[gameState.exIdx];
+            gameState.targetExercise = cur.key;
+            document.getElementById('arenaInstruction').textContent = `¡Haz ${cur.label} para cargar combustible!`;
+            const banner = document.getElementById('arenaBanner');
+            banner.classList.remove('hidden');
+            document.getElementById('arenaBannerTitle').textContent = '🚀 MOTOR DEL COHETE';
+            document.getElementById('arenaBannerDesc').textContent = `Haz ${cur.label} (${gameState.repsInPhase}/4)`;
+            syncStateToRemote();
+        }
+
+        function onRocketRep() {
+            if (gameState.phasePrep !== 'PLAYING') return;
+            gameState.repsInPhase++;
+            gameState.altitude = Math.min(120, gameState.altitude + 10);
+            gameState.score += 45;
+            gameState.flames = 20;
+            playTone('A5', '16n');
+            document.getElementById('arenaScore').textContent = gameState.score;
+
+            if (gameState.repsInPhase >= 4) {
+                gameState.repsInPhase = 0;
+                gameState.exIdx = (gameState.exIdx + 1) % gameState.exercises.length;
+                playTone('C6', '8n');
+                speakKids(`¡Cambio! Ahora haz ${gameState.exercises[gameState.exIdx].label}`);
+            }
+            updateRocketBanner();
+
+            if (gameState.altitude >= 100) {
+                gameState.score += 150;
+                finishGameWithScore(gameState.score, 5, '¡Llegaste a la Luna en tiempo récord!', '🌕 ¡Alunizaje Épico!');
+            }
+        }
+
+        // =========================
+        // GAME 4: PENALES RA (SPLIT SCREEN)
+        // =========================
+        function initPenaltyGame() {
+            document.getElementById('arenaGameTitle').textContent = 'Penales RA';
+            document.getElementById('arenaInstruction').textContent = '¡Patea la pelota virtual de arriba hacia el arco!';
+            document.getElementById('arenaTimer').textContent = '0/5 Tiros';
+            gameState = {
+                score: 0,
+                kicksTaken: 0,
+                goals: 0,
+                ballState: 'READY',
+                shotDir: 'center',
+                keeperDir: 'center',
+                shotProgress: 0,
+                outcomeText: '',
+                outcomeColor: '#22c55e'
+            };
+        }
+
+        function triggerPenaltyKick(dir = 'center') {
+            if (currentGame !== 'penalty' || gameState.phasePrep !== 'PLAYING' || gameState.ballState !== 'READY') return;
+            const dirs = ['left', 'center', 'right'];
+            gameState.ballState = 'FLYING';
+            gameState.shotDir = dir;
+            gameState.keeperDir = dirs[Math.floor(Math.random() * 3)];
+            gameState.shotProgress = 0;
+            playTone('C4', '16n');
+        }
+
+        function drawSoccerBall(ctx, x, y, r) {
+            ctx.fillStyle = 'rgba(0,0,0,0.28)';
+            ctx.beginPath();
+            ctx.ellipse(x, y + r * 0.9, r * 0.95, r * 0.28, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.15, x, y, r);
+            g.addColorStop(0, '#ffffff');
+            g.addColorStop(1, '#cbd5e1');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(x, y, r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = '#0f172a';
+            ctx.stroke();
+
+            ctx.fillStyle = '#0f172a';
+            ctx.beginPath();
+            ctx.arc(x, y, r * 0.32, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        function drawPenaltyScene(w, h) {
+            const midY = h * 0.5;
+
+            gCtx.save();
+            gCtx.beginPath();
+            gCtx.rect(0, 0, w, midY);
+            gCtx.clip();
+
+            if (isCameraRunning && !isSimMode && video.readyState >= 2) {
+                gCtx.save();
+                gCtx.translate(w, 0);
+                gCtx.scale(-1, 1);
+                gCtx.drawImage(video, 0, 0, w, midY);
+                gCtx.restore();
+            } else {
+                const topBg = gCtx.createLinearGradient(0, 0, 0, midY);
+                topBg.addColorStop(0, '#bae6fd');
+                topBg.addColorStop(1, '#86efac');
+                gCtx.fillStyle = topBg;
+                gCtx.fillRect(0, 0, w, midY);
+
+                gCtx.font = '72px Nunito';
+                gCtx.textAlign = 'center';
+                gCtx.fillText(profile.avatar, w * 0.5, midY * 0.56);
+            }
+
+            if (gameState.ballState === 'READY') {
+                gCtx.strokeStyle = 'rgba(250, 204, 21, 0.85)';
+                gCtx.lineWidth = 4;
+                gCtx.setLineDash([8, 6]);
+                gCtx.beginPath();
+                gCtx.ellipse(w * 0.5, midY - 42, 54, 16, 0, 0, Math.PI * 2);
+                gCtx.stroke();
+                gCtx.setLineDash([]);
+                drawSoccerBall(gCtx, w * 0.5, midY - 48, 26);
+            }
+
+            gCtx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+            gCtx.beginPath();
+            gCtx.roundRect(14, 12, 210, 26, 10);
+            gCtx.fill();
+            gCtx.fillStyle = '#ffffff';
+            gCtx.font = 'bold 12px Nunito';
+            gCtx.textAlign = 'left';
+            gCtx.fillText('📷 ZONA DE TIRO (RA)', 24, 29);
+            gCtx.restore();
+
+            gCtx.save();
+            gCtx.beginPath();
+            gCtx.rect(0, midY, w, h - midY);
+            gCtx.clip();
+
+            const pitch = gCtx.createLinearGradient(0, midY, 0, h);
+            pitch.addColorStop(0, '#16a34a');
+            pitch.addColorStop(1, '#22c55e');
+            gCtx.fillStyle = pitch;
+            gCtx.fillRect(0, midY, w, h - midY);
+
+            const goalW = Math.min(380, w * 0.72);
+            const goalH = Math.min(130, (h - midY) * 0.55);
+            const goalX = (w - goalW) / 2;
+            const goalY = midY + 26;
+
+            gCtx.fillStyle = 'rgba(255,255,255,0.16)';
+            gCtx.fillRect(goalX, goalY, goalW, goalH);
+            gCtx.strokeStyle = '#ffffff';
+            gCtx.lineWidth = 6;
+            gCtx.strokeRect(goalX, goalY, goalW, goalH);
+
+            let keeperOffset = 0;
+            if (gameState.ballState === 'READY') {
+                keeperOffset = Math.sin(Date.now() / 320) * (goalW * 0.22);
+            } else {
+                const targetOff = gameState.keeperDir === 'left' ? -goalW * 0.32 : gameState.keeperDir === 'right' ? goalW * 0.32 : 0;
+                keeperOffset = targetOff * Math.min(1, gameState.shotProgress * 1.4);
+            }
+
+            const kx = w * 0.5 + keeperOffset;
+            const ky = goalY + goalH - 34;
+
+            gCtx.fillStyle = '#fb923c';
+            gCtx.beginPath();
+            gCtx.arc(kx, ky, 24, 0, Math.PI * 2);
+            gCtx.fill();
+            gCtx.lineWidth = 3;
+            gCtx.strokeStyle = '#9a3412';
+            gCtx.stroke();
+            gCtx.fillStyle = '#fde047';
+            gCtx.beginPath();
+            gCtx.arc(kx - 28, ky + 4, 10, 0, Math.PI * 2);
+            gCtx.arc(kx + 28, ky + 4, 10, 0, Math.PI * 2);
+            gCtx.fill();
+            gCtx.fillStyle = '#0f172a';
+            gCtx.beginPath();
+            gCtx.arc(kx - 8, ky - 5, 3.5, 0, Math.PI * 2);
+            gCtx.arc(kx + 8, ky - 5, 3.5, 0, Math.PI * 2);
+            gCtx.fill();
+
+            if (gameState.ballState === 'FLYING') {
+                gameState.shotProgress += 0.045;
+                const p = Math.min(1, gameState.shotProgress);
+                const targetX = w * 0.5 + (gameState.shotDir === 'left' ? -goalW * 0.34 : gameState.shotDir === 'right' ? goalW * 0.34 : 0);
+                const bx = w * 0.5 + (targetX - w * 0.5) * p;
+                const by = (h - 24) + ((goalY + goalH * 0.55) - (h - 24)) * p;
+                const br = 24 - 9 * p;
+                drawSoccerBall(gCtx, bx, by, br);
+
+                if (p >= 1) {
+                    const isGoal = gameState.shotDir !== gameState.keeperDir;
+                    gameState.ballState = 'RESULT';
+                    gameState.kicksTaken++;
+                    if (isGoal) {
+                        gameState.goals++;
+                        gameState.score += 100;
+                        gameState.outcomeText = '⚽ ¡GOOOL!';
+                        gameState.outcomeColor = '#fde047';
+                        playVictoryFanfare();
+                        try { confetti({ particleCount: 55, spread: 60, origin: { y: 0.75 } }); } catch (e) {}
+                    } else {
+                        gameState.score += 20;
+                        gameState.outcomeText = '🧤 ¡ATAJADA!';
+                        gameState.outcomeColor = '#fb7185';
+                        playTone('C3', '8n');
+                    }
+                    document.getElementById('arenaScore').textContent = gameState.score;
+                    document.getElementById('arenaTimer').textContent = `${gameState.kicksTaken}/5 Tiros`;
+
+                    setTimeout(() => {
+                        if (currentGame !== 'penalty') return;
+                        if (gameState.kicksTaken >= 5) {
+                            finishGameWithScore(gameState.score, gameState.goals, `¡Metiste ${gameState.goals} de 5 penales!`);
+                        } else {
+                            gameState.ballState = 'READY';
+                            gameState.outcomeText = '';
+                        }
+                    }, 1150);
+                }
+            }
+
+            if (gameState.ballState === 'RESULT' && gameState.outcomeText) {
+                gCtx.font = 'bold 42px Fredoka';
+                gCtx.textAlign = 'center';
+                gCtx.fillStyle = '#0f172a';
+                gCtx.fillText(gameState.outcomeText, w * 0.5 + 3, midY + (h - midY) * 0.5 + 3);
+                gCtx.fillStyle = gameState.outcomeColor;
+                gCtx.fillText(gameState.outcomeText, w * 0.5, midY + (h - midY) * 0.5);
+            }
+
+            gCtx.restore();
+
+            gCtx.fillStyle = '#ffffff';
+            gCtx.fillRect(0, midY - 3, w, 6);
+        }
+
+        // =========================
+        // PIXAR-STYLE CANVAS RENDERING
+        // =========================
+        function renderGameLoop() {
+            if (!currentGame || document.getElementById('gameArena').classList.contains('hidden')) return;
+            const w = gameCanvas.width;
+            const h = gameCanvas.height;
+
+            if (currentGame === 'runner') drawRunnerScene(w, h);
+            else if (currentGame === 'stars') drawStarsScene(w, h);
+            else if (currentGame === 'rocket') drawRocketScene(w, h);
+            else if (currentGame === 'penalty') drawPenaltyScene(w, h);
+
+            gameLoopId = requestAnimationFrame(renderGameLoop);
+        }
+
+        function drawPixarMonster(ctx, x, y, enemy) {
+            const bob = Math.abs(Math.sin(Date.now() / 220)) * 12;
+            const my = y - bob;
+
+            // Ground Shadow
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+            ctx.beginPath();
+            ctx.ellipse(x, y + 16, 42, 10, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 3D Sphere/Blob Body
+            const grad = ctx.createRadialGradient(x - 14, my - 42, 8, x, my - 26, 48);
+            grad.addColorStop(0, '#ffffff');
+            grad.addColorStop(0.25, enemy.color);
+            grad.addColorStop(1, enemy.dark);
+
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(x, my - 26, 40, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = enemy.dark;
+            ctx.stroke();
+
+            // Big Pixar Eyes
+            [-14, 14].forEach(dx => {
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(x + dx, my - 32, 10, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#0f172a';
+                ctx.beginPath();
+                ctx.arc(x + dx - 1, my - 32, 5.2, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(x + dx - 3, my - 34, 2, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Cute mouth
+            ctx.strokeStyle = '#0f172a';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(x, my - 18, 10, 0.15 * Math.PI, 0.85 * Math.PI);
+            ctx.stroke();
+
+            // HP Bar
+            const barW = 126;
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.roundRect(x - barW / 2, my - 88, barW, 16, 8);
+            ctx.fill();
+            ctx.fillStyle = '#ef4444';
+            const fillW = Math.max(0, (barW - 6) * (gameState.enemyHp / gameState.enemyMaxHp));
+            ctx.beginPath();
+            ctx.roundRect(x - barW / 2 + 3, my - 85, fillW, 10, 5);
+            ctx.fill();
+        }
+
+        function drawRunnerScene(w, h) {
+            const sky = gCtx.createLinearGradient(0, 0, 0, h);
+            sky.addColorStop(0, '#60a5fa');
+            sky.addColorStop(0.55, '#bae6fd');
+            sky.addColorStop(1, '#dcfce7');
+            gCtx.fillStyle = sky;
+            gCtx.fillRect(0, 0, w, h);
+
+            // Warm Sun with glow
+            const sunGrad = gCtx.createRadialGradient(w * 0.15, h * 0.18, 10, w * 0.15, h * 0.18, 60);
+            sunGrad.addColorStop(0, '#fef08a');
+            sunGrad.addColorStop(0.6, '#fde047');
+            sunGrad.addColorStop(1, 'rgba(253,224,71,0)');
+            gCtx.fillStyle = sunGrad;
+            gCtx.beginPath();
+            gCtx.arc(w * 0.15, h * 0.18, 60, 0, Math.PI * 2);
+            gCtx.fill();
+
+            // Parallax Fluffy Clouds
+            gCtx.fillStyle = 'rgba(255,255,255,0.85)';
+            for (let i = 0; i < 4; i++) {
+                const cx = ((i * 340 + 120) - (gameState.scrollX * 0.2 % 340));
+                const cy = 65 + (i % 2) * 30;
+                gCtx.beginPath();
+                gCtx.arc(cx, cy, 24, 0, Math.PI * 2);
+                gCtx.arc(cx + 22, cy - 8, 28, 0, Math.PI * 2);
+                gCtx.arc(cx + 46, cy, 22, 0, Math.PI * 2);
+                gCtx.fill();
+            }
+
+            // Rolling Green Hills
+            gCtx.fillStyle = '#4ade80';
+            for (let i = -1; i < 5; i++) {
+                const hx = ((i * 320) - (gameState.scrollX * 0.45 % 320));
+                gCtx.beginPath();
+                gCtx.arc(hx + 160, h * 0.72, 180, Math.PI, 0);
+                gCtx.fill();
+            }
+
+            // Grass & Golden Path
+            const groundY = h * 0.72;
+            gCtx.fillStyle = '#22c55e';
+            gCtx.fillRect(0, groundY, w, h - groundY);
+            gCtx.fillStyle = '#fde68a';
+            gCtx.fillRect(0, groundY + 18, w, 58);
+
+            gCtx.fillStyle = '#f59e0b';
+            for (let i = -1; i < 14; i++) {
+                const dx = (i * 110) - (gameState.scrollX % 110);
+                gCtx.beginPath();
+                gCtx.roundRect(dx, groundY + 42, 48, 8, 4);
+                gCtx.fill();
+            }
+
+            // Distance Bar
+            if (gameState.phase === 'RUNNING') {
+                const pct = Math.min(1, (gameState.distance % 100) / 100);
+                gCtx.fillStyle = 'rgba(255,255,255,0.9)';
+                gCtx.beginPath();
+                gCtx.roundRect(w * 0.25, 18, w * 0.5, 16, 8);
+                gCtx.fill();
+                gCtx.fillStyle = '#10b981';
+                gCtx.beginPath();
+                gCtx.roundRect(w * 0.25 + 3, 21, Math.max(8, (w * 0.5 - 6) * pct), 10, 5);
+                gCtx.fill();
+            }
+
+            // Hero Shadow + Avatar
+            gameState.heroBounce = Math.max(0, gameState.heroBounce - 1.2);
+            const heroX = w * 0.24;
+            const heroY = groundY + 18 - gameState.heroBounce;
+            gCtx.fillStyle = 'rgba(0,0,0,0.2)';
+            gCtx.beginPath();
+            gCtx.ellipse(heroX, groundY + 30, 30, 8, 0, 0, Math.PI * 2);
+            gCtx.fill();
+
+            gCtx.font = '66px Nunito';
+            gCtx.textAlign = 'center';
+            gCtx.fillText(profile.avatar, heroX, heroY + 6);
+
+            // Projectiles
+            gameState.projectiles.forEach((p, idx) => {
+                p.progress += 0.08;
+                const px = heroX + (w * 0.72 - heroX) * p.progress;
+                const py = heroY - 22;
+                gCtx.font = '34px Nunito';
+                gCtx.fillText('⚡', px, py);
+                if (p.progress >= 1) gameState.projectiles.splice(idx, 1);
+            });
+
+            // Pixar Monster
+            if (gameState.phase === 'BATTLE' && gameState.enemy) {
+                drawPixarMonster(gCtx, w * 0.72, groundY + 14, gameState.enemy);
+            }
+        }
+
+        function drawStarsScene(w, h) {
+            const bg = gCtx.createLinearGradient(0, 0, 0, h);
+            bg.addColorStop(0, '#1e1b4b');
+            bg.addColorStop(0.6, '#1d4ed8');
+            bg.addColorStop(1, '#38bdf8');
+            gCtx.fillStyle = bg;
+            gCtx.fillRect(0, 0, w, h);
+
+            const playerX = playerNormX * w;
+            const playerY = h - 90;
+
+            for (let i = gameState.items.length - 1; i >= 0; i--) {
+                const it = gameState.items[i];
+                it.y += it.speed;
+                const ix = it.x * w;
+                const iy = it.y * h;
+
+                gCtx.font = '40px Nunito';
+                gCtx.textAlign = 'center';
+                gCtx.fillText(it.emoji, ix, iy);
+
+                if (Math.abs(ix - playerX) < 54 && Math.abs(iy - playerY) < 42) {
+                    if (it.type === 'rock') {
+                        gameState.score = Math.max(0, gameState.score + it.pts);
+                        gameState.combo = 1;
+                        playTone('C3', '16n');
+                    } else {
+                        gameState.score += it.pts * gameState.combo;
+                        gameState.starsCaught++;
+                        gameState.combo = Math.min(3, gameState.combo + 1);
+                        playTone('E5', '16n');
+                    }
+                    document.getElementById('arenaScore').textContent = gameState.score;
+                    gameState.items.splice(i, 1);
+                    continue;
+                }
+
+                if (it.y > 1.05) gameState.items.splice(i, 1);
+            }
+
+            // 3D Golden Catcher Basket
+            gCtx.fillStyle = '#f59e0b';
+            gCtx.beginPath();
+            gCtx.roundRect(playerX - 54, playerY - 12, 108, 24, 12);
+            gCtx.fill();
+            gCtx.fillStyle = '#fde68a';
+            gCtx.beginPath();
+            gCtx.roundRect(playerX - 44, playerY - 9, 88, 6, 3);
+            gCtx.fill();
+
+            gCtx.font = '48px Nunito';
+            gCtx.textAlign = 'center';
+            gCtx.fillText(profile.avatar, playerX, playerY + 46);
+        }
+
+        function drawRocketScene(w, h) {
+            const altRatio = Math.min(1, gameState.altitude / 100);
+            const bg = gCtx.createLinearGradient(0, 0, 0, h);
+            bg.addColorStop(0, '#0f172a');
+            bg.addColorStop(0.5, '#312e81');
+            bg.addColorStop(1, altRatio > 0.4 ? '#4338ca' : '#38bdf8');
+            gCtx.fillStyle = bg;
+            gCtx.fillRect(0, 0, w, h);
+
+            gCtx.font = '68px Nunito';
+            gCtx.textAlign = 'center';
+            gCtx.fillText('🌕', w / 2, 78);
+
+            gCtx.fillStyle = 'rgba(255,255,255,0.22)';
+            gCtx.beginPath();
+            gCtx.roundRect(28, 70, 20, h - 140, 10);
+            gCtx.fill();
+            gCtx.fillStyle = '#fbbf24';
+            const fillH = (h - 140) * altRatio;
+            gCtx.beginPath();
+            gCtx.roundRect(28, h - 70 - fillH, 20, fillH, 10);
+            gCtx.fill();
+
+            const ry = (h - 110) - altRatio * (h - 210);
+            const rx = w / 2 + (gameState.flames > 0 ? (Math.random() - 0.5) * 8 : 0);
+            if (gameState.flames > 0) {
+                gameState.flames--;
+                gCtx.font = '40px Nunito';
+                gCtx.fillText('🔥', rx, ry + 44);
+            }
+            gCtx.font = '72px Nunito';
+            gCtx.fillText('🚀', rx, ry);
+        }
+
+        // =========================
+        // NAVIGATION & CONTROLS WIRING
+        // =========================
+        function switchTab(tab) {
+            document.getElementById('viewGames').classList.toggle('hidden', tab !== 'games');
+            document.getElementById('viewRanking').classList.toggle('hidden', tab !== 'ranking');
+            document.getElementById('viewBadges').classList.toggle('hidden', tab !== 'badges');
+
+            const activeCls = 'px-4 py-2 rounded-xl text-xs md:text-sm font-black bg-sky-500 text-white shadow-sm transition flex items-center gap-1.5';
+            const idleCls = 'px-4 py-2 rounded-xl text-xs md:text-sm font-black text-slate-600 hover:bg-sky-50 transition flex items-center gap-1.5';
+            document.getElementById('navGamesBtn').className = tab === 'games' ? activeCls : idleCls;
+            document.getElementById('navRankingBtn').className = tab === 'ranking' ? activeCls : idleCls;
+            document.getElementById('navBadgesBtn').className = tab === 'badges' ? activeCls : idleCls;
+        }
+
+        function updateSimToggleUI() {
+            const btn = document.getElementById('toggleSimBtn');
+            if (isSimMode) {
+                document.getElementById('simBtnText').textContent = 'Simulación: ON';
+                btn.className = 'btn-3d btn-orange px-3.5 py-2 rounded-2xl text-xs font-black flex items-center gap-1.5';
+            } else {
+                document.getElementById('simBtnText').textContent = 'Simulación: OFF';
+                btn.className = 'btn-3d btn-blue px-3.5 py-2 rounded-2xl text-xs font-black flex items-center gap-1.5';
+            }
+        }
+
+        document.getElementById('navGamesBtn').addEventListener('click', () => switchTab('games'));
+        document.getElementById('navRankingBtn').addEventListener('click', () => switchTab('ranking'));
+        document.getElementById('navBadgesBtn').addEventListener('click', () => switchTab('badges'));
+        document.getElementById('seeFullRankingBtn').addEventListener('click', () => switchTab('ranking'));
+
+        document.getElementById('toggleSimBtn').addEventListener('click', () => {
+            isSimMode = !isSimMode;
+            updateSimToggleUI();
+        });
+
+        document.getElementById('soundToggleBtn').addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundLabel').textContent = soundEnabled ? 'Sonido: ON' : 'Sonido: OFF';
+        });
+
+        // Open Tutorial first instead of launching directly
+        document.querySelectorAll('.launch-game-btn').forEach(btn => {
+            btn.addEventListener('click', () => openTutorial(btn.dataset.game));
+        });
+
+        document.getElementById('confirmStartGameBtn').addEventListener('click', () => {
+            closeTutorial();
+            if (pendingTutorialGame) launchGame(pendingTutorialGame);
+        });
+        document.getElementById('cancelTutorialBtn').addEventListener('click', closeTutorial);
+        document.getElementById('closeTutorialBtn').addEventListener('click', closeTutorial);
+
+        document.getElementById('exitArenaBtn').addEventListener('click', () => exitArena(false));
+        document.getElementById('playAgainBtn').addEventListener('click', () => {
+            document.getElementById('resultModal').classList.add('hidden');
+            launchGame(currentGame || 'runner');
+        });
+        document.getElementById('closeResultBtn').addEventListener('click', () => {
+            document.getElementById('resultModal').classList.add('hidden');
+            currentGame = null;
+            switchTab('ranking');
+        });
+
+        document.getElementById('simReadyPoseBtn').addEventListener('click', startPrepCountdown);
+        document.getElementById('simRunBtn').addEventListener('click', onRunnerStep);
+        document.getElementById('simExerciseBtn').addEventListener('click', onExerciseRep);
+        document.getElementById('simRocketRepBtn').addEventListener('click', onRocketRep);
+        document.getElementById('simKickLeftBtn').addEventListener('click', () => triggerPenaltyKick('left'));
+        document.getElementById('simKickCenterBtn').addEventListener('click', () => triggerPenaltyKick('center'));
+        document.getElementById('simKickRightBtn').addEventListener('click', () => triggerPenaltyKick('right'));
+        document.getElementById('simLeftBtn').addEventListener('click', () => { playerNormX = Math.max(0.08, playerNormX - 0.1); });
+        document.getElementById('simRightBtn').addEventListener('click', () => { playerNormX = Math.min(0.92, playerNormX + 0.1); });
+
+        setInterval(() => {
+            if (currentGame === 'runner' && gameState.phasePrep === 'PLAYING' && document.getElementById('simAutoCheck').checked && !document.getElementById('gameArena').classList.contains('hidden')) {
+                if (gameState.phase === 'RUNNING') onRunnerStep();
+                else if (gameState.phase === 'BATTLE') onExerciseRep();
+            }
+        }, 420);
+
+        window.addEventListener('keydown', (e) => {
+            if (!currentGame || document.getElementById('gameArena').classList.contains('hidden')) return;
+            if (e.code === 'ArrowLeft') playerNormX = Math.max(0.08, playerNormX - 0.08);
+            if (e.code === 'ArrowRight') playerNormX = Math.min(0.92, playerNormX + 0.08);
+            if (e.code === 'Space') {
+                e.preventDefault();
+                if (currentGame === 'runner') {
+                    if (gameState.phase === 'RUNNING') onRunnerStep();
+                    else onExerciseRep();
+                } else if (currentGame === 'rocket') {
+                    onRocketRep();
+                }
+            }
+        });
+
+        let selectedModalAvatar = '🦁';
+        function openProfileModal() {
+            selectedModalAvatar = profile.avatar;
+            document.getElementById('playerNameInput').value = profile.name;
+            const picker = document.getElementById('avatarPicker');
+            picker.innerHTML = AVATARS.map(av => `
+                <button type="button" data-av="${av}" class="av-opt p-2 rounded-2xl text-2xl border-2 transition ${av === selectedModalAvatar ? 'bg-amber-100 border-amber-400 scale-105' : 'bg-white border-slate-200'}">${av}</button>
+            `).join('');
+            picker.querySelectorAll('.av-opt').forEach(b => {
+                b.addEventListener('click', () => {
+                    selectedModalAvatar = b.dataset.av;
+                    picker.querySelectorAll('.av-opt').forEach(x => {
+                        x.className = x.dataset.av === selectedModalAvatar
+                            ? 'av-opt p-2 rounded-2xl text-2xl border-2 transition bg-amber-100 border-amber-400 scale-105'
+                            : 'av-opt p-2 rounded-2xl text-2xl border-2 transition bg-white border-slate-200';
+                    });
+                });
+            });
+            document.getElementById('profileModal').classList.remove('hidden');
+        }
+
+        document.getElementById('openProfileBtn').addEventListener('click', openProfileModal);
+        document.getElementById('editProfileFromRankBtn').addEventListener('click', openProfileModal);
+        document.getElementById('closeProfileBtn').addEventListener('click', () => document.getElementById('profileModal').classList.add('hidden'));
+        document.getElementById('saveProfileBtn').addEventListener('click', () => {
+            const nameVal = document.getElementById('playerNameInput').value.trim();
+            if (nameVal) profile.name = nameVal;
+            profile.avatar = selectedModalAvatar;
+            saveProfile();
+            updateAllUI();
+            document.getElementById('profileModal').classList.add('hidden');
+            showToast('¡Perfil actualizado!', 'success');
+        });
+
+        document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+            profile.history = [];
+            saveProfile();
+            renderRecentHistory();
+            showToast('Historial borrado.', 'info');
+        });
+
+        window.addEventListener('resize', () => {
+            if (currentGame && !document.getElementById('gameArena').classList.contains('hidden')) {
+                resizeGameCanvas();
+            }
+        });
+
+        // =========================
+        // PEERJS (ANDROID TV + MOBILE CAMERA)
+        // =========================
+        function syncStateToRemote() {
+            if (!tvRoomMode || !peerConn || !peerConn.open) return;
+            const targetEx = currentGame === 'runner' ? gameState.enemy?.exercise : gameState.targetExercise;
+            try {
+                peerConn.send({
+                    type: 'sync_state',
+                    game: currentGame,
+                    phasePrep: gameState.phasePrep || 'IDLE',
+                    phase: gameState.phase || 'RUNNING',
+                    targetExercise: targetEx || 'squat'
+                });
+            } catch (e) {}
+        }
+
+        function handleTvIncomingData(data) {
+            if (!data || !data.type) return;
+            if (data.type === 'pose_ready') {
+                if (gameState.phasePrep === 'WAITING_POSE') startPrepCountdown();
+            } else if (data.type === 'run_step') {
+                onRunnerStep();
+            } else if (data.type === 'exercise_rep') {
+                onExerciseRep();
+            } else if (data.type === 'hand_x' && typeof data.x === 'number') {
+                playerNormX = Math.max(0.08, Math.min(0.92, data.x));
+            } else if (data.type === 'kick') {
+                triggerPenaltyKick(data.dir || 'center');
+            }
+        }
+
+        function startTvMode() {
+            if (typeof Peer === 'undefined') {
+                showToast('PeerJS aún está cargando o sin conexión.', 'warn');
+                return;
+            }
+            if (peerInstance) { try { peerInstance.destroy(); } catch (e) {} }
+            const code = String(Math.floor(1000 + Math.random() * 9000));
+            const peerId = `fitkids-tv-${code}`;
+            document.getElementById('tvCodeBox').classList.remove('hidden');
+            document.getElementById('tvCodeDisplay').textContent = code;
+            document.getElementById('tvConnStatus').textContent = 'Conectando sala...';
+
+            peerInstance = new Peer(peerId);
+            peerInstance.on('open', () => {
+                tvRoomMode = true;
+                document.getElementById('tvConnStatus').textContent = 'Esperando celular...';
+                document.getElementById('castLinkBtnText').textContent = `TV: ${code}`;
+            });
+            peerInstance.on('connection', (conn) => {
+                peerConn = conn;
+                conn.on('open', () => {
+                    document.getElementById('tvConnStatus').textContent = '✅ ¡Celular conectado!';
+                    document.getElementById('castLinkBtnText').textContent = '📺 TV Conectada';
+                    showToast('¡Celular conectado a la TV!', 'success');
+                    syncStateToRemote();
+                });
+                conn.on('data', handleTvIncomingData);
+                conn.on('close', () => {
+                    document.getElementById('tvConnStatus').textContent = 'Celular desconectado';
+                    document.getElementById('castLinkBtnText').textContent = `TV: ${code}`;
+                });
+            });
+            peerInstance.on('error', () => {
+                document.getElementById('tvConnStatus').textContent = 'Error de red. Reintenta.';
+            });
+        }
+
+        async function connectMobileCamera() {
+            const code = document.getElementById('remoteCodeInput').value.trim();
+            if (code.length !== 4) {
+                showToast('Ingresa el código de 4 dígitos de la TV.', 'warn');
+                return;
+            }
+            if (typeof Peer === 'undefined') {
+                showToast('PeerJS no disponible sin internet.', 'warn');
+                return;
+            }
+            if (peerInstance) { try { peerInstance.destroy(); } catch (e) {} }
+
+            peerInstance = new Peer();
+            peerInstance.on('open', () => {
+                const conn = peerInstance.connect(`fitkids-tv-${code}`);
+                peerConn = conn;
+                conn.on('open', async () => {
+                    remoteCamMode = true;
+                    document.getElementById('castLinkModal').classList.add('hidden');
+                    document.getElementById('remoteCamOverlay').classList.remove('hidden');
+                    showToast('¡Conectado a la TV!', 'success');
+                    await startRemoteCameraStream();
+                });
+                conn.on('data', (msg) => {
+                    if (msg && msg.type === 'sync_state') {
+                        remoteTvState = msg;
+                        poseHoldFrames = 0;
+                        stage = 'UP';
+                        const label = !msg.game
+                            ? 'Elige un juego en la TV...'
+                            : msg.phasePrep === 'WAITING_POSE'
+                            ? 'Ponte en posición frente a la cámara'
+                            : msg.game === 'stars'
+                            ? 'Mueve tus manos (Lluvia de Estrellas)'
+                            : msg.game === 'runner' && msg.phase === 'RUNNING'
+                            ? '¡Corre en el lugar!'
+                            : `Haz ${msg.targetExercise === 'squat' ? 'Sentadillas' : msg.targetExercise === 'jumping_jack' ? 'Jumping Jacks' : 'Brazos Arriba'}`;
+                        document.getElementById('remoteSyncLabel').textContent = `TV: ${label}`;
+                    }
+                });
+                conn.on('close', disconnectRemoteCamera);
+            });
+            peerInstance.on('error', () => {
+                showToast('No se encontró la TV con ese código.', 'warn');
+            });
+        }
+
+        async function startRemoteCameraStream() {
+            const rVideo = document.getElementById('remoteVideo');
+            const rCanvas = document.getElementById('remoteCamCanvas');
+            const rCtx = rCanvas.getContext('2d');
+            try {
+                if (rVideo.srcObject) rVideo.srcObject.getTracks().forEach(t => t.stop());
+                const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: remoteFacingMode, width: 640, height: 480 }, audio: false });
+                rVideo.srcObject = stream;
+                await rVideo.play();
+                rCanvas.width = rVideo.videoWidth || 640;
+                rCanvas.height = rVideo.videoHeight || 480;
+
+                const loop = async () => {
+                    if (!remoteCamMode) return;
+                    rCtx.drawImage(rVideo, 0, 0, rCanvas.width, rCanvas.height);
+                    if (detector) {
+                        try {
+                            const poses = await detector.estimatePoses(rVideo);
+                            if (poses && poses.length > 0) {
+                                const kps = poses[0].keypoints;
+                                drawSkeleton(rCtx, kps);
+                                processRemotePose(kps, rCanvas.width);
+                            }
+                        } catch (e) {}
+                    }
+                    requestAnimationFrame(loop);
+                };
+                requestAnimationFrame(loop);
+            } catch (e) {
+                showToast('No se pudo abrir la cámara del celular. Usa los botones inferiores.', 'warn');
+            }
+        }
+
+        function processRemotePose(keypoints, width) {
+            if (!peerConn || !peerConn.open || !remoteTvState.game) return;
+            const kpMap = {};
+            keypoints.forEach(k => kpMap[k.name] = k);
+
+            if (remoteTvState.phasePrep === 'WAITING_POSE') {
+                const prevGame = currentGame;
+                currentGame = remoteTvState.game;
+                const ready = checkStartingPoseReady(kpMap);
+                currentGame = prevGame;
+                if (ready) {
+                    poseHoldFrames++;
+                    if (poseHoldFrames >= 10) {
+                        peerConn.send({ type: 'pose_ready' });
+                        poseHoldFrames = 0;
+                    }
+                } else {
+                    poseHoldFrames = 0;
+                }
+                return;
+            }
+            if (remoteTvState.phasePrep !== 'PLAYING') return;
+
+            if (remoteTvState.game === 'penalty') {
+                const dir = detectBallImpact(kpMap, width, document.getElementById('remoteCamCanvas').height || 480);
+                if (dir) peerConn.send({ type: 'kick', dir });
+                return;
+            }
+
+            if (remoteTvState.game === 'stars') {
+                const lw = kpMap.left_wrist, rw = kpMap.right_wrist, nose = kpMap.nose;
+                let rawX = null;
+                if (lw?.score > 0.3 && rw?.score > 0.3) rawX = ((lw.x + rw.x) / 2) / width;
+                else if (nose?.score > 0.3) rawX = nose.x / width;
+                if (rawX !== null) peerConn.send({ type: 'hand_x', x: 1 - rawX });
+                return;
+            }
+
+            if (remoteTvState.game === 'runner' && remoteTvState.phase === 'RUNNING') {
+                const lk = kpMap.left_knee, rk = kpMap.right_knee;
+                if (lk?.score > 0.28 && rk?.score > 0.28) {
+                    const diff = lk.y - rk.y;
+                    if (diff < -18 && runKneeSide !== 'left') { runKneeSide = 'left'; peerConn.send({ type: 'run_step' }); }
+                    else if (diff > 18 && runKneeSide !== 'right') { runKneeSide = 'right'; peerConn.send({ type: 'run_step' }); }
+                }
+                return;
+            }
+
+            const ex = remoteTvState.targetExercise;
+            if (ex === 'squat') {
+                const trip = kpMap.left_hip?.score > 0.25 && kpMap.left_knee?.score > 0.25 && kpMap.left_ankle?.score > 0.25
+                    ? [kpMap.left_hip, kpMap.left_knee, kpMap.left_ankle]
+                    : [kpMap.right_hip, kpMap.right_knee, kpMap.right_ankle];
+                if (trip.every(p => p && p.score > 0.25)) {
+                    const ang = calculateAngle(...trip);
+                    if (ang <= 125 && stage === 'UP') stage = 'DOWN';
+                    else if (ang >= 155 && stage === 'DOWN') { stage = 'UP'; peerConn.send({ type: 'exercise_rep', exercise: 'squat' }); }
+                }
+            } else if (ex === 'jumping_jack') {
+                const trip = [kpMap.left_hip, kpMap.left_shoulder, kpMap.left_wrist];
+                if (trip.every(p => p && p.score > 0.25)) {
+                    const ang = calculateAngle(...trip);
+                    if (ang >= 120 && stage === 'UP') stage = 'DOWN';
+                    else if (ang <= 55 && stage === 'DOWN') { stage = 'UP'; peerConn.send({ type: 'exercise_rep', exercise: 'jumping_jack' }); }
+                }
+            } else if (ex === 'arms_up') {
+                const ls = kpMap.left_shoulder, lw = kpMap.left_wrist, rs = kpMap.right_shoulder, rw = kpMap.right_wrist;
+                if (ls?.score > 0.25 && lw?.score > 0.25 && rs?.score > 0.25 && rw?.score > 0.25) {
+                    if (lw.y < ls.y - 25 && rw.y < rs.y - 25 && stage === 'UP') stage = 'DOWN';
+                    else if (lw.y > ls.y + 10 && rw.y > rs.y + 10 && stage === 'DOWN') { stage = 'UP'; peerConn.send({ type: 'exercise_rep', exercise: 'arms_up' }); }
+                }
+            }
+        }
+
+        function disconnectRemoteCamera() {
+            remoteCamMode = false;
+            const rVideo = document.getElementById('remoteVideo');
+            if (rVideo.srcObject) { rVideo.srcObject.getTracks().forEach(t => t.stop()); rVideo.srcObject = null; }
+            document.getElementById('remoteCamOverlay').classList.add('hidden');
+            if (peerConn) { try { peerConn.close(); } catch (e) {} peerConn = null; }
+        }
+
+        document.getElementById('openCastLinkBtn').addEventListener('click', () => document.getElementById('castLinkModal').classList.remove('hidden'));
+        document.getElementById('closeCastLinkBtn').addEventListener('click', () => document.getElementById('castLinkModal').classList.add('hidden'));
+        document.getElementById('startTvModeBtn').addEventListener('click', startTvMode);
+        document.getElementById('connectMobileBtn').addEventListener('click', connectMobileCamera);
+        document.getElementById('disconnectRemoteBtn').addEventListener('click', disconnectRemoteCamera);
+        document.getElementById('flipRemoteCamBtn').addEventListener('click', () => {
+            remoteFacingMode = remoteFacingMode === 'user' ? 'environment' : 'user';
+            startRemoteCameraStream();
+        });
+        document.getElementById('remoteSendReadyBtn').addEventListener('click', () => { if (peerConn?.open) peerConn.send({ type: 'pose_ready' }); });
+        document.getElementById('remoteSendStepBtn').addEventListener('click', () => { if (peerConn?.open) peerConn.send({ type: 'run_step' }); });
+        document.getElementById('remoteSendRepBtn').addEventListener('click', () => { if (peerConn?.open) peerConn.send({ type: 'exercise_rep' }); });
+
+        window.addEventListener('load', () => {
+            loadProfile();
+            updateAllUI();
+            initDetector();
+            if (window.lucide) lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
