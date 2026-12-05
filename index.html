@@ -378,41 +378,43 @@
                     </button>
                 </article>
 
-                <!-- Card 5: Salto al Aro (Básquet RA) -->
+                <!-- Card 5: Súper Salto (Medidor en cm) -->
                 <article class="pixar-card p-5 flex flex-col justify-between gap-4 border-orange-300 border-b-orange-500 hover:-translate-y-1 transition-transform">
                     <div class="flex flex-col gap-3">
-                        <div class="h-40 rounded-2xl overflow-hidden border-2 border-orange-300 relative shadow-inner bg-gradient-to-b from-amber-200 via-orange-200 to-amber-100">
+                        <div class="h-40 rounded-2xl overflow-hidden border-2 border-orange-300 relative shadow-inner bg-gradient-to-b from-sky-200 via-amber-100 to-emerald-200">
                             <svg viewBox="0 0 300 160" class="w-full h-full">
-                                <rect x="235" y="18" width="14" height="72" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
-                                <rect x="228" y="45" width="7" height="22" fill="#ef4444"/>
-                                <line x1="176" y1="62" x2="235" y2="62" stroke="#ea580c" stroke-width="6" stroke-linecap="round"/>
-                                <path d="M180 65 L188 96 L222 96 L230 65" fill="none" stroke="#ffffff" stroke-width="2.5"/>
-                                <path d="M192 65 L196 96 M205 65 L205 96 M218 65 L214 96" stroke="#ffffff" stroke-width="2"/>
-                                <ellipse cx="110" cy="146" rx="22" ry="5" fill="#000" opacity="0.18"/>
-                                <circle cx="110" cy="96" r="18" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>
-                                <circle cx="115" cy="92" r="3" fill="#0f172a"/>
-                                <path d="M122 86 L165 66" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/>
-                                <circle cx="168" cy="64" r="6" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+                                <!-- Giant Ruler -->
+                                <rect x="226" y="14" width="36" height="132" rx="8" fill="#fef08a" stroke="#ca8a04" stroke-width="3"/>
+                                <line x1="226" y1="36" x2="244" y2="36" stroke="#ca8a04" stroke-width="2.5"/>
+                                <line x1="226" y1="60" x2="238" y2="60" stroke="#ca8a04" stroke-width="2"/>
+                                <line x1="226" y1="84" x2="244" y2="84" stroke="#ca8a04" stroke-width="2.5"/>
+                                <line x1="226" y1="108" x2="238" y2="108" stroke="#ca8a04" stroke-width="2"/>
+                                <line x1="226" y1="132" x2="244" y2="132" stroke="#ca8a04" stroke-width="2.5"/>
+                                <!-- Jumping Character -->
+                                <ellipse cx="120" cy="144" rx="26" ry="6" fill="#000" opacity="0.18"/>
+                                <path d="M120 128 L120 96" stroke="#38bdf8" stroke-width="4" stroke-dasharray="4 4"/>
+                                <circle cx="120" cy="68" r="24" fill="#fb923c" stroke="#9a3412" stroke-width="3"/>
+                                <circle cx="112" cy="64" r="3.5" fill="#0f172a"/><circle cx="128" cy="64" r="3.5" fill="#0f172a"/>
+                                <path d="M113 74 Q120 80 127 74" stroke="#7c2d12" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                <text x="172" y="54" font-size="18" font-weight="900" fill="#ea580c">42 cm!</text>
                             </svg>
-                            <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-orange-400 border-2 border-orange-700 text-white text-[10px] font-black uppercase shadow-sm">¡Salto RA!</span>
+                            <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-orange-400 border-2 border-orange-700 text-white text-[10px] font-black uppercase shadow-sm">¡Altura!</span>
                         </div>
-                        <div class="flex-1 flex flex-col gap-2">
-                            <div>
-                                <h3 class="text-xl font-bold text-slate-900">5. Salto al Aro (Básquet RA)</h3>
-                                <p class="text-xs text-slate-600 font-bold mt-1 leading-relaxed">
-                                    ¡Salta y toca el aro de básquet de perfil! Cada vez que lo tocas sube más alto. Si fallas 3 saltos seguidos termina y registra tu altura récord.
-                                </p>
-                            </div>
-                            <div class="flex flex-wrap gap-1.5 text-[11px] font-extrabold">
-                                <span class="px-2.5 py-1 rounded-xl bg-orange-100 text-orange-900 border border-orange-200">🏀 Aro sube por nivel</span>
-                                <span class="px-2.5 py-1 rounded-xl bg-rose-100 text-rose-800 border border-rose-200">📏 Récord de altura</span>
-                            </div>
-                            <button data-game="basketball" class="launch-game-btn btn-3d btn-orange w-full md:w-auto px-6 py-3 rounded-2xl font-title text-base font-bold flex items-center justify-center gap-2 mt-1">
-                                <i data-lucide="play" class="w-4 h-4 fill-current"></i>
-                                ¡Saltar al Aro!
-                            </button>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">5. Súper Salto</h3>
+                            <p class="text-xs text-slate-600 font-bold mt-1 leading-relaxed">
+                                ¡Salta lo más alto que puedas! Tienes 3 intentos para medir tu altura en centímetros usando tu cuerpo como referencia.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 text-[11px] font-extrabold">
+                            <span class="px-2.5 py-1 rounded-xl bg-orange-100 text-orange-900 border border-orange-200">🦘 3 Intentos</span>
+                            <span class="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-900 border border-amber-200">📏 Medición en cm</span>
                         </div>
                     </div>
+                    <button data-game="jump" class="launch-game-btn btn-3d btn-orange w-full py-3.5 rounded-2xl font-title text-base font-bold flex items-center justify-center gap-2">
+                        <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                        ¡Medir mi Salto!
+                    </button>
                 </article>
 
                 <!-- Card 6: ¡Escapa del Monstruo! -->
@@ -645,6 +647,9 @@
                         <button id="simRunBtn" class="btn-3d btn-green px-4 py-2 rounded-xl font-black text-xs">
                             🏃 Correr (+Paso)
                         </button>
+                        <button id="simRunnerJumpBtn" class="btn-3d btn-blue px-4 py-2 rounded-xl font-black text-xs">
+                            🦘 Saltar
+                        </button>
                         <button id="simExerciseBtn" class="btn-3d btn-orange px-4 py-2 rounded-xl font-black text-xs">
                             ⚡ Hacer Ejercicio (+1 Rep)
                         </button>
@@ -675,10 +680,8 @@
                         <button id="simKickRightBtn" class="btn-3d btn-blue px-3.5 py-2 rounded-xl font-black text-xs">⚽ Patear Derecha</button>
                     </div>
 
-                    <div id="simBasketballBtns" class="hidden flex-wrap items-center justify-center gap-2 bg-white/95 p-2 rounded-2xl border-2 border-b-4 border-orange-400 shadow-xl">
-                        <button id="simJumpHitBtn" class="btn-3d btn-green px-4 py-2 rounded-xl font-black text-xs">🏀 Saltar y Tocar Aro</button>
-                        <button id="simJumpMissBtn" class="btn-3d btn-coral px-4 py-2 rounded-xl font-black text-xs">💨 Saltar sin Llegar</button>
-                        <button id="simStepBackBtn" class="btn-3d btn-blue px-3.5 py-2 rounded-xl font-black text-xs">📷 Simular Alejarse</button>
+                    <div id="simJumpBtns" class="hidden flex-wrap items-center justify-center gap-2 bg-white/95 p-2 rounded-2xl border-2 border-b-4 border-orange-400 shadow-xl">
+                        <button id="simDoJumpBtn" class="btn-3d btn-orange px-5 py-2.5 rounded-xl font-black text-sm">🦘 ¡Saltar Ahora!</button>
                     </div>
                 </div>
             </div>
@@ -860,13 +863,13 @@
                     { icon: '🧤', text: 'El arquero humano se lanzará para atajarla. ¡Mete la mayor cantidad de goles en 5 tiros!' }
                 ]
             },
-            basketball: {
-                emoji: '🏀',
-                title: 'Salto al Aro (Básquet RA)',
+            jump: {
+                emoji: '🦘',
+                title: 'Súper Salto',
                 steps: [
-                    { icon: '🦘', text: 'Salta frente a la cámara para tocar con tu mano el aro de básquet de perfil.' },
-                    { icon: '📈', text: 'Cada vez que lo tocas, el aro sube más alto. Si fallas 3 saltos seguidos, termina el juego.' },
-                    { icon: '📷', text: 'Si el aro sube demasiado y sale de imagen, te avisaremos que te alejes un poco de la cámara.' }
+                    { icon: '🧍', text: 'Párate de cuerpo entero frente a la cámara para calibrar tu altura.' },
+                    { icon: '🚀', text: 'Salta verticalmente lo más alto que puedas cuando empiece la cuenta.' },
+                    { icon: '📏', text: 'Tienes 3 intentos para lograr tu mejor marca en centímetros.' }
                 ]
             },
             chase: {
@@ -910,7 +913,7 @@
                 starsGo: '¡Atrapa todas las estrellas!',
                 rocketGo: '¡Carga el cohete haciendo sentadillas!',
                 penaltyGo: '¡Patea la pelota hacia el arco!',
-                bballGo: '¡Salta y toca el aro de básquet!',
+                jumpGo: '¡Salta lo más alto que puedas!',
                 chaseGo: '¡Corre rápido que te atrapa el monstruo!'
             },
             en: {
@@ -927,7 +930,7 @@
                 starsGo: 'Catch all the stars!',
                 rocketGo: 'Charge the rocket with squats!',
                 penaltyGo: 'Kick the ball toward the goal!',
-                bballGo: 'Jump and touch the basketball hoop!',
+                jumpGo: 'Jump as high as you can!',
                 chaseGo: 'Run fast! The monster is chasing you!'
             },
             pt: {
@@ -944,7 +947,7 @@
                 starsGo: 'Pegue todas as estrelas!',
                 rocketGo: 'Carregue o foguete fazendo agachamentos!',
                 penaltyGo: 'Chute a bola para o gol!',
-                bballGo: 'Pule e toque a cesta de basquete!',
+                jumpGo: 'Pule o mais alto que puder!',
                 chaseGo: 'Corra rápido que o monstro vai te pegar!'
             }
         };
@@ -1307,14 +1310,13 @@
         }
 
         function checkStartingPoseReady(kpMap) {
-            if (currentGame === 'basketball') {
+            if (currentGame === 'jump') {
                 const hasHead = kpMap.nose?.score > 0.25;
-                const hasShoulders = kpMap.left_shoulder?.score > 0.24 || kpMap.right_shoulder?.score > 0.24;
                 const hasHips = kpMap.left_hip?.score > 0.24 || kpMap.right_hip?.score > 0.24;
-                const hasAnkles = kpMap.left_ankle?.score > 0.22 || kpMap.right_ankle?.score > 0.22;
-                if (hasHead && hasShoulders && hasHips && hasAnkles) {
-                    const headNormY = kpMap.nose.y / (camCanvas.height || 480);
-                    gameState.detectedHeadNormY = headNormY;
+                const ankle = kpMap.left_ankle?.score > 0.22 ? kpMap.left_ankle : kpMap.right_ankle;
+                if (hasHead && hasHips && ankle?.score > 0.22) {
+                    const ch = camCanvas.height || 480;
+                    gameState.calibratedBodyNormH = Math.max(0.35, (ankle.y - kpMap.nose.y) / ch);
                     return true;
                 }
                 return false;
@@ -1378,51 +1380,30 @@
             }
             if (gameState.phasePrep !== 'PLAYING') return;
 
-            if (currentGame === 'basketball') {
-                const lSh = kpMap.left_shoulder, rSh = kpMap.right_shoulder;
-                const shY = lSh?.score > 0.15 && rSh?.score > 0.15 ? (lSh.y + rSh.y) / 2
-                    : lSh?.score > 0.15 ? lSh.y : rSh?.score > 0.15 ? rSh.y : null;
-                const hip = kpMap.left_hip?.score > 0.15 ? kpMap.left_hip : kpMap.right_hip;
+            if (currentGame === 'jump') {
+                const lHip = kpMap.left_hip, rHip = kpMap.right_hip;
+                const hipY = lHip?.score > 0.22 && rHip?.score > 0.22 ? (lHip.y + rHip.y) / 2
+                    : lHip?.score > 0.22 ? lHip.y : rHip?.score > 0.22 ? rHip.y : null;
+                if (hipY === null) return;
 
-                if (gameState.needStepBack && shY !== null && hip?.score > 0.15) {
-                    const torsoRatio = Math.abs(hip.y - shY) / camCanvas.height;
-                    if (torsoRatio < 0.22) onBasketballStepBackConfirmed();
-                }
-
-                const lw = kpMap.left_wrist, rw = kpMap.right_wrist, nose = kpMap.nose;
-                const camW = camCanvas.width || 640;
                 const camH = camCanvas.height || 480;
-                const reachedHoopHeight = () => {
-                    for (const pt of [lw, rw]) {
-                        if (pt && pt.score >= 0.18) {
-                            const ny = pt.y / camH;
-                            if (ny <= gameState.hoopNormY + 0.12) return true;
-                        }
-                    }
-                    if (nose && nose.score >= 0.22) {
-                        const estHandY = (nose.y / camH) - 0.16;
-                        if (estHandY <= gameState.hoopNormY + 0.06) return true;
-                    }
-                    return false;
-                };
+                const normHipY = hipY / camH;
+                if (gameState.baseHipY === null) gameState.baseHipY = normHipY;
 
-                if (shY !== null) {
-                    const normShY = shY / camH;
-                    if (gameState.baseShoulderY === null) gameState.baseShoulderY = normShY;
-                    if (!gameState.isAirborne) {
-                        gameState.baseShoulderY = gameState.baseShoulderY * 0.90 + normShY * 0.10;
-                        if (gameState.baseShoulderY - normShY > 0.038) {
-                            gameState.isAirborne = true;
-                            gameState.touchedThisJump = false;
-                        }
-                    } else {
-                        if (!gameState.touchedThisJump && reachedHoopHeight()) {
-                            onBasketballTouchHoop();
-                        }
-                        if (normShY >= gameState.baseShoulderY - 0.012) {
-                            gameState.isAirborne = false;
-                            if (!gameState.touchedThisJump) onBasketballMissJump();
-                        }
+                if (!gameState.isAirborne) {
+                    gameState.baseHipY = gameState.baseHipY * 0.90 + normHipY * 0.10;
+                    if (gameState.baseHipY - normHipY > 0.032) {
+                        gameState.isAirborne = true;
+                        gameState.peakLiftNorm = gameState.baseHipY - normHipY;
+                    }
+                } else {
+                    const lift = gameState.baseHipY - normHipY;
+                    if (lift > gameState.peakLiftNorm) gameState.peakLiftNorm = lift;
+                    if (normHipY >= gameState.baseHipY - 0.012) {
+                        gameState.isAirborne = false;
+                        const bodyH = gameState.calibratedBodyNormH || 0.65;
+                        const cm = Math.max(5, Math.min(95, Math.round((gameState.peakLiftNorm / bodyH) * 130)));
+                        onJumpRecorded(cm);
                     }
                 }
                 return;
@@ -1479,6 +1460,15 @@
                         }
                     }
                     gameState.lastJogShY = shY;
+                }
+                // Detect upward jump during Runner to dodge obstacles
+                if (currentGame === 'runner' && lSh?.score > 0.22 && rSh?.score > 0.22) {
+                    const normShY = ((lSh.y + rSh.y) / 2) / (camCanvas.height || 480);
+                    if (gameState.baseRunShY == null) gameState.baseRunShY = normShY;
+                    gameState.baseRunShY = gameState.baseRunShY * 0.94 + normShY * 0.06;
+                    if (gameState.baseRunShY - normShY > 0.048) {
+                        onRunnerJump();
+                    }
                 }
                 if (stepped) {
                     if (currentGame === 'runner') onRunnerStep();
@@ -1584,7 +1574,7 @@
             setFlexVisible(document.getElementById('simStarsBtns'), false, 'flex');
             setFlexVisible(document.getElementById('simRocketBtns'), false, 'flex');
             setFlexVisible(document.getElementById('simPenaltyBtns'), false, 'flex');
-            setFlexVisible(document.getElementById('simBasketballBtns'), false, 'flex');
+            setFlexVisible(document.getElementById('simJumpBtns'), false, 'flex');
             const tvUsingRemote = tvRoomMode && peerConn && peerConn.open;
             document.getElementById('camPipBox').classList.toggle('hidden', tvUsingRemote || gameType === 'penalty' || gameType === 'basketball');
             document.getElementById('tvConnectedHudBadge').classList.toggle('hidden', !tvUsingRemote);
@@ -1595,7 +1585,7 @@
             else if (gameType === 'stars') initStarsGame();
             else if (gameType === 'rocket') initRocketGame();
             else if (gameType === 'penalty') initPenaltyGame();
-            else if (gameType === 'basketball') initBasketballGame();
+            else if (gameType === 'jump') initJumpGame();
             else if (gameType === 'chase') initChaseGame();
 
             showWaitingPoseOverlay();
@@ -1645,7 +1635,7 @@
             if (currentGame === 'stars') setFlexVisible(document.getElementById('simStarsBtns'), true, 'flex');
             if (currentGame === 'rocket') setFlexVisible(document.getElementById('simRocketBtns'), true, 'flex');
             if (currentGame === 'penalty') setFlexVisible(document.getElementById('simPenaltyBtns'), true, 'flex');
-            if (currentGame === 'basketball') setFlexVisible(document.getElementById('simBasketballBtns'), true, 'flex');
+            if (currentGame === 'jump') setFlexVisible(document.getElementById('simJumpBtns'), true, 'flex');
         }
 
         function showWaitingPoseOverlay() {
@@ -1698,6 +1688,39 @@
             }, 900);
         }
 
+        function startBetweenLevelCountdown(nextLevel) {
+            gameState.phasePrep = 'COUNTDOWN';
+            clearInterval(countdownIntervalId);
+            const overlay = document.getElementById('prepOverlay');
+            overlay.classList.remove('hidden');
+            document.getElementById('simReadyPoseBtn').classList.add('hidden');
+            document.getElementById('prepIcon').classList.add('hidden');
+            document.getElementById('prepTitle').textContent = `¡Nivel ${nextLevel} Desbloqueado!`;
+            document.getElementById('prepDesc').textContent = '¡El monstruo ahora corre más rápido! Prepárate...';
+            const numEl = document.getElementById('prepCountdownNum');
+            numEl.classList.remove('hidden');
+
+            let count = 3;
+            numEl.textContent = count;
+            playTone('E5', '16n');
+
+            countdownIntervalId = setInterval(() => {
+                count--;
+                if (count > 0) {
+                    numEl.textContent = count;
+                    playTone('E5', '16n');
+                } else {
+                    clearInterval(countdownIntervalId);
+                    numEl.textContent = '¡YA!';
+                    playTone('C6', '8n');
+                    setTimeout(() => {
+                        overlay.classList.add('hidden');
+                        gameState.phasePrep = 'PLAYING';
+                    }, 500);
+                }
+            }, 900);
+        }
+
         function beginActivePlay() {
             gameState.phasePrep = 'PLAYING';
             syncStateToRemote();
@@ -1730,13 +1753,8 @@
             } else if (currentGame === 'penalty') {
                 gameState.readyTimestamp = Date.now();
                 speakKids((VOICE_STRINGS[currentLang] || VOICE_STRINGS.es).penaltyGo);
-            } else if (currentGame === 'basketball') {
-                if (typeof gameState.detectedHeadNormY === 'number') {
-                    gameState.hoopNormY = Math.max(0.16, Math.min(0.42, gameState.detectedHeadNormY - 0.14));
-                } else {
-                    gameState.hoopNormY = 0.28;
-                }
-                speakKids((VOICE_STRINGS[currentLang] || VOICE_STRINGS.es).bballGo);
+            } else if (currentGame === 'jump') {
+                speakKids((VOICE_STRINGS[currentLang] || VOICE_STRINGS.es).jumpGo);
             } else if (currentGame === 'chase') {
                 speakKids((VOICE_STRINGS[currentLang] || VOICE_STRINGS.es).chaseGo);
                 startChaseLoop();
@@ -1774,7 +1792,7 @@
                 profile.monstersDefeated += (gameState.defeatedCount || 0);
             }
 
-            const gameNames = { runner: 'Camino de Héroes', stars: 'Lluvia de Estrellas', rocket: 'Cohete Turbo', penalty: 'Penales RA', basketball: 'Salto al Aro', chase: '¡Escapa del Monstruo!' };
+            const gameNames = { runner: 'Camino de Héroes', stars: 'Lluvia de Estrellas', rocket: 'Cohete Turbo', penalty: 'Penales RA', jump: 'Súper Salto', chase: '¡Escapa del Monstruo!' };
             profile.history.unshift({
                 title: gameNames[finishedGame] || 'Minijuego',
                 points: pts,
@@ -1829,7 +1847,7 @@
                 phase: 'RUNNING',
                 score: 0,
                 distance: 0,
-                nextEnemyDist: 100,
+                nextEnemyDist: 110,
                 enemyIndex: 0,
                 defeatedCount: 0,
                 enemy: null,
@@ -1837,13 +1855,30 @@
                 enemyMaxHp: 0,
                 projectiles: [],
                 scrollX: 0,
-                heroBounce: 0
+                heroBounce: 0,
+                heroJumpHeight: 0,
+                jumpVel: 0,
+                stunUntil: 0,
+                obstacleX: 0.85,
+                obstacleActive: true,
+                obstacleType: '🪵',
+                baseRunShY: null
             };
             speakKids('¡Corre en el lugar por el camino para encontrar al primer monstruo!');
         }
 
+        function onRunnerJump() {
+            if (currentGame !== 'runner' || gameState.phasePrep !== 'PLAYING' || gameState.phase !== 'RUNNING') return;
+            if (Date.now() < (gameState.stunUntil || 0)) return;
+            if (gameState.heroJumpHeight <= 2) {
+                gameState.jumpVel = 18;
+                playTone('G4', '16n');
+            }
+        }
+
         function onRunnerStep() {
             if (currentGame !== 'runner' || gameState.phasePrep !== 'PLAYING' || gameState.phase !== 'RUNNING') return;
+            if (Date.now() < (gameState.stunUntil || 0)) return;
             gameState.distance += 20;
             gameState.scrollX += 72;
             gameState.heroBounce = 18;
@@ -1852,7 +1887,32 @@
             playTone('E4', '32n');
             document.getElementById('arenaScore').textContent = gameState.score;
 
+            if (gameState.obstacleActive) {
+                gameState.obstacleX -= 0.14;
+                if (gameState.obstacleX <= 0.30 && gameState.obstacleX >= 0.18) {
+                    if (gameState.heroJumpHeight > 22) {
+                        // Cleared obstacle!
+                        gameState.score += 25;
+                        document.getElementById('arenaScore').textContent = gameState.score;
+                        gameState.obstacleActive = false;
+                        playTone('C6', '16n');
+                    } else {
+                        // Hit obstacle -> Brake / Stun for 1.2s
+                        gameState.stunUntil = Date.now() + 1200;
+                        gameState.obstacleActive = false;
+                        playTone('C3', '8n');
+                    }
+                } else if (gameState.obstacleX < 0.12) {
+                    gameState.obstacleActive = false;
+                }
+            } else if (gameState.distance < gameState.nextEnemyDist - 35 && Math.random() < 0.45) {
+                gameState.obstacleActive = true;
+                gameState.obstacleX = 0.92;
+                gameState.obstacleType = Math.random() < 0.5 ? '🪵' : '🪨';
+            }
+
             if (gameState.distance >= gameState.nextEnemyDist) {
+                gameState.obstacleActive = false;
                 startRunnerBattle();
             }
         }
@@ -1904,7 +1964,9 @@
 
                     gameState.enemyIndex++;
                     gameState.phase = 'RUNNING';
-                    gameState.nextEnemyDist = gameState.distance + 100;
+                    gameState.nextEnemyDist = gameState.distance + 110;
+                    gameState.obstacleActive = true;
+                    gameState.obstacleX = 0.90;
                     document.getElementById('arenaInstruction').textContent = '¡Genial! ¡Sigue corriendo por el camino!';
                     speakKids('¡Monstruo derrotado! ¡Sigue corriendo!');
                     syncStateToRemote();
@@ -2275,232 +2337,191 @@
         }
 
         // =========================
-        // GAME 5: SALTO AL ARO (BÁSQUET RA)
+        // GAME 5: SÚPER SALTO (MEDIDOR EN CM)
         // =========================
-        function initBasketballGame() {
-            document.getElementById('arenaGameTitle').textContent = 'Salto al Aro (Básquet RA)';
-            document.getElementById('arenaInstruction').textContent = '¡Salta y toca el aro de perfil con tu mano!';
-            syncStateToRemote();
-            document.getElementById('arenaTimer').textContent = '150 cm | Fallos: 0/3';
-
+        function initJumpGame() {
+            document.getElementById('arenaGameTitle').textContent = 'Súper Salto';
+            document.getElementById('arenaInstruction').textContent = '¡Salta lo más alto posible! (3 intentos)';
+            document.getElementById('arenaTimer').textContent = 'Intento 1/3';
             gameState = {
                 score: 0,
-                hoopHeightCm: 150,
-                maxHeightReached: 150,
-                hoopNormY: 0.52,
-                missedJumps: 0,
-                touchedThisJump: false,
-                baseShoulderY: null,
+                attempts: [],
+                bestCm: 0,
+                baseHipY: null,
+                calibratedBodyNormH: 0.65,
                 isAirborne: false,
-                needStepBack: false,
-                simJumpAnim: 0,
+                peakLiftNorm: 0,
+                displayCm: 0,
+                animHeight: 0,
                 flashMsg: '',
                 flashTimer: 0
             };
         }
 
-        function onBasketballTouchHoop() {
-            if (currentGame !== 'basketball' || gameState.phasePrep !== 'PLAYING') return;
-            gameState.touchedThisJump = true;
-            gameState.missedJumps = 0;
-            gameState.score += 60;
-            gameState.hoopHeightCm += 12;
-            gameState.maxHeightReached = Math.max(gameState.maxHeightReached, gameState.hoopHeightCm);
-            gameState.hoopNormY = Math.max(0.06, gameState.hoopNormY - 0.07);
-            gameState.flashMsg = `🏀 ¡TOCADO! ${gameState.hoopHeightCm} cm`;
-            gameState.flashTimer = 45;
+        function onJumpRecorded(cm) {
+            if (currentGame !== 'jump' || gameState.phasePrep !== 'PLAYING' || gameState.attempts.length >= 3) return;
+            gameState.attempts.push(cm);
+            gameState.bestCm = Math.max(gameState.bestCm, cm);
+            gameState.displayCm = cm;
+            gameState.animHeight = 1;
+            gameState.score += cm * 5;
+            gameState.flashMsg = `🦘 ¡${cm} cm!`;
+            gameState.flashTimer = 50;
             playVictoryFanfare();
             document.getElementById('arenaScore').textContent = gameState.score;
-            document.getElementById('arenaTimer').textContent = `${gameState.hoopHeightCm} cm | Fallos: 0/3`;
-            syncStateToRemote();
+            document.getElementById('arenaTimer').textContent = `Intento ${Math.min(3, gameState.attempts.length + 1)}/3`;
 
-            if (gameState.hoopNormY <= 0.14) {
-                gameState.needStepBack = true;
-                document.getElementById('arenaInstruction').textContent = '📷 ¡Aro muy alto! Aléjate de la cámara para que entre en plano';
-                speakKids((VOICE_STRINGS[currentLang] || VOICE_STRINGS.es).stepBackVoice);
+            if (gameState.attempts.length >= 3) {
+                setTimeout(() => {
+                    if (currentGame !== 'jump') return;
+                    const stars = Math.max(1, Math.floor(gameState.bestCm / 12));
+                    finishGameWithScore(
+                        gameState.score,
+                        stars,
+                        `¡Tu mejor salto fue de ${gameState.bestCm} cm! (${gameState.attempts.join(' cm, ')} cm)`,
+                        `📏 ¡Récord: ${gameState.bestCm} cm!`
+                    );
+                }, 1200);
             }
         }
 
-        function onBasketballMissJump() {
-            if (currentGame !== 'basketball' || gameState.phasePrep !== 'PLAYING') return;
-            gameState.missedJumps++;
-            gameState.flashMsg = `💨 Casi (${gameState.missedJumps}/3 fallos)`;
-            gameState.flashTimer = 40;
-            playTone('C3', '16n');
-            document.getElementById('arenaTimer').textContent = `${gameState.hoopHeightCm} cm | Fallos: ${gameState.missedJumps}/3`;
+        function drawJumpScene(w, h) {
+            const sky = gCtx.createLinearGradient(0, 0, 0, h);
+            sky.addColorStop(0, '#38bdf8');
+            sky.addColorStop(0.65, '#fef9c3');
+            sky.addColorStop(1, '#4ade80');
+            gCtx.fillStyle = sky;
+            gCtx.fillRect(0, 0, w, h);
 
-            if (gameState.missedJumps >= 3) {
-                const stars = Math.max(1, Math.floor((gameState.maxHeightReached - 140) / 15));
-                finishGameWithScore(
-                    gameState.score,
-                    stars,
-                    `¡Altura máxima alcanzada: ${gameState.maxHeightReached} cm!`,
-                    '🏀 ¡Récord de Salto!'
-                );
-            }
-        }
+            const groundY = h * 0.80;
+            gCtx.fillStyle = '#22c55e';
+            gCtx.fillRect(0, groundY, w, h - groundY);
 
-        function onBasketballStepBackConfirmed() {
-            if (currentGame !== 'basketball' || !gameState.needStepBack) return;
-            gameState.needStepBack = false;
-            gameState.hoopNormY = 0.28;
-            gameState.flashMsg = '✅ ¡Perfecto! ¡Sigue saltando!';
-            gameState.flashTimer = 40;
-            document.getElementById('arenaInstruction').textContent = '¡Salta y toca el aro de perfil con tu mano!';
-            syncStateToRemote();
-        }
-
-        function drawBasketballScene(w, h) {
-            if (isCameraRunning && !isSimMode && video.readyState >= 2) {
-                gCtx.save();
-                gCtx.translate(w, 0);
-                gCtx.scale(-1, 1);
-                gCtx.drawImage(video, 0, 0, w, h);
-                gCtx.restore();
-            } else {
-                const bg = gCtx.createLinearGradient(0, 0, 0, h);
-                bg.addColorStop(0, '#fde68a');
-                bg.addColorStop(0.75, '#fed7aa');
-                bg.addColorStop(1, '#d97706');
-                gCtx.fillStyle = bg;
-                gCtx.fillRect(0, 0, w, h);
-
-                if (gameState.simJumpAnim > 0) gameState.simJumpAnim = Math.max(0, gameState.simJumpAnim - 0.05);
-                const jumpOffset = Math.sin(gameState.simJumpAnim * Math.PI) * (h * 0.36);
-                gCtx.font = '76px Nunito';
-                gCtx.textAlign = 'center';
-                gCtx.fillText(profile.avatar, w * 0.38, h * 0.78 - jumpOffset);
-            }
-
-            if (gameState.phasePrep !== 'PLAYING') return;
-            const hoopX = w * 0.78;
-            const hoopY = Math.max(38, h * gameState.hoopNormY);
-
-            gCtx.fillStyle = '#475569';
-            gCtx.fillRect(hoopX + 54, hoopY - 60, 12, h - (hoopY - 60));
-            gCtx.fillStyle = '#ffffff';
-            gCtx.strokeStyle = '#0f172a';
+            // Giant Pixar Ruler on the Right
+            const rulerX = w * 0.72;
+            const rulerTop = h * 0.14;
+            const rulerH = groundY - rulerTop;
+            gCtx.fillStyle = '#fef08a';
+            gCtx.strokeStyle = '#ca8a04';
             gCtx.lineWidth = 4;
-            gCtx.fillRect(hoopX + 42, hoopY - 58, 16, 76);
-            gCtx.strokeRect(hoopX + 42, hoopY - 58, 16, 76);
-            gCtx.fillStyle = '#ef4444';
-            gCtx.fillRect(hoopX + 36, hoopY - 22, 6, 22);
-
-            gCtx.strokeStyle = '#ffffff';
-            gCtx.lineWidth = 2.5;
             gCtx.beginPath();
-            gCtx.moveTo(hoopX - 38, hoopY + 4);
-            gCtx.lineTo(hoopX - 28, hoopY + 38);
-            gCtx.lineTo(hoopX + 26, hoopY + 38);
-            gCtx.lineTo(hoopX + 36, hoopY + 4);
-            gCtx.stroke();
+            gCtx.roundRect(rulerX, rulerTop, 64, rulerH, 12);
+            gCtx.fill(); gCtx.stroke();
 
-            gCtx.strokeStyle = '#ea580c';
-            gCtx.lineWidth = 8;
-            gCtx.lineCap = 'round';
-            gCtx.beginPath();
-            gCtx.moveTo(hoopX - 42, hoopY);
-            gCtx.lineTo(hoopX + 40, hoopY);
-            gCtx.stroke();
-
-            gCtx.fillStyle = 'rgba(15, 23, 42, 0.8)';
-            gCtx.beginPath();
-            gCtx.roundRect(hoopX - 48, hoopY - 36, 86, 24, 8);
-            gCtx.fill();
-            gCtx.fillStyle = '#fde047';
+            gCtx.fillStyle = '#92400e';
             gCtx.font = 'bold 13px Nunito';
-            gCtx.textAlign = 'center';
-            gCtx.fillText(`${gameState.hoopHeightCm} cm`, hoopX - 5, hoopY - 19);
+            gCtx.textAlign = 'left';
+            for (let cmMark = 0; cmMark <= 80; cmMark += 20) {
+                const my = groundY - (cmMark / 80) * (rulerH - 20);
+                gCtx.fillRect(rulerX, my, 20, 3);
+                gCtx.fillText(`${cmMark}`, rulerX + 24, my + 5);
+            }
 
-            if (gameState.needStepBack) {
-                gCtx.fillStyle = 'rgba(225, 29, 72, 0.92)';
+            // Best Mark Line
+            if (gameState.bestCm > 0) {
+                const bestY = groundY - Math.min(1, gameState.bestCm / 80) * (rulerH - 20);
+                gCtx.strokeStyle = '#ef4444';
+                gCtx.lineWidth = 3;
+                gCtx.setLineDash([6, 4]);
                 gCtx.beginPath();
-                gCtx.roundRect(w * 0.1, h * 0.16, w * 0.8, 64, 18);
+                gCtx.moveTo(w * 0.2, bestY);
+                gCtx.lineTo(rulerX + 64, bestY);
+                gCtx.stroke();
+                gCtx.setLineDash([]);
+            }
+
+            // Jumping Avatar
+            if (gameState.animHeight > 0) gameState.animHeight = Math.max(0, gameState.animHeight - 0.035);
+            const liftPx = Math.sin(gameState.animHeight * Math.PI) * Math.min(rulerH - 20, (gameState.displayCm / 80) * (rulerH - 20));
+            const heroX = w * 0.42;
+
+            gCtx.fillStyle = 'rgba(0,0,0,0.2)';
+            gCtx.beginPath();
+            gCtx.ellipse(heroX, groundY + 8, 32, 8, 0, 0, Math.PI * 2);
+            gCtx.fill();
+
+            gCtx.font = '72px Nunito';
+            gCtx.textAlign = 'center';
+            gCtx.fillText(profile.avatar, heroX, groundY - 4 - liftPx);
+
+            // Attempts Pills on Left
+            gCtx.textAlign = 'left';
+            for (let i = 0; i < 3; i++) {
+                const py = h * 0.22 + i * 44;
+                gCtx.fillStyle = 'rgba(255,255,255,0.9)';
+                gCtx.beginPath();
+                gCtx.roundRect(24, py, 160, 34, 10);
                 gCtx.fill();
-                gCtx.fillStyle = '#ffffff';
-                gCtx.font = 'bold 17px Fredoka';
-                gCtx.textAlign = 'center';
-                gCtx.fillText('📷 ¡El aro quedó muy alto! Aléjate de la cámara para que entre en plano', w * 0.5, h * 0.16 + 38);
+                gCtx.fillStyle = '#0f172a';
+                gCtx.font = 'bold 14px Nunito';
+                const val = gameState.attempts[i] != null ? `${gameState.attempts[i]} cm` : 'Pendiente';
+                gCtx.fillText(`Salto ${i + 1}: ${val}`, 36, py + 22);
             }
 
             if (gameState.flashTimer > 0) {
                 gameState.flashTimer--;
-                gCtx.font = 'bold 34px Fredoka';
+                gCtx.font = 'bold 42px Fredoka';
                 gCtx.textAlign = 'center';
                 gCtx.fillStyle = '#0f172a';
-                gCtx.fillText(gameState.flashMsg, w * 0.45 + 2, h * 0.35 + 2);
-                gCtx.fillStyle = '#fde047';
-                gCtx.fillText(gameState.flashMsg, w * 0.45, h * 0.35);
+                gCtx.fillText(gameState.flashMsg, w * 0.45 + 2, h * 0.26 + 2);
+                gCtx.fillStyle = '#f97316';
+                gCtx.fillText(gameState.flashMsg, w * 0.45, h * 0.26);
             }
         }
 
-        //         // PIXAR-STYLE CANVAS RENDERING
         // =========================
-        function renderGameLoop() {
-            if (!currentGame || document.getElementById('gameArena').classList.contains('hidden')) return;
-            const w = gameCanvas.width;
-            const h = gameCanvas.height;
-
-            if (currentGame === 'runner') drawRunnerScene(w, h);
-            else if (currentGame === 'stars') drawStarsScene(w, h);
-            else if (currentGame === 'rocket') drawRocketScene(w, h);
-            else if (currentGame === 'penalty') drawPenaltyScene(w, h);
-            else if (currentGame === 'basketball') drawBasketballScene(w, h);
-            else if (currentGame === 'chase') drawChaseScene(w, h);
-
-            gameLoopId = requestAnimationFrame(renderGameLoop);
-        }
-
-        // =========================
-        // GAME 6: ¡ESCAPA DEL MONSTRUO!
+        // GAME 6: ¡ESCAPA DEL MONSTRUO! (100m POR NIVEL, VENTAJA INICIAL, SIN META VISIBLE)
         // =========================
         function initChaseGame() {
             document.getElementById('arenaGameTitle').textContent = '¡Escapa del Monstruo!';
-            document.getElementById('arenaInstruction').textContent = '¡Corre hasta la meta antes de que te atrape el monstruo!';
-            document.getElementById('arenaTimer').textContent = 'Nivel 1 | Meta: 22%';
+            document.getElementById('arenaInstruction').textContent = '¡Corre sin parar para que no te atrape!';
+            document.getElementById('arenaTimer').textContent = 'Nivel 1 | Faltan 100 m';
             gameState = {
                 score: 0,
                 level: 1,
                 scrollX: 0,
                 heroBounce: 0,
-                heroProgress: 24,     // 0..100 (100 = finish line!)
-                monsterProgress: 0,   // catches hero when monsterProgress >= heroProgress
-                monsterSpeed: 0.55    // % per 100ms tick, increases each level
+                heroDist: 0,          // 0..100 meters per level
+                monsterDist: -45,     // 45 meters head start!
+                monsterSpeed: 0.42    // meters per 100ms tick (4.2 m/s in Lvl 1, increases per level)
             };
             gameState.monsterEnemy = { name: 'Bestia Turbo', color: '#ef4444', dark: '#991b1b' };
         }
 
         function onChaseStep() {
             if (currentGame !== 'chase' || gameState.phasePrep !== 'PLAYING') return;
-            gameState.heroProgress = Math.min(100, gameState.heroProgress + 4.8);
+            gameState.heroDist += 2.6;
             gameState.scrollX += 68;
             gameState.heroBounce = 18;
-            gameState.score += 15 * gameState.level;
+            gameState.score += 12 * gameState.level;
             playTone('E4', '32n');
             document.getElementById('arenaScore').textContent = gameState.score;
-            document.getElementById('arenaTimer').textContent = `Nivel ${gameState.level} | Meta: ${Math.round(gameState.heroProgress)}%`;
 
-            if (gameState.heroProgress >= 100) {
+            const remaining = Math.max(0, Math.ceil(100 - gameState.heroDist));
+            document.getElementById('arenaTimer').textContent = `Nivel ${gameState.level} | Faltan ${remaining} m`;
+
+            if (gameState.heroDist >= 100) {
                 gameState.level++;
                 gameState.score += 150 * gameState.level;
-                gameState.heroProgress = 24;
-                gameState.monsterProgress = 0;
-                gameState.monsterSpeed += 0.30;
+                gameState.heroDist = 0;
+                gameState.monsterDist = -45;
+                gameState.monsterSpeed += 0.22;
                 playVictoryFanfare();
                 try { confetti({ particleCount: 55, spread: 60, origin: { y: 0.6 } }); } catch (e) {}
                 document.getElementById('arenaScore').textContent = gameState.score;
-                document.getElementById('arenaTimer').textContent = `Nivel ${gameState.level} | Meta: 24%`;
-                speakKids(`¡Nivel ${gameState.level}! ¡El monstruo corre más rápido!`);
+                document.getElementById('arenaTimer').textContent = `Nivel ${gameState.level} | Faltan 100 m`;
+                startBetweenLevelCountdown(gameState.level);
             }
         }
 
         function startChaseLoop() {
+            clearInterval(timerIntervalId);
             timerIntervalId = setInterval(() => {
                 if (currentGame !== 'chase' || gameState.phasePrep !== 'PLAYING') return;
-                gameState.monsterProgress += gameState.monsterSpeed;
-                gameState.scrollX += 5 + gameState.level * 1.5;
+                gameState.monsterDist += gameState.monsterSpeed;
+                gameState.scrollX += 4 + gameState.level * 1.5;
 
-                if (gameState.monsterProgress >= gameState.heroProgress - 4) {
+                if (gameState.monsterDist >= gameState.heroDist - 1.5) {
                     playTone('C3', '4n');
                     finishGameWithScore(
                         gameState.score,
@@ -2542,38 +2563,31 @@
                 gCtx.fill();
             }
 
-            // Progress Track Bar at Top
-            gCtx.fillStyle = 'rgba(255,255,255,0.9)';
+            // Distance Signboard (No visual finish line, only meters remaining sign!)
+            const remaining = Math.max(0, Math.ceil(100 - gameState.heroDist));
+            const monsterGap = Math.max(0, Math.round(gameState.heroDist - gameState.monsterDist));
+            gCtx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+            gCtx.strokeStyle = '#f59e0b';
+            gCtx.lineWidth = 4;
             gCtx.beginPath();
-            gCtx.roundRect(w * 0.15, 16, w * 0.70, 18, 9);
-            gCtx.fill();
-            gCtx.fillStyle = '#ef4444';
-            gCtx.beginPath();
-            gCtx.roundRect(w * 0.15 + 3, 19, Math.max(8, (w * 0.70 - 6) * (gameState.monsterProgress / 100)), 12, 6);
-            gCtx.fill();
-            gCtx.fillStyle = '#10b981';
-            gCtx.beginPath();
-            gCtx.arc(w * 0.15 + (w * 0.70) * (gameState.heroProgress / 100), 25, 10, 0, Math.PI * 2);
-            gCtx.fill();
-            gCtx.font = '20px Nunito';
+            gCtx.roundRect(w * 0.5 - 155, 16, 310, 56, 18);
+            gCtx.fill(); gCtx.stroke();
+
+            gCtx.fillStyle = '#0f172a';
+            gCtx.font = 'bold 20px Fredoka';
             gCtx.textAlign = 'center';
-            gCtx.fillText('🏁', w * 0.85 + 14, 32);
+            gCtx.fillText(`Faltan ${remaining} metros (Nv. ${gameState.level})`, w * 0.5, 42);
+            gCtx.fillStyle = monsterGap < 15 ? '#e11d48' : '#475569';
+            gCtx.font = 'bold 12px Nunito';
+            gCtx.fillText(`👹 Monstruo a ${monsterGap} m detrás de ti`, w * 0.5, 61);
 
-            // Positions mapped to screen (10% to 88% width)
-            const mapX = (pct) => w * (0.12 + (pct / 100) * 0.76);
-            const goalX = mapX(100);
-            const heroX = mapX(gameState.heroProgress);
-            const monsterX = mapX(gameState.monsterProgress);
-
-            // Finish Line Flag on Road
-            gCtx.fillStyle = '#ffffff';
-            gCtx.fillRect(goalX - 4, groundY - 40, 8, 80);
-            gCtx.font = '36px Nunito';
-            gCtx.fillText('🏁', goalX + 10, groundY - 38);
-
-            // Hero
+            // Hero on the right; Monster approaches from the left based on real gap (0..55m)
             gameState.heroBounce = Math.max(0, gameState.heroBounce - 1.4);
+            const heroX = w * 0.74;
             const heroY = groundY + 18 - gameState.heroBounce;
+            const gapRatio = Math.min(1, Math.max(0, monsterGap / 45));
+            const monsterX = heroX - 65 - gapRatio * (w * 0.54);
+
             gCtx.fillStyle = 'rgba(0,0,0,0.2)';
             gCtx.beginPath();
             gCtx.ellipse(heroX, groundY + 30, 30, 8, 0, 0, Math.PI * 2);
@@ -2583,7 +2597,6 @@
             gCtx.textAlign = 'center';
             gCtx.fillText(profile.avatar, heroX, heroY + 6);
 
-            // Chasing Evil Monster
             drawPixarMonster(gCtx, monsterX, groundY + 14, gameState.monsterEnemy, false, 0);
         }
 
@@ -2742,10 +2755,34 @@
                 gCtx.fill();
             }
 
+            // Update Hero Jump Physics
+            if (gameState.heroJumpHeight > 0 || gameState.jumpVel > 0) {
+                gameState.heroJumpHeight += gameState.jumpVel;
+                gameState.jumpVel -= 1.45;
+                if (gameState.heroJumpHeight <= 0) {
+                    gameState.heroJumpHeight = 0;
+                    gameState.jumpVel = 0;
+                }
+            }
+
+            // Draw Obstacle on Path
+            if (gameState.phase === 'RUNNING' && gameState.obstacleActive) {
+                const ox = w * gameState.obstacleX;
+                const oy = groundY + 28;
+                gCtx.font = '44px Nunito';
+                gCtx.textAlign = 'center';
+                gCtx.fillText(gameState.obstacleType, ox, oy);
+                if (gameState.obstacleX < 0.62 && gameState.obstacleX > 0.26) {
+                    gCtx.fillStyle = '#ef4444';
+                    gCtx.font = 'bold 20px Fredoka';
+                    gCtx.fillText('🦘 ¡SALTA!', ox, oy - 48);
+                }
+            }
+
             // Hero Shadow + Avatar
             gameState.heroBounce = Math.max(0, gameState.heroBounce - 1.2);
             const heroX = w * 0.24;
-            const heroY = groundY + 18 - gameState.heroBounce;
+            const heroY = groundY + 18 - gameState.heroBounce - gameState.heroJumpHeight;
             gCtx.fillStyle = 'rgba(0,0,0,0.2)';
             gCtx.beginPath();
             gCtx.ellipse(heroX, groundY + 30, 30, 8, 0, 0, Math.PI * 2);
@@ -2754,6 +2791,13 @@
             gCtx.font = '66px Nunito';
             gCtx.textAlign = 'center';
             gCtx.fillText(profile.avatar, heroX, heroY + 6);
+
+            if (Date.now() < (gameState.stunUntil || 0)) {
+                gCtx.font = 'bold 22px Fredoka';
+                gCtx.textAlign = 'center';
+                gCtx.fillStyle = '#e11d48';
+                gCtx.fillText('💫 ¡FRENADO!', heroX, heroY - 52);
+            }
 
             // Projectiles
             gameState.projectiles.forEach((p, idx) => {
@@ -2944,20 +2988,16 @@
 
         document.getElementById('simReadyPoseBtn').addEventListener('click', startPrepCountdown);
         document.getElementById('simRunBtn').addEventListener('click', onRunnerStep);
+        document.getElementById('simRunnerJumpBtn').addEventListener('click', onRunnerJump);
         document.getElementById('simExerciseBtn').addEventListener('click', onExerciseRep);
         document.getElementById('simRocketRepBtn').addEventListener('click', onRocketRep);
         document.getElementById('simKickLeftBtn').addEventListener('click', () => triggerPenaltyKick('left'));
         document.getElementById('simKickCenterBtn').addEventListener('click', () => triggerPenaltyKick('center'));
         document.getElementById('simKickRightBtn').addEventListener('click', () => triggerPenaltyKick('right'));
-        document.getElementById('simJumpHitBtn').addEventListener('click', () => {
-            gameState.simJumpAnim = 1;
-            onBasketballTouchHoop();
+        document.getElementById('simDoJumpBtn').addEventListener('click', () => {
+            const simCm = Math.floor(22 + Math.random() * 28);
+            onJumpRecorded(simCm);
         });
-        document.getElementById('simJumpMissBtn').addEventListener('click', () => {
-            gameState.simJumpAnim = 1;
-            onBasketballMissJump();
-        });
-        document.getElementById('simStepBackBtn').addEventListener('click', onBasketballStepBackConfirmed);
         document.getElementById('langSelect').addEventListener('change', (e) => {
             currentLang = e.target.value;
             document.documentElement.lang = currentLang;
@@ -2976,6 +3016,7 @@
             if (!currentGame || document.getElementById('gameArena').classList.contains('hidden')) return;
             if (e.code === 'ArrowLeft') playerNormX = Math.max(0.08, playerNormX - 0.08);
             if (e.code === 'ArrowRight') playerNormX = Math.min(0.92, playerNormX + 0.08);
+            if (e.code === 'ArrowUp' && currentGame === 'runner') onRunnerJump();
             if (e.code === 'Space') {
                 e.preventDefault();
                 if (currentGame === 'runner') {
@@ -3059,18 +3100,16 @@
                 if (gameState.phasePrep === 'WAITING_POSE') startPrepCountdown();
             } else if (data.type === 'run_step') {
                 onRunnerStep();
+            } else if (data.type === 'runner_jump') {
+                onRunnerJump();
             } else if (data.type === 'exercise_rep') {
                 onExerciseRep();
             } else if (data.type === 'hand_x' && typeof data.x === 'number') {
                 playerNormX = Math.max(0.08, Math.min(0.92, data.x));
             } else if (data.type === 'kick') {
                 triggerPenaltyKick(data.dir || 'center');
-            } else if (data.type === 'bball_hit') {
-                onBasketballTouchHoop();
-            } else if (data.type === 'bball_miss') {
-                onBasketballMissJump();
-            } else if (data.type === 'bball_stepback') {
-                onBasketballStepBackConfirmed();
+            } else if (data.type === 'jump_cm' && typeof data.cm === 'number') {
+                onJumpRecorded(data.cm);
             }
         }
 
@@ -3243,45 +3282,29 @@
                 return;
             }
 
-            if (remoteTvState.game === 'basketball') {
+            if (remoteTvState.game === 'jump') {
                 const rH = document.getElementById('remoteCamCanvas').height || 480;
-                const lSh = kpMap.left_shoulder, rSh = kpMap.right_shoulder;
-                const shY = lSh?.score > 0.18 && rSh?.score > 0.18 ? (lSh.y + rSh.y) / 2
-                    : lSh?.score > 0.18 ? lSh.y : rSh?.score > 0.18 ? rSh.y : null;
-                const hip = kpMap.left_hip?.score > 0.18 ? kpMap.left_hip : kpMap.right_hip;
-                const hoopY = remoteTvState.hoopNormY || 0.28;
+                const lHip = kpMap.left_hip, rHip = kpMap.right_hip;
+                const hipY = lHip?.score > 0.22 && rHip?.score > 0.22 ? (lHip.y + rHip.y) / 2
+                    : lHip?.score > 0.22 ? lHip.y : rHip?.score > 0.22 ? rHip.y : null;
+                if (hipY === null) return;
 
-                if (remoteTvState.needStepBack && shY !== null && hip?.score > 0.18) {
-                    if (Math.abs(hip.y - shY) / rH < 0.22) peerConn.send({ type: 'bball_stepback' });
-                }
-
-                const lw = kpMap.left_wrist, rw = kpMap.right_wrist, nose = kpMap.nose;
-                const reached = () => {
-                    for (const pt of [lw, rw]) {
-                        if (pt && pt.score >= 0.18 && (pt.y / rH) <= hoopY + 0.12) return true;
+                const normHipY = hipY / rH;
+                if (gameState.remBaseHipY == null) gameState.remBaseHipY = normHipY;
+                if (!gameState.remJumpAir) {
+                    gameState.remBaseHipY = gameState.remBaseHipY * 0.90 + normHipY * 0.10;
+                    if (gameState.remBaseHipY - normHipY > 0.032) {
+                        gameState.remJumpAir = true;
+                        gameState.remPeakLift = gameState.remBaseHipY - normHipY;
                     }
-                    if (nose && nose.score >= 0.22 && ((nose.y / rH) - 0.16) <= hoopY + 0.06) return true;
-                    return false;
-                };
-
-                if (shY !== null) {
-                    const normShY = shY / rH;
-                    if (gameState.remBaseShY == null) gameState.remBaseShY = normShY;
-                    if (!gameState.remAirborne) {
-                        gameState.remBaseShY = gameState.remBaseShY * 0.90 + normShY * 0.10;
-                        if (gameState.remBaseShY - normShY > 0.038) {
-                            gameState.remAirborne = true;
-                            gameState.remTouched = false;
-                        }
-                    } else {
-                        if (!gameState.remTouched && reached()) {
-                            gameState.remTouched = true;
-                            peerConn.send({ type: 'bball_hit' });
-                        }
-                        if (normShY >= gameState.remBaseShY - 0.012) {
-                            gameState.remAirborne = false;
-                            if (!gameState.remTouched) peerConn.send({ type: 'bball_miss' });
-                        }
+                } else {
+                    const lift = gameState.remBaseHipY - normHipY;
+                    if (lift > gameState.remPeakLift) gameState.remPeakLift = lift;
+                    if (normHipY >= gameState.remBaseHipY - 0.012) {
+                        gameState.remJumpAir = false;
+                        const bodyH = gameState.calibratedBodyNormH || 0.65;
+                        const cm = Math.max(5, Math.min(95, Math.round((gameState.remPeakLift / bodyH) * 130)));
+                        peerConn.send({ type: 'jump_cm', cm });
                     }
                 }
                 return;
@@ -3305,6 +3328,15 @@
                         }
                     }
                     gameState.remLastShY = shY;
+                }
+                if (remoteTvState.game === 'runner' && lSh?.score > 0.22 && rSh?.score > 0.22) {
+                    const rH = document.getElementById('remoteCamCanvas').height || 480;
+                    const normShY = ((lSh.y + rSh.y) / 2) / rH;
+                    if (gameState.remBaseRunShY == null) gameState.remBaseRunShY = normShY;
+                    gameState.remBaseRunShY = gameState.remBaseRunShY * 0.94 + normShY * 0.06;
+                    if (gameState.remBaseRunShY - normShY > 0.048) {
+                        peerConn.send({ type: 'runner_jump' });
+                    }
                 }
                 if (stepped) peerConn.send({ type: 'run_step' });
                 return;
