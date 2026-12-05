@@ -135,11 +135,7 @@
                     <span id="soundLabel" class="hidden sm:inline">Sonido: ON</span>
                 </button>
 
-                <!-- Simulation Mode Toggle -->
-                <button id="toggleSimBtn" class="btn-3d btn-blue px-3.5 py-2 rounded-2xl text-xs font-black flex items-center gap-1.5">
-                    <i data-lucide="gamepad-2" class="w-4 h-4"></i>
-                    <span id="simBtnText">Simulación: OFF</span>
-                </button>
+
 
                 <!-- TV + Mobile PeerJS Link -->
                 <button id="openCastLinkBtn" class="btn-3d btn-cream px-3 py-2 rounded-2xl text-xs font-black flex items-center gap-1.5">
@@ -383,9 +379,9 @@
                 </article>
 
                 <!-- Card 5: Salto al Aro (Básquet RA) -->
-                <article class="pixar-card p-5 flex flex-col justify-between gap-4 border-orange-300 border-b-orange-500 hover:-translate-y-1 transition-transform md:col-span-2">
-                    <div class="flex flex-col md:flex-row gap-4 items-center">
-                        <div class="w-full md:w-64 h-40 shrink-0 rounded-2xl overflow-hidden border-2 border-orange-300 relative shadow-inner bg-gradient-to-b from-amber-200 via-orange-200 to-amber-100">
+                <article class="pixar-card p-5 flex flex-col justify-between gap-4 border-orange-300 border-b-orange-500 hover:-translate-y-1 transition-transform">
+                    <div class="flex flex-col gap-3">
+                        <div class="h-40 rounded-2xl overflow-hidden border-2 border-orange-300 relative shadow-inner bg-gradient-to-b from-amber-200 via-orange-200 to-amber-100">
                             <svg viewBox="0 0 300 160" class="w-full h-full">
                                 <rect x="235" y="18" width="14" height="72" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
                                 <rect x="228" y="45" width="7" height="22" fill="#ef4444"/>
@@ -417,6 +413,45 @@
                             </button>
                         </div>
                     </div>
+                </article>
+
+                <!-- Card 6: ¡Escapa del Monstruo! -->
+                <article class="pixar-card p-5 flex flex-col justify-between gap-4 border-rose-300 border-b-rose-500 hover:-translate-y-1 transition-transform">
+                    <div class="flex flex-col gap-3">
+                        <div class="h-40 rounded-2xl overflow-hidden border-2 border-rose-300 relative shadow-inner bg-gradient-to-b from-purple-300 via-rose-200 to-emerald-300">
+                            <svg viewBox="0 0 300 160" class="w-full h-full">
+                                <path d="M0 120 L300 120 L300 160 L0 160 Z" fill="#4ade80"/>
+                                <path d="M0 132 L300 132 L300 160 L0 160 Z" fill="#fde68a"/>
+                                <!-- Angry Cartoon Monster Chasing -->
+                                <path d="M52 74 L40 52 L66 66 Z" fill="#fde047" stroke="#991b1b" stroke-width="2"/>
+                                <path d="M98 74 L110 52 L84 66 Z" fill="#fde047" stroke="#991b1b" stroke-width="2"/>
+                                <circle cx="75" cy="96" r="32" fill="#ef4444" stroke="#991b1b" stroke-width="3"/>
+                                <path d="M56 80 L70 88 M94 80 L80 88" stroke="#450a0a" stroke-width="3.5" stroke-linecap="round"/>
+                                <circle cx="64" cy="90" r="5" fill="#fff"/><circle cx="65" cy="90" r="2.5" fill="#000"/>
+                                <circle cx="86" cy="90" r="5" fill="#fff"/><circle cx="87" cy="90" r="2.5" fill="#000"/>
+                                <polygon points="64,108 70,115 76,108 82,115 88,108" fill="#ffffff"/>
+                                <!-- Hero Running Ahead -->
+                                <circle cx="215" cy="104" r="22" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>
+                                <circle cx="222" cy="100" r="3.5" fill="#0f172a"/>
+                                <path d="M180 96 L156 96 M185 110 L162 110" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                            <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-rose-500 border-2 border-rose-800 text-white text-[10px] font-black uppercase shadow-sm">¡Persecución!</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">6. ¡Escapa del Monstruo!</h3>
+                            <p class="text-xs text-slate-600 font-bold mt-1 leading-relaxed">
+                                ¡Solo correr! Un monstruo malvado te persigue cada vez más rápido al subir de nivel. Si te alcanza, termina el juego.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 text-[11px] font-extrabold">
+                            <span class="px-2.5 py-1 rounded-xl bg-rose-100 text-rose-800 border border-rose-200">🏃 Correr sin parar</span>
+                            <span class="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-900 border border-amber-200">⚡ Velocidad creciente</span>
+                        </div>
+                    </div>
+                    <button data-game="chase" class="launch-game-btn btn-3d btn-coral w-full py-3.5 rounded-2xl font-title text-base font-bold flex items-center justify-center gap-2">
+                        <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                        ¡A Escapar!
+                    </button>
                 </article>
             </div>
 
@@ -560,6 +595,9 @@
                     <div class="px-3 py-1 rounded-2xl bg-amber-100 border-2 border-amber-400 text-amber-950 font-black text-xs md:text-sm">
                         ⭐ <span id="arenaScore">0</span> pts
                     </div>
+                    <div id="tvConnectedHudBadge" class="hidden px-3 py-1 rounded-2xl bg-emerald-100 border-2 border-emerald-400 text-emerald-900 font-black text-xs">
+                        📱 Celular conectado
+                    </div>
                     <div id="arenaTimerBadge" class="px-3 py-1 rounded-2xl bg-sky-100 border-2 border-sky-400 text-sky-950 font-black text-xs md:text-sm">
                         ⏱️ <span id="arenaTimer">--</span>
                     </div>
@@ -669,12 +707,15 @@
                 <div id="resultNewBadge" class="hidden w-full bg-emerald-100 border-2 border-emerald-400 rounded-2xl p-3 text-xs font-black text-emerald-900">
                     🎖️ ¡Nueva medalla desbloqueada!
                 </div>
-                <div class="w-full flex gap-3">
-                    <button id="playAgainBtn" class="btn-3d btn-green flex-1 py-3 rounded-2xl font-title text-base font-bold">
+                <div class="w-full flex flex-col sm:flex-row gap-2.5">
+                    <button id="playAgainBtn" class="btn-3d btn-green flex-1 py-3 rounded-2xl font-title text-sm font-bold">
                         Jugar Otra Vez
                     </button>
-                    <button id="closeResultBtn" class="btn-3d btn-blue flex-1 py-3 rounded-2xl font-title text-base font-bold">
+                    <button id="closeResultBtn" class="btn-3d btn-blue flex-1 py-3 rounded-2xl font-title text-sm font-bold">
                         Ver Ranking
+                    </button>
+                    <button id="backToMenuBtn" class="btn-3d btn-cream flex-1 py-3 rounded-2xl font-title text-sm font-bold">
+                        🏠 Menú
                     </button>
                 </div>
             </div>
@@ -747,11 +788,7 @@
             <div class="flex-1 relative bg-slate-900 flex items-center justify-center overflow-hidden">
                 <video id="remoteVideo" class="hidden" playsinline muted></video>
                 <canvas id="remoteCamCanvas" class="w-full h-full object-cover" style="transform: scaleX(-1);"></canvas>
-                <div class="absolute bottom-4 left-4 right-4 flex flex-wrap justify-center gap-2">
-                    <button id="remoteSendReadyBtn" class="btn-3d btn-orange px-4 py-2 rounded-xl text-xs font-black">✅ Listo</button>
-                    <button id="remoteSendStepBtn" class="btn-3d btn-green px-4 py-2 rounded-xl text-xs font-black">🏃 +Paso</button>
-                    <button id="remoteSendRepBtn" class="btn-3d btn-blue px-4 py-2 rounded-xl text-xs font-black">⚡ +Rep</button>
-                </div>
+
             </div>
         </div>
     </div>
@@ -831,6 +868,15 @@
                     { icon: '📈', text: 'Cada vez que lo tocas, el aro sube más alto. Si fallas 3 saltos seguidos, termina el juego.' },
                     { icon: '📷', text: 'Si el aro sube demasiado y sale de imagen, te avisaremos que te alejes un poco de la cámara.' }
                 ]
+            },
+            chase: {
+                emoji: '👹',
+                title: '¡Escapa del Monstruo!',
+                steps: [
+                    { icon: '🏃', text: 'Corre en el lugar sin parar para mantener lejos al monstruo malvado.' },
+                    { icon: '⚡', text: 'Cada nivel que subes, el monstruo acelera y suma más puntos por segundo.' },
+                    { icon: '💥', text: 'Si te alcanza, la partida termina y guarda tu puntaje en el Ranking.' }
+                ]
             }
         };
 
@@ -864,7 +910,8 @@
                 starsGo: '¡Atrapa todas las estrellas!',
                 rocketGo: '¡Carga el cohete haciendo sentadillas!',
                 penaltyGo: '¡Patea la pelota hacia el arco!',
-                bballGo: '¡Salta y toca el aro de básquet!'
+                bballGo: '¡Salta y toca el aro de básquet!',
+                chaseGo: '¡Corre rápido que te atrapa el monstruo!'
             },
             en: {
                 langCode: 'en-US',
@@ -880,7 +927,8 @@
                 starsGo: 'Catch all the stars!',
                 rocketGo: 'Charge the rocket with squats!',
                 penaltyGo: 'Kick the ball toward the goal!',
-                bballGo: 'Jump and touch the basketball hoop!'
+                bballGo: 'Jump and touch the basketball hoop!',
+                chaseGo: 'Run fast! The monster is chasing you!'
             },
             pt: {
                 langCode: 'pt-BR',
@@ -896,7 +944,8 @@
                 starsGo: 'Pegue todas as estrelas!',
                 rocketGo: 'Carregue o foguete fazendo agachamentos!',
                 penaltyGo: 'Chute a bola para o gol!',
-                bballGo: 'Pule e toque a cesta de basquete!'
+                bballGo: 'Pule e toque a cesta de basquete!',
+                chaseGo: 'Corra rápido que o monstro vai te pegar!'
             }
         };
         let isSimMode = false;
@@ -1102,19 +1151,47 @@
             } catch (e) {}
         }
 
+        let cachedVoices = [];
+        function refreshVoices() {
+            try {
+                if ('speechSynthesis' in window) {
+                    cachedVoices = window.speechSynthesis.getVoices() || [];
+                }
+            } catch (e) {}
+        }
+        if ('speechSynthesis' in window) {
+            refreshVoices();
+            window.speechSynthesis.onvoiceschanged = refreshVoices;
+        }
+
+        function unlockAudioContext() {
+            try {
+                if (typeof Tone !== 'undefined' && Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+            } catch (e) {}
+        }
+
         function speakKids(text) {
             if (!soundEnabled || !('speechSynthesis' in window)) return;
             try {
+                refreshVoices();
+                const targetLocale = VOICE_STRINGS[currentLang]?.langCode || 'es-ES';
+                const prefix = targetLocale.split('-')[0].toLowerCase();
+                const matchedVoice = cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
+                // Do not speak in English if user chose ES/PT and no ES/PT voice is installed yet
+                if (prefix !== 'en' && !matchedVoice) return;
+
                 window.speechSynthesis.cancel();
                 const u = new SpeechSynthesisUtterance(text);
-                const targetLocale = VOICE_STRINGS[currentLang]?.langCode || 'es-ES';
-                const prefix = targetLocale.split('-')[0];
-                const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-                const matchedVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
-                if (matchedVoice) u.voice = matchedVoice;
-                u.lang = matchedVoice ? matchedVoice.lang : targetLocale;
-                u.rate = 1.08;
-                u.pitch = 1.15;
+                if (matchedVoice) {
+                    u.voice = matchedVoice;
+                    u.lang = matchedVoice.lang;
+                } else {
+                    u.lang = targetLocale;
+                }
+                u.rate = 1.05;
+                u.pitch = 1.1;
                 window.speechSynthesis.speak(u);
             } catch (e) {}
         }
@@ -1199,7 +1276,6 @@
                     const poses = await detector.estimatePoses(video);
                     if (poses && poses.length > 0) {
                         const kps = poses[0].keypoints;
-                        drawSkeleton(camCtx, kps);
                         processPoseForActiveGame(kps);
                     }
                 } catch (e) {}
@@ -1208,20 +1284,33 @@
         }
 
         function checkStartingPoseReady(kpMap) {
-            const hasHead = kpMap.nose?.score > 0.16;
-            const hasShoulder = kpMap.left_shoulder?.score > 0.15 || kpMap.right_shoulder?.score > 0.15;
-            const hasHipOrHand = kpMap.left_hip?.score > 0.15 || kpMap.right_hip?.score > 0.15 || kpMap.left_wrist?.score > 0.15 || kpMap.right_wrist?.score > 0.15;
-            return (hasHead || hasShoulder) && hasHipOrHand;
+            if (currentGame === 'basketball') {
+                const hasHead = kpMap.nose?.score > 0.25;
+                const hasShoulders = kpMap.left_shoulder?.score > 0.24 || kpMap.right_shoulder?.score > 0.24;
+                const hasHips = kpMap.left_hip?.score > 0.24 || kpMap.right_hip?.score > 0.24;
+                const hasAnkles = kpMap.left_ankle?.score > 0.22 || kpMap.right_ankle?.score > 0.22;
+                if (hasHead && hasShoulders && hasHips && hasAnkles) {
+                    const headNormY = kpMap.nose.y / (camCanvas.height || 480);
+                    gameState.detectedHeadNormY = headNormY;
+                    return true;
+                }
+                return false;
+            }
+            const hasHead = kpMap.nose?.score > 0.24;
+            const hasShoulder = kpMap.left_shoulder?.score > 0.24 || kpMap.right_shoulder?.score > 0.24;
+            const hasHip = kpMap.left_hip?.score > 0.22 || kpMap.right_hip?.score > 0.22;
+            return (hasHead || hasShoulder) && hasHip;
         }
 
         function detectBallImpact(kpMap, w, h) {
             const ballX = 0.5;
             const ballY = 0.80;
-            const hitRadius = 0.24;
+            const hitRadius = 0.20;
+            if (gameState.readyTimestamp && Date.now() - gameState.readyTimestamp < 800) return null;
 
             for (const side of ['left', 'right']) {
                 const ankle = kpMap[`${side}_ankle`];
-                if (!ankle || ankle.score < 0.15) {
+                if (!ankle || ankle.score < 0.30) {
                     prevAnkles[side] = null;
                     continue;
                 }
@@ -1235,12 +1324,13 @@
                     const dx = nx - prev.x;
                     const dy = ny - prev.y;
                     const speed = Math.hypot(dx, dy);
-                    if (speed >= 0.008) {
+                    // Require an actual kick motion (lifting foot or brisk lateral swing), not sensor jitter
+                    if ((dy < -0.025 && speed >= 0.032) || speed >= 0.048) {
                         prevAnkles = { left: null, right: null };
-                        const impactBias = (ballX - nx) * 0.6;
-                        const dirScore = dx + impactBias;
-                        if (dirScore < -0.022) return 'left';
-                        if (dirScore > 0.022) return 'right';
+                        if (dx < -0.028) return 'left';
+                        if (dx > 0.028) return 'right';
+                        if (nx < 0.43) return 'left';
+                        if (nx > 0.57) return 'right';
                         return 'center';
                     }
                 }
@@ -1255,7 +1345,7 @@
             if (gameState.phasePrep === 'WAITING_POSE') {
                 if (checkStartingPoseReady(kpMap)) {
                     poseHoldFrames++;
-                    if (poseHoldFrames >= 4) {
+                    if (poseHoldFrames >= 8) {
                         startPrepCountdown();
                     }
                 } else {
@@ -1332,18 +1422,35 @@
                 return;
             }
 
-            if (currentGame === 'runner' && gameState.phase === 'RUNNING') {
+            if ((currentGame === 'runner' && gameState.phase === 'RUNNING') || currentGame === 'chase') {
                 const lKnee = kpMap.left_knee;
                 const rKnee = kpMap.right_knee;
-                if (lKnee?.score > 0.15 && rKnee?.score > 0.15) {
+                let stepped = false;
+                if (lKnee?.score > 0.22 && rKnee?.score > 0.22) {
                     const diff = lKnee.y - rKnee.y;
-                    if (diff < -9 && runKneeSide !== 'left') {
+                    if (diff < -12 && runKneeSide !== 'left') {
                         runKneeSide = 'left';
-                        onRunnerStep();
-                    } else if (diff > 9 && runKneeSide !== 'right') {
+                        stepped = true;
+                    } else if (diff > 12 && runKneeSide !== 'right') {
                         runKneeSide = 'right';
-                        onRunnerStep();
+                        stepped = true;
                     }
+                }
+                // Fallback vertical shoulder bounce for front jogging
+                const lSh = kpMap.left_shoulder, rSh = kpMap.right_shoulder;
+                if (!stepped && lSh?.score > 0.24 && rSh?.score > 0.24) {
+                    const shY = (lSh.y + rSh.y) / 2;
+                    if (typeof gameState.lastJogShY === 'number' && Math.abs(shY - gameState.lastJogShY) > 7) {
+                        if (!gameState.jogCooldown || Date.now() - gameState.jogCooldown > 210) {
+                            gameState.jogCooldown = Date.now();
+                            stepped = true;
+                        }
+                    }
+                    gameState.lastJogShY = shY;
+                }
+                if (stepped) {
+                    if (currentGame === 'runner') onRunnerStep();
+                    else onChaseStep();
                 }
                 return;
             }
@@ -1357,8 +1464,8 @@
                     : [kpMap.right_hip, kpMap.right_knee, kpMap.right_ankle];
                 if (trip.every(p => p && p.score > 0.15)) {
                     const ang = calculateAngle(...trip);
-                    if (ang <= 145 && stage === 'UP') stage = 'DOWN';
-                    else if (ang >= 158 && stage === 'DOWN') { stage = 'UP'; onExerciseRep(); }
+                    if (ang <= 132 && stage === 'UP') stage = 'DOWN';
+                    else if (ang >= 155 && stage === 'DOWN') { stage = 'UP'; onExerciseRep(); }
                 }
             } else if (targetEx === 'jumping_jack') {
                 const lTrip = [kpMap.left_hip, kpMap.left_shoulder, kpMap.left_wrist];
@@ -1366,8 +1473,8 @@
                 const trip = lTrip.every(p => p?.score > 0.15) ? lTrip : rTrip;
                 if (trip.every(p => p && p.score > 0.15)) {
                     const ang = calculateAngle(...trip);
-                    if (ang >= 95 && stage === 'UP') stage = 'DOWN';
-                    else if (ang <= 70 && stage === 'DOWN') { stage = 'UP'; onExerciseRep(); }
+                    if (ang >= 110 && stage === 'UP') stage = 'DOWN';
+                    else if (ang <= 62 && stage === 'DOWN') { stage = 'UP'; onExerciseRep(); }
                 }
             } else if (targetEx === 'arms_up') {
                 const lSh = kpMap.left_shoulder, lWr = kpMap.left_wrist;
@@ -1424,6 +1531,7 @@
         }
 
         async function launchGame(gameType) {
+            unlockAudioContext();
             currentGame = gameType;
             stage = 'UP';
             runKneeSide = 'none';
@@ -1444,7 +1552,9 @@
             setFlexVisible(document.getElementById('simRocketBtns'), false, 'flex');
             setFlexVisible(document.getElementById('simPenaltyBtns'), false, 'flex');
             setFlexVisible(document.getElementById('simBasketballBtns'), false, 'flex');
-            document.getElementById('camPipBox').classList.toggle('hidden', gameType === 'penalty' || gameType === 'basketball');
+            const tvUsingRemote = tvRoomMode && peerConn && peerConn.open;
+            document.getElementById('camPipBox').classList.toggle('hidden', tvUsingRemote || gameType === 'penalty' || gameType === 'basketball');
+            document.getElementById('tvConnectedHudBadge').classList.toggle('hidden', !tvUsingRemote);
 
             resizeGameCanvas();
 
@@ -1453,6 +1563,7 @@
             else if (gameType === 'rocket') initRocketGame();
             else if (gameType === 'penalty') initPenaltyGame();
             else if (gameType === 'basketball') initBasketballGame();
+            else if (gameType === 'chase') initChaseGame();
 
             showWaitingPoseOverlay();
 
@@ -1573,7 +1684,9 @@
                     }
                 }, 1000);
                 spawnFallingItem();
-            } else if (currentGame === 'rocket') {
+            } else if (currentGame === 'chase') {
+                    onChaseStep();
+                } else if (currentGame === 'rocket') {
                 updateRocketBanner();
                 speakKids((VOICE_STRINGS[currentLang] || VOICE_STRINGS.es).rocketGo);
                 timerIntervalId = setInterval(() => {
@@ -1584,6 +1697,19 @@
                         finishGameWithScore(gameState.score, stars, `¡Tu cohete alcanzó ${gameState.altitude}% de altura espacial!`);
                     }
                 }, 1000);
+            } else if (currentGame === 'penalty') {
+                gameState.readyTimestamp = Date.now();
+                speakKids((VOICE_STRINGS[currentLang] || VOICE_STRINGS.es).penaltyGo);
+            } else if (currentGame === 'basketball') {
+                if (typeof gameState.detectedHeadNormY === 'number') {
+                    gameState.hoopNormY = Math.max(0.16, Math.min(0.42, gameState.detectedHeadNormY - 0.14));
+                } else {
+                    gameState.hoopNormY = 0.28;
+                }
+                speakKids((VOICE_STRINGS[currentLang] || VOICE_STRINGS.es).bballGo);
+            } else if (currentGame === 'chase') {
+                speakKids((VOICE_STRINGS[currentLang] || VOICE_STRINGS.es).chaseGo);
+                startChaseLoop();
             }
         }
 
@@ -1615,7 +1741,7 @@
                 profile.monstersDefeated += (gameState.defeatedCount || 0);
             }
 
-            const gameNames = { runner: 'Camino de Héroes', stars: 'Lluvia de Estrellas', rocket: 'Cohete Turbo', penalty: 'Penales RA', basketball: 'Salto al Aro' };
+            const gameNames = { runner: 'Camino de Héroes', stars: 'Lluvia de Estrellas', rocket: 'Cohete Turbo', penalty: 'Penales RA', basketball: 'Salto al Aro', chase: '¡Escapa del Monstruo!' };
             profile.history.unshift({
                 title: gameNames[finishedGame] || 'Minijuego',
                 points: pts,
@@ -1685,9 +1811,10 @@
 
         function onRunnerStep() {
             if (currentGame !== 'runner' || gameState.phasePrep !== 'PLAYING' || gameState.phase !== 'RUNNING') return;
-            gameState.distance += 14;
-            gameState.scrollX += 38;
-            gameState.heroBounce = 15;
+            gameState.distance += 20;
+            gameState.scrollX += 72;
+            gameState.heroBounce = 18;
+            gameState.runMomentum = 14;
             gameState.score += 10;
             playTone('E4', '32n');
             document.getElementById('arenaScore').textContent = gameState.score;
@@ -1725,6 +1852,8 @@
                 document.getElementById('arenaBannerDesc').textContent = `Haz ${gameState.enemy.exLabel} (${done}/${gameState.enemyMaxHp})`;
 
                 gameState.projectiles.push({ progress: 0 });
+                gameState.lightningTimer = 18;
+                gameState.monsterHurtTimer = 16;
                 playTone('G5', '16n');
 
                 if (gameState.enemyHp <= 0) {
@@ -2090,6 +2219,7 @@
                             finishGameWithScore(gameState.score, gameState.goals, `¡Metiste ${gameState.goals} de 5 penales!`);
                         } else {
                             gameState.ballState = 'READY';
+                            gameState.readyTimestamp = Date.now();
                             gameState.outcomeText = '';
                         }
                     }, 1150);
@@ -2206,6 +2336,7 @@
                 gCtx.fillText(profile.avatar, w * 0.38, h * 0.78 - jumpOffset);
             }
 
+            if (gameState.phasePrep !== 'PLAYING') return;
             const hoopX = w * 0.78;
             const hoopY = Math.max(38, h * gameState.hoopNormY);
 
@@ -2279,68 +2410,206 @@
             else if (currentGame === 'rocket') drawRocketScene(w, h);
             else if (currentGame === 'penalty') drawPenaltyScene(w, h);
             else if (currentGame === 'basketball') drawBasketballScene(w, h);
+            else if (currentGame === 'chase') drawChaseScene(w, h);
 
             gameLoopId = requestAnimationFrame(renderGameLoop);
         }
 
-        function drawPixarMonster(ctx, x, y, enemy) {
-            const bob = Math.abs(Math.sin(Date.now() / 220)) * 12;
+        // =========================
+        // GAME 6: ¡ESCAPA DEL MONSTRUO!
+        // =========================
+        function initChaseGame() {
+            document.getElementById('arenaGameTitle').textContent = '¡Escapa del Monstruo!';
+            document.getElementById('arenaInstruction').textContent = '¡Corre sin parar para que no te atrape!';
+            document.getElementById('arenaTimer').textContent = 'Nv. 1 | 0s';
+            gameState = {
+                score: 0,
+                level: 1,
+                elapsed: 0,
+                scrollX: 0,
+                heroBounce: 0,
+                gap: 100, // 0 = caught, 100 = safe lead
+                monsterSpeed: 2.2,
+                monsterEnemy: { name: 'Bestia Turbo', color: '#ef4444', dark: '#991b1b' }
+            };
+        }
+
+        function onChaseStep() {
+            if (currentGame !== 'chase' || gameState.phasePrep !== 'PLAYING') return;
+            gameState.gap = Math.min(100, gameState.gap + 9);
+            gameState.scrollX += 64;
+            gameState.heroBounce = 16;
+            gameState.score += 12 * gameState.level;
+            playTone('E4', '32n');
+            document.getElementById('arenaScore').textContent = gameState.score;
+        }
+
+        function startChaseLoop() {
+            let ticks = 0;
+            timerIntervalId = setInterval(() => {
+                if (currentGame !== 'chase' || gameState.phasePrep !== 'PLAYING') return;
+                ticks++;
+                if (ticks % 10 === 0) {
+                    gameState.elapsed++;
+                    const newLvl = Math.floor(gameState.elapsed / 12) + 1;
+                    if (newLvl > gameState.level) {
+                        gameState.level = newLvl;
+                        gameState.monsterSpeed += 0.9;
+                        playTone('C6', '16n');
+                    }
+                    gameState.score += 15 * gameState.level;
+                    document.getElementById('arenaScore').textContent = gameState.score;
+                    document.getElementById('arenaTimer').textContent = `Nv. ${gameState.level} | ${gameState.elapsed}s`;
+                }
+                gameState.scrollX += 8 + gameState.level * 2;
+                gameState.gap -= gameState.monsterSpeed;
+                if (gameState.gap <= 0) {
+                    gameState.gap = 0;
+                    playTone('C3', '4n');
+                    finishGameWithScore(
+                        gameState.score,
+                        gameState.level,
+                        `¡Aguantaste ${gameState.elapsed}s hasta el Nivel ${gameState.level}!`,
+                        '👹 ¡El monstruo te alcanzó!'
+                    );
+                }
+            }, 100);
+        }
+
+        function drawChaseScene(w, h) {
+            const sky = gCtx.createLinearGradient(0, 0, 0, h);
+            sky.addColorStop(0, '#a855f7');
+            sky.addColorStop(0.55, '#fbcfe8');
+            sky.addColorStop(1, '#dcfce7');
+            gCtx.fillStyle = sky;
+            gCtx.fillRect(0, 0, w, h);
+
+            gCtx.fillStyle = '#4ade80';
+            for (let i = -1; i < 5; i++) {
+                const hx = ((i * 320) - (gameState.scrollX * 0.45 % 320));
+                gCtx.beginPath();
+                gCtx.arc(hx + 160, h * 0.72, 180, Math.PI, 0);
+                gCtx.fill();
+            }
+
+            const groundY = h * 0.72;
+            gCtx.fillStyle = '#22c55e';
+            gCtx.fillRect(0, groundY, w, h - groundY);
+            gCtx.fillStyle = '#fde68a';
+            gCtx.fillRect(0, groundY + 18, w, 58);
+
+            gCtx.fillStyle = '#f59e0b';
+            for (let i = -1; i < 14; i++) {
+                const dx = (i * 110) - (gameState.scrollX % 110);
+                gCtx.beginPath();
+                gCtx.roundRect(dx, groundY + 42, 48, 8, 4);
+                gCtx.fill();
+            }
+
+            // Hero fixed near right-center; monster approaches from left as gap shrinks
+            gameState.heroBounce = Math.max(0, gameState.heroBounce - 1.4);
+            const heroX = w * 0.72;
+            const heroY = groundY + 18 - gameState.heroBounce;
+            const monsterX = heroX - 95 - (gameState.gap / 100) * (w * 0.46);
+
+            gCtx.fillStyle = 'rgba(0,0,0,0.2)';
+            gCtx.beginPath();
+            gCtx.ellipse(heroX, groundY + 30, 30, 8, 0, 0, Math.PI * 2);
+            gCtx.fill();
+
+            gCtx.font = '66px Nunito';
+            gCtx.textAlign = 'center';
+            gCtx.fillText(profile.avatar, heroX, heroY + 6);
+
+            drawPixarMonster(gCtx, monsterX, groundY + 14, gameState.monsterEnemy, false, 0);
+        }
+
+        function drawPixarMonster(ctx, x, y, enemy, showHp = true, hurtTimer = 0) {
+            const bob = Math.abs(Math.sin(Date.now() / 200)) * 12;
+            const shakeX = hurtTimer > 0 ? (Math.random() - 0.5) * 14 : 0;
+            const mx = x + shakeX;
             const my = y - bob;
 
-            // Ground Shadow
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
             ctx.beginPath();
-            ctx.ellipse(x, y + 16, 42, 10, 0, 0, Math.PI * 2);
+            ctx.ellipse(x, y + 16, 44, 10, 0, 0, Math.PI * 2);
             ctx.fill();
 
-            // 3D Sphere/Blob Body
-            const grad = ctx.createRadialGradient(x - 14, my - 42, 8, x, my - 26, 48);
-            grad.addColorStop(0, '#ffffff');
-            grad.addColorStop(0.25, enemy.color);
+            // Playful Evil Horns
+            ctx.fillStyle = '#fde047';
+            ctx.strokeStyle = enemy.dark;
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(mx - 24, my - 54); ctx.lineTo(mx - 36, my - 76); ctx.lineTo(mx - 10, my - 60); ctx.closePath();
+            ctx.fill(); ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(mx + 24, my - 54); ctx.lineTo(mx + 36, my - 76); ctx.lineTo(mx + 10, my - 60); ctx.closePath();
+            ctx.fill(); ctx.stroke();
+
+            const grad = ctx.createRadialGradient(mx - 14, my - 42, 8, mx, my - 26, 48);
+            grad.addColorStop(0, hurtTimer > 0 ? '#fecaca' : '#ffffff');
+            grad.addColorStop(0.25, hurtTimer > 0 ? '#ef4444' : enemy.color);
             grad.addColorStop(1, enemy.dark);
 
             ctx.fillStyle = grad;
             ctx.beginPath();
-            ctx.arc(x, my - 26, 40, 0, Math.PI * 2);
+            ctx.arc(mx, my - 26, 42, 0, Math.PI * 2);
             ctx.fill();
             ctx.lineWidth = 3;
             ctx.strokeStyle = enemy.dark;
             ctx.stroke();
 
-            // Big Pixar Eyes
+            // Eyes
             [-14, 14].forEach(dx => {
                 ctx.fillStyle = '#ffffff';
                 ctx.beginPath();
-                ctx.arc(x + dx, my - 32, 10, 0, Math.PI * 2);
+                ctx.arc(mx + dx, my - 30, 10, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.fillStyle = '#0f172a';
                 ctx.beginPath();
-                ctx.arc(x + dx - 1, my - 32, 5.2, 0, Math.PI * 2);
+                ctx.arc(mx + dx - 1, my - 30, 5, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.fillStyle = '#ffffff';
                 ctx.beginPath();
-                ctx.arc(x + dx - 3, my - 34, 2, 0, Math.PI * 2);
+                ctx.arc(mx + dx - 3, my - 32, 1.8, 0, Math.PI * 2);
                 ctx.fill();
             });
 
-            // Cute mouth
+            // Angry V-shaped Eyebrows
             ctx.strokeStyle = '#0f172a';
-            ctx.lineWidth = 3;
+            ctx.lineWidth = 4;
+            ctx.lineCap = 'round';
             ctx.beginPath();
-            ctx.arc(x, my - 18, 10, 0.15 * Math.PI, 0.85 * Math.PI);
+            ctx.moveTo(mx - 24, my - 42); ctx.lineTo(mx - 7, my - 36);
+            ctx.moveTo(mx + 24, my - 42); ctx.lineTo(mx + 7, my - 36);
             ctx.stroke();
 
-            // HP Bar
-            const barW = 126;
+            // Sharp Cheeky Teeth
             ctx.fillStyle = '#ffffff';
             ctx.beginPath();
-            ctx.roundRect(x - barW / 2, my - 88, barW, 16, 8);
+            ctx.moveTo(mx - 16, my - 12);
+            ctx.lineTo(mx - 10, my - 4);
+            ctx.lineTo(mx - 4, my - 12);
+            ctx.lineTo(mx + 4, my - 4);
+            ctx.lineTo(mx + 10, my - 12);
+            ctx.lineTo(mx + 16, my - 4);
+            ctx.lineTo(mx + 18, my - 14);
+            ctx.lineTo(mx - 18, my - 14);
+            ctx.closePath();
             ctx.fill();
-            ctx.fillStyle = '#ef4444';
-            const fillW = Math.max(0, (barW - 6) * (gameState.enemyHp / gameState.enemyMaxHp));
-            ctx.beginPath();
-            ctx.roundRect(x - barW / 2 + 3, my - 85, fillW, 10, 5);
-            ctx.fill();
+
+            if (showHp) {
+                const barW = 126;
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.roundRect(x - barW / 2, my - 96, barW, 16, 8);
+                ctx.fill();
+                ctx.fillStyle = '#ef4444';
+                const fillW = Math.max(0, (barW - 6) * (gameState.enemyHp / gameState.enemyMaxHp));
+                ctx.beginPath();
+                ctx.roundRect(x - barW / 2 + 3, my - 93, fillW, 10, 5);
+                ctx.fill();
+            }
         }
 
         function drawRunnerScene(w, h) {
@@ -2433,9 +2702,34 @@
                 if (p.progress >= 1) gameState.projectiles.splice(idx, 1);
             });
 
-            // Pixar Monster
+            if (gameState.phase === 'RUNNING' && gameState.runMomentum > 0) {
+                gameState.scrollX += 6;
+                gameState.runMomentum--;
+            }
+
+            // Pixar Evil Monster
             if (gameState.phase === 'BATTLE' && gameState.enemy) {
-                drawPixarMonster(gCtx, w * 0.72, groundY + 14, gameState.enemy);
+                if (gameState.monsterHurtTimer > 0) gameState.monsterHurtTimer--;
+                drawPixarMonster(gCtx, w * 0.72, groundY + 14, gameState.enemy, true, gameState.monsterHurtTimer);
+            }
+
+            // Lightning Bolt Strike FX when hurting Boss
+            if (gameState.lightningTimer > 0) {
+                gameState.lightningTimer--;
+                const ex = w * 0.72;
+                const ey = groundY - 12;
+                gCtx.save();
+                gCtx.strokeStyle = '#fef08a';
+                gCtx.lineWidth = 7;
+                gCtx.shadowColor = '#facc15';
+                gCtx.shadowBlur = 18;
+                gCtx.beginPath();
+                gCtx.moveTo(heroX + 20, heroY - 26);
+                gCtx.lineTo((heroX + ex) * 0.45, heroY - 58);
+                gCtx.lineTo((heroX + ex) * 0.58, heroY - 18);
+                gCtx.lineTo(ex, ey);
+                gCtx.stroke();
+                gCtx.restore();
             }
         }
 
@@ -2543,26 +2837,14 @@
             document.getElementById('navBadgesBtn').className = tab === 'badges' ? activeCls : idleCls;
         }
 
-        function updateSimToggleUI() {
-            const btn = document.getElementById('toggleSimBtn');
-            if (isSimMode) {
-                document.getElementById('simBtnText').textContent = 'Simulación: ON';
-                btn.className = 'btn-3d btn-orange px-3.5 py-2 rounded-2xl text-xs font-black flex items-center gap-1.5';
-            } else {
-                document.getElementById('simBtnText').textContent = 'Simulación: OFF';
-                btn.className = 'btn-3d btn-blue px-3.5 py-2 rounded-2xl text-xs font-black flex items-center gap-1.5';
-            }
-        }
+        function updateSimToggleUI() {}
 
         document.getElementById('navGamesBtn').addEventListener('click', () => switchTab('games'));
         document.getElementById('navRankingBtn').addEventListener('click', () => switchTab('ranking'));
         document.getElementById('navBadgesBtn').addEventListener('click', () => switchTab('badges'));
         document.getElementById('seeFullRankingBtn').addEventListener('click', () => switchTab('ranking'));
 
-        document.getElementById('toggleSimBtn').addEventListener('click', () => {
-            isSimMode = !isSimMode;
-            updateSimToggleUI();
-        });
+
 
         document.getElementById('soundToggleBtn').addEventListener('click', () => {
             soundEnabled = !soundEnabled;
@@ -2590,6 +2872,11 @@
             document.getElementById('resultModal').classList.add('hidden');
             currentGame = null;
             switchTab('ranking');
+        });
+        document.getElementById('backToMenuBtn').addEventListener('click', () => {
+            document.getElementById('resultModal').classList.add('hidden');
+            currentGame = null;
+            switchTab('games');
         });
 
         document.getElementById('simReadyPoseBtn').addEventListener('click', startPrepCountdown);
@@ -2717,6 +3004,7 @@
         }
 
         function startTvMode() {
+            unlockAudioContext();
             if (typeof Peer === 'undefined') {
                 showToast('PeerJS aún está cargando o sin conexión.', 'warn');
                 return;
@@ -2820,7 +3108,6 @@
                             const poses = await detector.estimatePoses(rVideo);
                             if (poses && poses.length > 0) {
                                 const kps = poses[0].keypoints;
-                                drawSkeleton(rCtx, kps);
                                 processRemotePose(kps, rCanvas.width);
                             }
                         } catch (e) {}
@@ -2845,7 +3132,7 @@
                 currentGame = prevGame;
                 if (ready) {
                     poseHoldFrames++;
-                    if (poseHoldFrames >= 4) {
+                    if (poseHoldFrames >= 8) {
                         peerConn.send({ type: 'pose_ready' });
                         poseHoldFrames = 0;
                     }
@@ -2888,15 +3175,15 @@
                     : [kpMap.right_hip, kpMap.right_knee, kpMap.right_ankle];
                 if (trip.every(p => p && p.score > 0.15)) {
                     const ang = calculateAngle(...trip);
-                    if (ang <= 145 && stage === 'UP') stage = 'DOWN';
-                    else if (ang >= 158 && stage === 'DOWN') { stage = 'UP'; peerConn.send({ type: 'exercise_rep', exercise: 'squat' }); }
+                    if (ang <= 132 && stage === 'UP') stage = 'DOWN';
+                    else if (ang >= 155 && stage === 'DOWN') { stage = 'UP'; peerConn.send({ type: 'exercise_rep', exercise: 'squat' }); }
                 }
             } else if (ex === 'jumping_jack') {
                 const trip = [kpMap.left_hip, kpMap.left_shoulder, kpMap.left_wrist];
                 if (trip.every(p => p && p.score > 0.15)) {
                     const ang = calculateAngle(...trip);
-                    if (ang >= 95 && stage === 'UP') stage = 'DOWN';
-                    else if (ang <= 70 && stage === 'DOWN') { stage = 'UP'; peerConn.send({ type: 'exercise_rep', exercise: 'jumping_jack' }); }
+                    if (ang >= 110 && stage === 'UP') stage = 'DOWN';
+                    else if (ang <= 62 && stage === 'DOWN') { stage = 'UP'; peerConn.send({ type: 'exercise_rep', exercise: 'jumping_jack' }); }
                 }
             } else if (ex === 'arms_up') {
                 const ls = kpMap.left_shoulder, lw = kpMap.left_wrist, rs = kpMap.right_shoulder, rw = kpMap.right_wrist;
@@ -2924,9 +3211,7 @@
             remoteFacingMode = remoteFacingMode === 'user' ? 'environment' : 'user';
             startRemoteCameraStream();
         });
-        document.getElementById('remoteSendReadyBtn').addEventListener('click', () => { if (peerConn?.open) peerConn.send({ type: 'pose_ready' }); });
-        document.getElementById('remoteSendStepBtn').addEventListener('click', () => { if (peerConn?.open) peerConn.send({ type: 'run_step' }); });
-        document.getElementById('remoteSendRepBtn').addEventListener('click', () => { if (peerConn?.open) peerConn.send({ type: 'exercise_rep' }); });
+
 
         window.addEventListener('load', () => {
             loadProfile();
