@@ -638,6 +638,9 @@
                         <button id="simReadyPoseBtn" class="hidden btn-3d btn-green w-full py-3 rounded-2xl font-title text-base font-bold">
                             ✅ ¡Estoy en Posición! (Iniciar Cuenta)
                         </button>
+                        <button id="cancelPrepBtn" class="btn-3d btn-coral w-full py-2.5 rounded-2xl font-title text-sm font-bold">
+                            ❌ Cancelar y Salir
+                        </button>
                     </div>
                 </div>
 
@@ -1576,7 +1579,7 @@
             setFlexVisible(document.getElementById('simPenaltyBtns'), false, 'flex');
             setFlexVisible(document.getElementById('simJumpBtns'), false, 'flex');
             const tvUsingRemote = tvRoomMode && peerConn && peerConn.open;
-            document.getElementById('camPipBox').classList.toggle('hidden', tvUsingRemote || gameType === 'penalty' || gameType === 'basketball');
+            document.getElementById('camPipBox').classList.toggle('hidden', tvUsingRemote || gameType === 'penalty' || gameType === 'jump');
             document.getElementById('tvConnectedHudBadge').classList.toggle('hidden', !tvUsingRemote);
 
             resizeGameCanvas();
@@ -1589,6 +1592,7 @@
             else if (gameType === 'chase') initChaseGame();
 
             showWaitingPoseOverlay();
+            gameLoopId = requestAnimationFrame(renderGameLoop);
 
             if (tvRoomMode && peerConn && peerConn.open) {
                 if (video.srcObject) {
@@ -1626,7 +1630,6 @@
             }
 
             showGameSimControls();
-            gameLoopId = requestAnimationFrame(renderGameLoop);
         }
 
         function showGameSimControls() {
@@ -2600,6 +2603,22 @@
             drawPixarMonster(gCtx, monsterX, groundY + 14, gameState.monsterEnemy, false, 0);
         }
 
+        function renderGameLoop() {
+            if (!currentGame || document.getElementById('gameArena').classList.contains('hidden')) return;
+            if (gameCanvas.width === 0 || gameCanvas.height === 0) resizeGameCanvas();
+            const w = gameCanvas.width;
+            const h = gameCanvas.height;
+
+            if (currentGame === 'runner') drawRunnerScene(w, h);
+            else if (currentGame === 'stars') drawStarsScene(w, h);
+            else if (currentGame === 'rocket') drawRocketScene(w, h);
+            else if (currentGame === 'penalty') drawPenaltyScene(w, h);
+            else if (currentGame === 'jump') drawJumpScene(w, h);
+            else if (currentGame === 'chase') drawChaseScene(w, h);
+
+            gameLoopId = requestAnimationFrame(renderGameLoop);
+        }
+
         function drawPixarMonster(ctx, x, y, enemy, showHp = true, hurtTimer = 0) {
             const bob = Math.abs(Math.sin(Date.now() / 200)) * 12;
             const shakeX = hurtTimer > 0 ? (Math.random() - 0.5) * 14 : 0;
@@ -2971,6 +2990,7 @@
         document.getElementById('closeTutorialBtn').addEventListener('click', closeTutorial);
 
         document.getElementById('exitArenaBtn').addEventListener('click', () => exitArena(false));
+        document.getElementById('cancelPrepBtn').addEventListener('click', () => exitArena(false));
         document.getElementById('playAgainBtn').addEventListener('click', () => {
             document.getElementById('resultModal').classList.add('hidden');
             launchGame(currentGame || 'runner');
