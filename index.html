@@ -122,6 +122,13 @@
                     <span class="px-2 py-0.5 rounded-xl bg-amber-400 text-amber-950 text-[10px]">Nv.<span id="headerLevel">1</span></span>
                 </button>
 
+                <!-- Language Selector -->
+                <select id="langSelect" class="btn-3d btn-cream px-2.5 py-2 rounded-2xl text-xs font-black cursor-pointer">
+                    <option value="es">ES</option>
+                    <option value="en">EN</option>
+                    <option value="pt">PT</option>
+                </select>
+
                 <!-- Sound Toggle -->
                 <button id="soundToggleBtn" class="btn-3d btn-green px-3 py-2 rounded-2xl text-xs font-black flex items-center gap-1.5" title="Sonidos y Voz">
                     <i data-lucide="volume-2" class="w-4 h-4"></i>
@@ -374,6 +381,43 @@
                         ¡Patear Penales!
                     </button>
                 </article>
+
+                <!-- Card 5: Salto al Aro (Básquet RA) -->
+                <article class="pixar-card p-5 flex flex-col justify-between gap-4 border-orange-300 border-b-orange-500 hover:-translate-y-1 transition-transform md:col-span-2">
+                    <div class="flex flex-col md:flex-row gap-4 items-center">
+                        <div class="w-full md:w-64 h-40 shrink-0 rounded-2xl overflow-hidden border-2 border-orange-300 relative shadow-inner bg-gradient-to-b from-amber-200 via-orange-200 to-amber-100">
+                            <svg viewBox="0 0 300 160" class="w-full h-full">
+                                <rect x="235" y="18" width="14" height="72" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+                                <rect x="228" y="45" width="7" height="22" fill="#ef4444"/>
+                                <line x1="176" y1="62" x2="235" y2="62" stroke="#ea580c" stroke-width="6" stroke-linecap="round"/>
+                                <path d="M180 65 L188 96 L222 96 L230 65" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+                                <path d="M192 65 L196 96 M205 65 L205 96 M218 65 L214 96" stroke="#ffffff" stroke-width="2"/>
+                                <ellipse cx="110" cy="146" rx="22" ry="5" fill="#000" opacity="0.18"/>
+                                <circle cx="110" cy="96" r="18" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>
+                                <circle cx="115" cy="92" r="3" fill="#0f172a"/>
+                                <path d="M122 86 L165 66" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/>
+                                <circle cx="168" cy="64" r="6" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+                            </svg>
+                            <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-orange-400 border-2 border-orange-700 text-white text-[10px] font-black uppercase shadow-sm">¡Salto RA!</span>
+                        </div>
+                        <div class="flex-1 flex flex-col gap-2">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900">5. Salto al Aro (Básquet RA)</h3>
+                                <p class="text-xs text-slate-600 font-bold mt-1 leading-relaxed">
+                                    ¡Salta y toca el aro de básquet de perfil! Cada vez que lo tocas sube más alto. Si fallas 3 saltos seguidos termina y registra tu altura récord.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 text-[11px] font-extrabold">
+                                <span class="px-2.5 py-1 rounded-xl bg-orange-100 text-orange-900 border border-orange-200">🏀 Aro sube por nivel</span>
+                                <span class="px-2.5 py-1 rounded-xl bg-rose-100 text-rose-800 border border-rose-200">📏 Récord de altura</span>
+                            </div>
+                            <button data-game="basketball" class="launch-game-btn btn-3d btn-orange w-full md:w-auto px-6 py-3 rounded-2xl font-title text-base font-bold flex items-center justify-center gap-2 mt-1">
+                                <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                                ¡Saltar al Aro!
+                            </button>
+                        </div>
+                    </div>
+                </article>
             </div>
 
             <!-- Quick Ranking Preview + Recent Matches -->
@@ -592,6 +636,12 @@
                         <button id="simKickCenterBtn" class="btn-3d btn-orange px-3.5 py-2 rounded-xl font-black text-xs">⚽ Patear Centro</button>
                         <button id="simKickRightBtn" class="btn-3d btn-blue px-3.5 py-2 rounded-xl font-black text-xs">⚽ Patear Derecha</button>
                     </div>
+
+                    <div id="simBasketballBtns" class="hidden flex-wrap items-center justify-center gap-2 bg-white/95 p-2 rounded-2xl border-2 border-b-4 border-orange-400 shadow-xl">
+                        <button id="simJumpHitBtn" class="btn-3d btn-green px-4 py-2 rounded-xl font-black text-xs">🏀 Saltar y Tocar Aro</button>
+                        <button id="simJumpMissBtn" class="btn-3d btn-coral px-4 py-2 rounded-xl font-black text-xs">💨 Saltar sin Llegar</button>
+                        <button id="simStepBackBtn" class="btn-3d btn-blue px-3.5 py-2 rounded-xl font-black text-xs">📷 Simular Alejarse</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -768,9 +818,18 @@
                 emoji: '⚽',
                 title: 'Penales RA',
                 steps: [
-                    { icon: '📱', text: 'La pantalla se divide en dos: arriba te ves con una pelota virtual en el piso.' },
-                    { icon: '🦵', text: '¡Levanta la pierna para patear la pelota hacia la izquierda, centro o derecha!' },
-                    { icon: '🥅', text: 'Abajo verás volar tu tiro hacia el arco. ¡Engaña al arquero en los 5 penales!' }
+                    { icon: '📱', text: 'Pantalla dividida vertical: a la izquierda te ves con la pelota RA y a la derecha está el arco.' },
+                    { icon: '🦵', text: '¡Patea la pelota virtual hacia izquierda, centro o derecha!' },
+                    { icon: '🧤', text: 'El arquero humano se lanzará para atajarla. ¡Mete la mayor cantidad de goles en 5 tiros!' }
+                ]
+            },
+            basketball: {
+                emoji: '🏀',
+                title: 'Salto al Aro (Básquet RA)',
+                steps: [
+                    { icon: '🦘', text: 'Salta frente a la cámara para tocar con tu mano el aro de básquet de perfil.' },
+                    { icon: '📈', text: 'Cada vez que lo tocas, el aro sube más alto. Si fallas 3 saltos seguidos, termina el juego.' },
+                    { icon: '📷', text: 'Si el aro sube demasiado y sale de imagen, te avisaremos que te alejes un poco de la cámara.' }
                 ]
             }
         };
@@ -788,7 +847,58 @@
             history: []
         };
 
+        let currentLang = 'es';
         let soundEnabled = true;
+        const VOICE_STRINGS = {
+            es: {
+                langCode: 'es-ES',
+                prepDescBody: 'Ubícate frente a la cámara para que veamos tus movimientos.',
+                prepDescHands: 'Ponte frente a la cámara y levanta tus manos para empezar.',
+                prepVoice: 'Ponte en posición frente a la cámara.',
+                stepBackVoice: '¡El aro está muy alto! Aléjate un poco de la cámara para que entre en el plano.',
+                readyThree: '¡Listo! Tres',
+                two: 'Dos',
+                one: 'Uno',
+                go: '¡Ya!',
+                runnerGo: '¡Corre en el lugar por el camino!',
+                starsGo: '¡Atrapa todas las estrellas!',
+                rocketGo: '¡Carga el cohete haciendo sentadillas!',
+                penaltyGo: '¡Patea la pelota hacia el arco!',
+                bballGo: '¡Salta y toca el aro de básquet!'
+            },
+            en: {
+                langCode: 'en-US',
+                prepDescBody: 'Step in front of the camera so we can see your movements.',
+                prepDescHands: 'Stand in front of the camera and raise your hands to start.',
+                prepVoice: 'Get into position in front of the camera.',
+                stepBackVoice: 'The hoop is very high! Step back a little from the camera so it fits in frame.',
+                readyThree: 'Ready! Three',
+                two: 'Two',
+                one: 'One',
+                go: 'Go!',
+                runnerGo: 'Run in place along the path!',
+                starsGo: 'Catch all the stars!',
+                rocketGo: 'Charge the rocket with squats!',
+                penaltyGo: 'Kick the ball toward the goal!',
+                bballGo: 'Jump and touch the basketball hoop!'
+            },
+            pt: {
+                langCode: 'pt-BR',
+                prepDescBody: 'Posicione-se em frente à câmera para vermos seus movimentos.',
+                prepDescHands: 'Fique em frente à câmera e levante as mãos para começar.',
+                prepVoice: 'Fique em posição na frente da câmera.',
+                stepBackVoice: 'A cesta está muito alta! Afaste-se um pouco da câmera para caber na imagem.',
+                readyThree: 'Pronto! Três',
+                two: 'Dois',
+                one: 'Um',
+                go: 'Já!',
+                runnerGo: 'Corra no lugar pelo caminho!',
+                starsGo: 'Pegue todas as estrelas!',
+                rocketGo: 'Carregue o foguete fazendo agachamentos!',
+                penaltyGo: 'Chute a bola para o gol!',
+                bballGo: 'Pule e toque a cesta de basquete!'
+            }
+        };
         let isSimMode = false;
         let detector = null;
         let isCameraRunning = false;
@@ -997,7 +1107,12 @@
             try {
                 window.speechSynthesis.cancel();
                 const u = new SpeechSynthesisUtterance(text);
-                u.lang = 'es-ES';
+                const targetLocale = VOICE_STRINGS[currentLang]?.langCode || 'es-ES';
+                const prefix = targetLocale.split('-')[0];
+                const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+                const matchedVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
+                if (matchedVoice) u.voice = matchedVoice;
+                u.lang = matchedVoice ? matchedVoice.lang : targetLocale;
                 u.rate = 1.08;
                 u.pitch = 1.15;
                 window.speechSynthesis.speak(u);
@@ -1093,35 +1208,20 @@
         }
 
         function checkStartingPoseReady(kpMap) {
-            if (currentGame === 'penalty') {
-                if (gameState.ballState !== 'READY') {
-                    prevAnkles = { left: null, right: null };
-                    return;
-                }
-                const dir = detectBallImpact(kpMap, camCanvas.width, camCanvas.height);
-                if (dir) triggerPenaltyKick(dir);
-                return;
-            }
-
-            if (currentGame === 'stars') {
-                const hasHand = kpMap.left_wrist?.score > 0.28 || kpMap.right_wrist?.score > 0.28 || kpMap.nose?.score > 0.35;
-                const hasShoulder = kpMap.left_shoulder?.score > 0.25 || kpMap.right_shoulder?.score > 0.25;
-                return hasHand && hasShoulder;
-            }
-            const hasShoulder = kpMap.left_shoulder?.score > 0.25 || kpMap.right_shoulder?.score > 0.25;
-            const hasHip = kpMap.left_hip?.score > 0.25 || kpMap.right_hip?.score > 0.25;
-            const hasKnee = kpMap.left_knee?.score > 0.25 || kpMap.right_knee?.score > 0.25;
-            return hasShoulder && hasHip && hasKnee;
+            const hasHead = kpMap.nose?.score > 0.16;
+            const hasShoulder = kpMap.left_shoulder?.score > 0.15 || kpMap.right_shoulder?.score > 0.15;
+            const hasHipOrHand = kpMap.left_hip?.score > 0.15 || kpMap.right_hip?.score > 0.15 || kpMap.left_wrist?.score > 0.15 || kpMap.right_wrist?.score > 0.15;
+            return (hasHead || hasShoulder) && hasHipOrHand;
         }
 
         function detectBallImpact(kpMap, w, h) {
             const ballX = 0.5;
             const ballY = 0.80;
-            const hitRadius = 0.16;
+            const hitRadius = 0.24;
 
             for (const side of ['left', 'right']) {
                 const ankle = kpMap[`${side}_ankle`];
-                if (!ankle || ankle.score < 0.28) {
+                if (!ankle || ankle.score < 0.15) {
                     prevAnkles[side] = null;
                     continue;
                 }
@@ -1135,7 +1235,7 @@
                     const dx = nx - prev.x;
                     const dy = ny - prev.y;
                     const speed = Math.hypot(dx, dy);
-                    if (speed >= 0.015) {
+                    if (speed >= 0.008) {
                         prevAnkles = { left: null, right: null };
                         const impactBias = (ballX - nx) * 0.6;
                         const dirScore = dx + impactBias;
@@ -1155,7 +1255,7 @@
             if (gameState.phasePrep === 'WAITING_POSE') {
                 if (checkStartingPoseReady(kpMap)) {
                     poseHoldFrames++;
-                    if (poseHoldFrames >= 10) {
+                    if (poseHoldFrames >= 4) {
                         startPrepCountdown();
                     }
                 } else {
@@ -1164,6 +1264,57 @@
                 return;
             }
             if (gameState.phasePrep !== 'PLAYING') return;
+
+            if (currentGame === 'basketball') {
+                const lSh = kpMap.left_shoulder, rSh = kpMap.right_shoulder;
+                const shY = lSh?.score > 0.15 && rSh?.score > 0.15 ? (lSh.y + rSh.y) / 2
+                    : lSh?.score > 0.15 ? lSh.y : rSh?.score > 0.15 ? rSh.y : null;
+                const hip = kpMap.left_hip?.score > 0.15 ? kpMap.left_hip : kpMap.right_hip;
+
+                if (gameState.needStepBack && shY !== null && hip?.score > 0.15) {
+                    const torsoRatio = Math.abs(hip.y - shY) / camCanvas.height;
+                    if (torsoRatio < 0.22) onBasketballStepBackConfirmed();
+                }
+
+                const lw = kpMap.left_wrist, rw = kpMap.right_wrist;
+                const checkTouch = (pt) => {
+                    if (!pt || pt.score < 0.15) return false;
+                    const nx = 1 - (pt.x / camCanvas.width);
+                    const ny = pt.y / camCanvas.height;
+                    return Math.hypot(nx - 0.78, ny - gameState.hoopNormY) < 0.18;
+                };
+
+                if (shY !== null) {
+                    const normShY = shY / camCanvas.height;
+                    if (gameState.baseShoulderY === null) gameState.baseShoulderY = normShY;
+                    if (!gameState.isAirborne) {
+                        gameState.baseShoulderY = gameState.baseShoulderY * 0.92 + normShY * 0.08;
+                        if (gameState.baseShoulderY - normShY > 0.045) {
+                            gameState.isAirborne = true;
+                            gameState.touchedThisJump = false;
+                        }
+                    } else {
+                        if (!gameState.touchedThisJump && (checkTouch(lw) || checkTouch(rw))) {
+                            onBasketballTouchHoop();
+                        }
+                        if (normShY >= gameState.baseShoulderY - 0.015) {
+                            gameState.isAirborne = false;
+                            if (!gameState.touchedThisJump) onBasketballMissJump();
+                        }
+                    }
+                }
+                return;
+            }
+
+            if (currentGame === 'penalty') {
+                if (gameState.ballState !== 'READY') {
+                    prevAnkles = { left: null, right: null };
+                    return;
+                }
+                const dir = detectBallImpact(kpMap, camCanvas.width, camCanvas.height);
+                if (dir) triggerPenaltyKick(dir);
+                return;
+            }
 
             if (currentGame === 'stars') {
                 const lWrist = kpMap.left_wrist;
@@ -1184,12 +1335,12 @@
             if (currentGame === 'runner' && gameState.phase === 'RUNNING') {
                 const lKnee = kpMap.left_knee;
                 const rKnee = kpMap.right_knee;
-                if (lKnee?.score > 0.28 && rKnee?.score > 0.28) {
+                if (lKnee?.score > 0.15 && rKnee?.score > 0.15) {
                     const diff = lKnee.y - rKnee.y;
-                    if (diff < -18 && runKneeSide !== 'left') {
+                    if (diff < -9 && runKneeSide !== 'left') {
                         runKneeSide = 'left';
                         onRunnerStep();
-                    } else if (diff > 18 && runKneeSide !== 'right') {
+                    } else if (diff > 9 && runKneeSide !== 'right') {
                         runKneeSide = 'right';
                         onRunnerStep();
                     }
@@ -1201,32 +1352,32 @@
             if (!targetEx) return;
 
             if (targetEx === 'squat') {
-                const trip = kpMap.left_hip?.score > 0.25 && kpMap.left_knee?.score > 0.25 && kpMap.left_ankle?.score > 0.25
+                const trip = kpMap.left_hip?.score > 0.15 && kpMap.left_knee?.score > 0.15 && kpMap.left_ankle?.score > 0.15
                     ? [kpMap.left_hip, kpMap.left_knee, kpMap.left_ankle]
                     : [kpMap.right_hip, kpMap.right_knee, kpMap.right_ankle];
-                if (trip.every(p => p && p.score > 0.25)) {
+                if (trip.every(p => p && p.score > 0.15)) {
                     const ang = calculateAngle(...trip);
-                    if (ang <= 125 && stage === 'UP') stage = 'DOWN';
-                    else if (ang >= 155 && stage === 'DOWN') { stage = 'UP'; onExerciseRep(); }
+                    if (ang <= 145 && stage === 'UP') stage = 'DOWN';
+                    else if (ang >= 158 && stage === 'DOWN') { stage = 'UP'; onExerciseRep(); }
                 }
             } else if (targetEx === 'jumping_jack') {
                 const lTrip = [kpMap.left_hip, kpMap.left_shoulder, kpMap.left_wrist];
                 const rTrip = [kpMap.right_hip, kpMap.right_shoulder, kpMap.right_wrist];
-                const trip = lTrip.every(p => p?.score > 0.25) ? lTrip : rTrip;
-                if (trip.every(p => p && p.score > 0.25)) {
+                const trip = lTrip.every(p => p?.score > 0.15) ? lTrip : rTrip;
+                if (trip.every(p => p && p.score > 0.15)) {
                     const ang = calculateAngle(...trip);
-                    if (ang >= 120 && stage === 'UP') stage = 'DOWN';
-                    else if (ang <= 55 && stage === 'DOWN') { stage = 'UP'; onExerciseRep(); }
+                    if (ang >= 95 && stage === 'UP') stage = 'DOWN';
+                    else if (ang <= 70 && stage === 'DOWN') { stage = 'UP'; onExerciseRep(); }
                 }
             } else if (targetEx === 'arms_up') {
                 const lSh = kpMap.left_shoulder, lWr = kpMap.left_wrist;
                 const rSh = kpMap.right_shoulder, rWr = kpMap.right_wrist;
-                if (lSh?.score > 0.25 && lWr?.score > 0.25 && rSh?.score > 0.25 && rWr?.score > 0.25) {
-                    const up = lWr.y < lSh.y - 25 && rWr.y < rSh.y - 25;
-                    const down = lWr.y > lSh.y + 10 && rWr.y > rSh.y + 10;
-                    if (up && stage === 'UP') stage = 'DOWN';
-                    else if (down && stage === 'DOWN') { stage = 'UP'; onExerciseRep(); }
-                }
+                const lUp = lSh?.score > 0.15 && lWr?.score > 0.15 && lWr.y < lSh.y + 8;
+                const rUp = rSh?.score > 0.15 && rWr?.score > 0.15 && rWr.y < rSh.y + 8;
+                const lDown = !lWr || !lSh || lWr.y > lSh.y + 22;
+                const rDown = !rWr || !rSh || rWr.y > rSh.y + 22;
+                if ((lUp || rUp) && stage === 'UP') stage = 'DOWN';
+                else if (lDown && rDown && stage === 'DOWN') { stage = 'UP'; onExerciseRep(); }
             }
         }
 
@@ -1292,7 +1443,8 @@
             setFlexVisible(document.getElementById('simStarsBtns'), false, 'flex');
             setFlexVisible(document.getElementById('simRocketBtns'), false, 'flex');
             setFlexVisible(document.getElementById('simPenaltyBtns'), false, 'flex');
-            document.getElementById('camPipBox').classList.toggle('hidden', gameType === 'penalty');
+            setFlexVisible(document.getElementById('simBasketballBtns'), false, 'flex');
+            document.getElementById('camPipBox').classList.toggle('hidden', gameType === 'penalty' || gameType === 'basketball');
 
             resizeGameCanvas();
 
@@ -1300,6 +1452,7 @@
             else if (gameType === 'stars') initStarsGame();
             else if (gameType === 'rocket') initRocketGame();
             else if (gameType === 'penalty') initPenaltyGame();
+            else if (gameType === 'basketball') initBasketballGame();
 
             showWaitingPoseOverlay();
 
@@ -1351,6 +1504,7 @@
             if (currentGame === 'stars') setFlexVisible(document.getElementById('simStarsBtns'), true, 'flex');
             if (currentGame === 'rocket') setFlexVisible(document.getElementById('simRocketBtns'), true, 'flex');
             if (currentGame === 'penalty') setFlexVisible(document.getElementById('simPenaltyBtns'), true, 'flex');
+            if (currentGame === 'basketball') setFlexVisible(document.getElementById('simBasketballBtns'), true, 'flex');
         }
 
         function showWaitingPoseOverlay() {
@@ -1360,12 +1514,11 @@
             document.getElementById('prepIcon').textContent = '👀';
             document.getElementById('prepIcon').classList.remove('hidden');
             document.getElementById('prepTitle').textContent = 'Buscando tu posición...';
-            document.getElementById('prepDesc').textContent = currentGame === 'stars'
-                ? 'Ponte frente a la cámara y levanta tus manos para empezar.'
-                : 'Ubícate frente a la cámara mostrando todo tu cuerpo.';
+            const vs = VOICE_STRINGS[currentLang] || VOICE_STRINGS.es;
+            document.getElementById('prepDesc').textContent = currentGame === 'stars' ? vs.prepDescHands : vs.prepDescBody;
             document.getElementById('prepCountdownNum').classList.add('hidden');
             document.getElementById('simReadyPoseBtn').classList.toggle('hidden', !isSimMode);
-            speakKids('Ponte en posición frente a la cámara.');
+            speakKids((VOICE_STRINGS[currentLang] || VOICE_STRINGS.es).prepVoice);
         }
 
         function startPrepCountdown() {
@@ -1382,19 +1535,20 @@
             let count = 3;
             numEl.textContent = count;
             playTone('E5', '16n');
-            speakKids('¡Listo! Tres');
+            speakKids((VOICE_STRINGS[currentLang] || VOICE_STRINGS.es).readyThree);
 
             countdownIntervalId = setInterval(() => {
                 count--;
                 if (count > 0) {
                     numEl.textContent = count;
                     playTone('E5', '16n');
-                    speakKids(count === 2 ? 'Dos' : 'Uno');
+                    const vsC = VOICE_STRINGS[currentLang] || VOICE_STRINGS.es;
+                    speakKids(count === 2 ? vsC.two : vsC.one);
                 } else {
                     clearInterval(countdownIntervalId);
                     numEl.textContent = '¡YA!';
                     playTone('C6', '8n');
-                    speakKids('¡Ya!');
+                    speakKids((VOICE_STRINGS[currentLang] || VOICE_STRINGS.es).go);
                     setTimeout(() => {
                         document.getElementById('prepOverlay').classList.add('hidden');
                         beginActivePlay();
@@ -1407,9 +1561,9 @@
             gameState.phasePrep = 'PLAYING';
             syncStateToRemote();
             if (currentGame === 'runner') {
-                speakKids('¡Corre en el lugar por el camino!');
+                speakKids((VOICE_STRINGS[currentLang] || VOICE_STRINGS.es).runnerGo);
             } else if (currentGame === 'stars') {
-                speakKids('¡Atrapa todas las estrellas!');
+                speakKids((VOICE_STRINGS[currentLang] || VOICE_STRINGS.es).starsGo);
                 timerIntervalId = setInterval(() => {
                     gameState.timeLeft--;
                     document.getElementById('arenaTimer').textContent = `${gameState.timeLeft}s`;
@@ -1421,7 +1575,7 @@
                 spawnFallingItem();
             } else if (currentGame === 'rocket') {
                 updateRocketBanner();
-                speakKids('¡Carga el cohete haciendo sentadillas!');
+                speakKids((VOICE_STRINGS[currentLang] || VOICE_STRINGS.es).rocketGo);
                 timerIntervalId = setInterval(() => {
                     gameState.timeLeft--;
                     document.getElementById('arenaTimer').textContent = `${gameState.timeLeft}s`;
@@ -1461,7 +1615,7 @@
                 profile.monstersDefeated += (gameState.defeatedCount || 0);
             }
 
-            const gameNames = { runner: 'Camino de Héroes', stars: 'Lluvia de Estrellas', rocket: 'Cohete Turbo', penalty: 'Penales RA' };
+            const gameNames = { runner: 'Camino de Héroes', stars: 'Lluvia de Estrellas', rocket: 'Cohete Turbo', penalty: 'Penales RA', basketball: 'Salto al Aro' };
             profile.history.unshift({
                 title: gameNames[finishedGame] || 'Minijuego',
                 points: pts,
@@ -1737,111 +1891,177 @@
             ctx.fill();
         }
 
+        function drawHumanGoalkeeper(ctx, x, y, diveProgress, diveDir) {
+            ctx.save();
+            ctx.translate(x, y);
+            const tilt = diveDir === 'left' ? -1.15 : diveDir === 'right' ? 1.15 : 0;
+            ctx.rotate(tilt * diveProgress);
+
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 8;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(-7, 14); ctx.lineTo(-11, 34);
+            ctx.moveTo(7, 14); ctx.lineTo(11, 34);
+            ctx.stroke();
+
+            ctx.fillStyle = '#0f172a';
+            ctx.beginPath();
+            ctx.arc(-12, 36, 5, 0, Math.PI * 2);
+            ctx.arc(12, 36, 5, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#f97316';
+            ctx.beginPath();
+            ctx.roundRect(-14, -14, 28, 30, 8);
+            ctx.fill();
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = '#9a3412';
+            ctx.stroke();
+
+            const armLift = diveProgress * 18;
+            ctx.strokeStyle = '#fb923c';
+            ctx.lineWidth = 7;
+            ctx.beginPath();
+            ctx.moveTo(-13, -8); ctx.lineTo(-30, -2 - armLift);
+            ctx.moveTo(13, -8); ctx.lineTo(30, -2 - armLift);
+            ctx.stroke();
+
+            ctx.fillStyle = '#fde047';
+            ctx.strokeStyle = '#ca8a04';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(-32, -2 - armLift, 7, 0, Math.PI * 2);
+            ctx.fill(); ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(32, -2 - armLift, 7, 0, Math.PI * 2);
+            ctx.fill(); ctx.stroke();
+
+            ctx.fillStyle = '#fed7aa';
+            ctx.beginPath();
+            ctx.arc(0, -24, 11, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#451a03';
+            ctx.beginPath();
+            ctx.arc(0, -28, 11, Math.PI, 0);
+            ctx.fill();
+
+            ctx.fillStyle = '#0f172a';
+            ctx.beginPath();
+            ctx.arc(-4, -24, 1.8, 0, Math.PI * 2);
+            ctx.arc(4, -24, 1.8, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+        }
+
         function drawPenaltyScene(w, h) {
-            const midY = h * 0.5;
+            const midX = w * 0.5;
 
             gCtx.save();
             gCtx.beginPath();
-            gCtx.rect(0, 0, w, midY);
+            gCtx.rect(0, 0, midX, h);
             gCtx.clip();
 
             if (isCameraRunning && !isSimMode && video.readyState >= 2) {
                 gCtx.save();
-                gCtx.translate(w, 0);
+                gCtx.translate(midX, 0);
                 gCtx.scale(-1, 1);
-                gCtx.drawImage(video, 0, 0, w, midY);
+                gCtx.drawImage(video, 0, 0, midX, h);
                 gCtx.restore();
             } else {
-                const topBg = gCtx.createLinearGradient(0, 0, 0, midY);
-                topBg.addColorStop(0, '#bae6fd');
-                topBg.addColorStop(1, '#86efac');
-                gCtx.fillStyle = topBg;
-                gCtx.fillRect(0, 0, w, midY);
+                const leftBg = gCtx.createLinearGradient(0, 0, 0, h);
+                leftBg.addColorStop(0, '#bae6fd');
+                leftBg.addColorStop(0.65, '#dcfce7');
+                leftBg.addColorStop(1, '#4ade80');
+                gCtx.fillStyle = leftBg;
+                gCtx.fillRect(0, 0, midX, h);
 
-                gCtx.font = '72px Nunito';
+                gCtx.font = '76px Nunito';
                 gCtx.textAlign = 'center';
-                gCtx.fillText(profile.avatar, w * 0.5, midY * 0.56);
+                gCtx.fillText(profile.avatar, midX * 0.5, h * 0.48);
             }
 
             if (gameState.ballState === 'READY') {
-                gCtx.strokeStyle = 'rgba(250, 204, 21, 0.85)';
+                const bx = midX * 0.5;
+                const by = h * 0.80;
+                gCtx.strokeStyle = 'rgba(250, 204, 21, 0.9)';
                 gCtx.lineWidth = 4;
                 gCtx.setLineDash([8, 6]);
                 gCtx.beginPath();
-                gCtx.ellipse(w * 0.5, midY - 42, 54, 16, 0, 0, Math.PI * 2);
+                gCtx.ellipse(bx, by + 6, 54, 16, 0, 0, Math.PI * 2);
                 gCtx.stroke();
                 gCtx.setLineDash([]);
-                drawSoccerBall(gCtx, w * 0.5, midY - 48, 26);
+                drawSoccerBall(gCtx, bx, by, 28);
             }
 
-            gCtx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+            gCtx.fillStyle = 'rgba(15, 23, 42, 0.75)';
             gCtx.beginPath();
-            gCtx.roundRect(14, 12, 210, 26, 10);
+            gCtx.roundRect(12, 12, 185, 26, 10);
             gCtx.fill();
             gCtx.fillStyle = '#ffffff';
             gCtx.font = 'bold 12px Nunito';
             gCtx.textAlign = 'left';
-            gCtx.fillText('📷 ZONA DE TIRO (RA)', 24, 29);
+            gCtx.fillText('📷 PATEA AQUÍ (RA)', 22, 29);
             gCtx.restore();
 
             gCtx.save();
             gCtx.beginPath();
-            gCtx.rect(0, midY, w, h - midY);
+            gCtx.rect(midX, 0, w - midX, h);
             gCtx.clip();
 
-            const pitch = gCtx.createLinearGradient(0, midY, 0, h);
-            pitch.addColorStop(0, '#16a34a');
-            pitch.addColorStop(1, '#22c55e');
-            gCtx.fillStyle = pitch;
-            gCtx.fillRect(0, midY, w, h - midY);
+            const skyRight = gCtx.createLinearGradient(0, 0, 0, h);
+            skyRight.addColorStop(0, '#38bdf8');
+            skyRight.addColorStop(0.38, '#bae6fd');
+            skyRight.addColorStop(0.381, '#16a34a');
+            skyRight.addColorStop(1, '#22c55e');
+            gCtx.fillStyle = skyRight;
+            gCtx.fillRect(midX, 0, w - midX, h);
 
-            const goalW = Math.min(380, w * 0.72);
-            const goalH = Math.min(130, (h - midY) * 0.55);
-            const goalX = (w - goalW) / 2;
-            const goalY = midY + 26;
+            const rightW = w - midX;
+            const goalW = Math.min(340, rightW * 0.82);
+            const goalH = Math.min(180, h * 0.38);
+            const goalX = midX + (rightW - goalW) / 2;
+            const goalY = h * 0.25;
 
-            gCtx.fillStyle = 'rgba(255,255,255,0.16)';
+            gCtx.fillStyle = 'rgba(255,255,255,0.2)';
             gCtx.fillRect(goalX, goalY, goalW, goalH);
+            gCtx.strokeStyle = 'rgba(255,255,255,0.45)';
+            gCtx.lineWidth = 1.5;
+            for (let gx = goalX + 24; gx < goalX + goalW; gx += 24) {
+                gCtx.beginPath(); gCtx.moveTo(gx, goalY); gCtx.lineTo(gx, goalY + goalH); gCtx.stroke();
+            }
+            for (let gy = goalY + 24; gy < goalY + goalH; gy += 24) {
+                gCtx.beginPath(); gCtx.moveTo(goalX, gy); gCtx.lineTo(goalX + goalW, gy); gCtx.stroke();
+            }
             gCtx.strokeStyle = '#ffffff';
-            gCtx.lineWidth = 6;
+            gCtx.lineWidth = 7;
             gCtx.strokeRect(goalX, goalY, goalW, goalH);
 
             let keeperOffset = 0;
+            let diveProgress = 0;
             if (gameState.ballState === 'READY') {
-                keeperOffset = Math.sin(Date.now() / 320) * (goalW * 0.22);
+                keeperOffset = Math.sin(Date.now() / 320) * (goalW * 0.18);
             } else {
-                const targetOff = gameState.keeperDir === 'left' ? -goalW * 0.32 : gameState.keeperDir === 'right' ? goalW * 0.32 : 0;
-                keeperOffset = targetOff * Math.min(1, gameState.shotProgress * 1.4);
+                const targetOff = gameState.keeperDir === 'left' ? -goalW * 0.34 : gameState.keeperDir === 'right' ? goalW * 0.34 : 0;
+                diveProgress = Math.min(1, gameState.shotProgress * 1.35);
+                keeperOffset = targetOff * diveProgress;
             }
 
-            const kx = w * 0.5 + keeperOffset;
-            const ky = goalY + goalH - 34;
-
-            gCtx.fillStyle = '#fb923c';
-            gCtx.beginPath();
-            gCtx.arc(kx, ky, 24, 0, Math.PI * 2);
-            gCtx.fill();
-            gCtx.lineWidth = 3;
-            gCtx.strokeStyle = '#9a3412';
-            gCtx.stroke();
-            gCtx.fillStyle = '#fde047';
-            gCtx.beginPath();
-            gCtx.arc(kx - 28, ky + 4, 10, 0, Math.PI * 2);
-            gCtx.arc(kx + 28, ky + 4, 10, 0, Math.PI * 2);
-            gCtx.fill();
-            gCtx.fillStyle = '#0f172a';
-            gCtx.beginPath();
-            gCtx.arc(kx - 8, ky - 5, 3.5, 0, Math.PI * 2);
-            gCtx.arc(kx + 8, ky - 5, 3.5, 0, Math.PI * 2);
-            gCtx.fill();
+            const kx = midX + rightW * 0.5 + keeperOffset;
+            const ky = goalY + goalH - 36 - Math.sin(diveProgress * Math.PI) * 26;
+            drawHumanGoalkeeper(gCtx, kx, ky, diveProgress, gameState.keeperDir);
 
             if (gameState.ballState === 'FLYING') {
                 gameState.shotProgress += 0.045;
                 const p = Math.min(1, gameState.shotProgress);
-                const targetX = w * 0.5 + (gameState.shotDir === 'left' ? -goalW * 0.34 : gameState.shotDir === 'right' ? goalW * 0.34 : 0);
-                const bx = w * 0.5 + (targetX - w * 0.5) * p;
-                const by = (h - 24) + ((goalY + goalH * 0.55) - (h - 24)) * p;
-                const br = 24 - 9 * p;
+                const startX = midX + rightW * 0.5;
+                const startY = h - 30;
+                const targetX = startX + (gameState.shotDir === 'left' ? -goalW * 0.36 : gameState.shotDir === 'right' ? goalW * 0.36 : 0);
+                const targetY = goalY + goalH * 0.55;
+                const bx = startX + (targetX - startX) * p;
+                const by = startY + (targetY - startY) * p - Math.sin(p * Math.PI) * 55;
+                const br = 26 - 11 * p;
                 drawSoccerBall(gCtx, bx, by, br);
 
                 if (p >= 1) {
@@ -1854,7 +2074,7 @@
                         gameState.outcomeText = '⚽ ¡GOOOL!';
                         gameState.outcomeColor = '#fde047';
                         playVictoryFanfare();
-                        try { confetti({ particleCount: 55, spread: 60, origin: { y: 0.75 } }); } catch (e) {}
+                        try { confetti({ particleCount: 55, spread: 60, origin: { x: 0.75, y: 0.6 } }); } catch (e) {}
                     } else {
                         gameState.score += 20;
                         gameState.outcomeText = '🧤 ¡ATAJADA!';
@@ -1877,22 +2097,177 @@
             }
 
             if (gameState.ballState === 'RESULT' && gameState.outcomeText) {
-                gCtx.font = 'bold 42px Fredoka';
+                gCtx.font = 'bold 40px Fredoka';
                 gCtx.textAlign = 'center';
                 gCtx.fillStyle = '#0f172a';
-                gCtx.fillText(gameState.outcomeText, w * 0.5 + 3, midY + (h - midY) * 0.5 + 3);
+                gCtx.fillText(gameState.outcomeText, midX + rightW * 0.5 + 3, h * 0.72 + 3);
                 gCtx.fillStyle = gameState.outcomeColor;
-                gCtx.fillText(gameState.outcomeText, w * 0.5, midY + (h - midY) * 0.5);
+                gCtx.fillText(gameState.outcomeText, midX + rightW * 0.5, h * 0.72);
             }
 
             gCtx.restore();
 
             gCtx.fillStyle = '#ffffff';
-            gCtx.fillRect(0, midY - 3, w, 6);
+            gCtx.fillRect(midX - 3, 0, 6, h);
         }
 
         // =========================
-        // PIXAR-STYLE CANVAS RENDERING
+        // GAME 5: SALTO AL ARO (BÁSQUET RA)
+        // =========================
+        function initBasketballGame() {
+            document.getElementById('arenaGameTitle').textContent = 'Salto al Aro (Básquet RA)';
+            document.getElementById('arenaInstruction').textContent = '¡Salta y toca el aro de perfil con tu mano!';
+            document.getElementById('arenaTimer').textContent = '150 cm | Fallos: 0/3';
+
+            gameState = {
+                score: 0,
+                hoopHeightCm: 150,
+                maxHeightReached: 150,
+                hoopNormY: 0.52,
+                missedJumps: 0,
+                touchedThisJump: false,
+                baseShoulderY: null,
+                isAirborne: false,
+                needStepBack: false,
+                simJumpAnim: 0,
+                flashMsg: '',
+                flashTimer: 0
+            };
+        }
+
+        function onBasketballTouchHoop() {
+            if (currentGame !== 'basketball' || gameState.phasePrep !== 'PLAYING') return;
+            gameState.touchedThisJump = true;
+            gameState.missedJumps = 0;
+            gameState.score += 60;
+            gameState.hoopHeightCm += 12;
+            gameState.maxHeightReached = Math.max(gameState.maxHeightReached, gameState.hoopHeightCm);
+            gameState.hoopNormY = Math.max(0.06, gameState.hoopNormY - 0.07);
+            gameState.flashMsg = `🏀 ¡TOCADO! ${gameState.hoopHeightCm} cm`;
+            gameState.flashTimer = 45;
+            playVictoryFanfare();
+            document.getElementById('arenaScore').textContent = gameState.score;
+            document.getElementById('arenaTimer').textContent = `${gameState.hoopHeightCm} cm | Fallos: 0/3`;
+
+            if (gameState.hoopNormY <= 0.14) {
+                gameState.needStepBack = true;
+                document.getElementById('arenaInstruction').textContent = '📷 ¡Aro muy alto! Aléjate de la cámara para que entre en plano';
+                speakKids((VOICE_STRINGS[currentLang] || VOICE_STRINGS.es).stepBackVoice);
+            }
+        }
+
+        function onBasketballMissJump() {
+            if (currentGame !== 'basketball' || gameState.phasePrep !== 'PLAYING') return;
+            gameState.missedJumps++;
+            gameState.flashMsg = `💨 Casi (${gameState.missedJumps}/3 fallos)`;
+            gameState.flashTimer = 40;
+            playTone('C3', '16n');
+            document.getElementById('arenaTimer').textContent = `${gameState.hoopHeightCm} cm | Fallos: ${gameState.missedJumps}/3`;
+
+            if (gameState.missedJumps >= 3) {
+                const stars = Math.max(1, Math.floor((gameState.maxHeightReached - 140) / 15));
+                finishGameWithScore(
+                    gameState.score,
+                    stars,
+                    `¡Altura máxima alcanzada: ${gameState.maxHeightReached} cm!`,
+                    '🏀 ¡Récord de Salto!'
+                );
+            }
+        }
+
+        function onBasketballStepBackConfirmed() {
+            if (currentGame !== 'basketball' || !gameState.needStepBack) return;
+            gameState.needStepBack = false;
+            gameState.hoopNormY = 0.28;
+            gameState.flashMsg = '✅ ¡Perfecto! ¡Sigue saltando!';
+            gameState.flashTimer = 40;
+            document.getElementById('arenaInstruction').textContent = '¡Salta y toca el aro de perfil con tu mano!';
+        }
+
+        function drawBasketballScene(w, h) {
+            if (isCameraRunning && !isSimMode && video.readyState >= 2) {
+                gCtx.save();
+                gCtx.translate(w, 0);
+                gCtx.scale(-1, 1);
+                gCtx.drawImage(video, 0, 0, w, h);
+                gCtx.restore();
+            } else {
+                const bg = gCtx.createLinearGradient(0, 0, 0, h);
+                bg.addColorStop(0, '#fde68a');
+                bg.addColorStop(0.75, '#fed7aa');
+                bg.addColorStop(1, '#d97706');
+                gCtx.fillStyle = bg;
+                gCtx.fillRect(0, 0, w, h);
+
+                if (gameState.simJumpAnim > 0) gameState.simJumpAnim = Math.max(0, gameState.simJumpAnim - 0.05);
+                const jumpOffset = Math.sin(gameState.simJumpAnim * Math.PI) * (h * 0.36);
+                gCtx.font = '76px Nunito';
+                gCtx.textAlign = 'center';
+                gCtx.fillText(profile.avatar, w * 0.38, h * 0.78 - jumpOffset);
+            }
+
+            const hoopX = w * 0.78;
+            const hoopY = Math.max(38, h * gameState.hoopNormY);
+
+            gCtx.fillStyle = '#475569';
+            gCtx.fillRect(hoopX + 54, hoopY - 60, 12, h - (hoopY - 60));
+            gCtx.fillStyle = '#ffffff';
+            gCtx.strokeStyle = '#0f172a';
+            gCtx.lineWidth = 4;
+            gCtx.fillRect(hoopX + 42, hoopY - 58, 16, 76);
+            gCtx.strokeRect(hoopX + 42, hoopY - 58, 16, 76);
+            gCtx.fillStyle = '#ef4444';
+            gCtx.fillRect(hoopX + 36, hoopY - 22, 6, 22);
+
+            gCtx.strokeStyle = '#ffffff';
+            gCtx.lineWidth = 2.5;
+            gCtx.beginPath();
+            gCtx.moveTo(hoopX - 38, hoopY + 4);
+            gCtx.lineTo(hoopX - 28, hoopY + 38);
+            gCtx.lineTo(hoopX + 26, hoopY + 38);
+            gCtx.lineTo(hoopX + 36, hoopY + 4);
+            gCtx.stroke();
+
+            gCtx.strokeStyle = '#ea580c';
+            gCtx.lineWidth = 8;
+            gCtx.lineCap = 'round';
+            gCtx.beginPath();
+            gCtx.moveTo(hoopX - 42, hoopY);
+            gCtx.lineTo(hoopX + 40, hoopY);
+            gCtx.stroke();
+
+            gCtx.fillStyle = 'rgba(15, 23, 42, 0.8)';
+            gCtx.beginPath();
+            gCtx.roundRect(hoopX - 48, hoopY - 36, 86, 24, 8);
+            gCtx.fill();
+            gCtx.fillStyle = '#fde047';
+            gCtx.font = 'bold 13px Nunito';
+            gCtx.textAlign = 'center';
+            gCtx.fillText(`${gameState.hoopHeightCm} cm`, hoopX - 5, hoopY - 19);
+
+            if (gameState.needStepBack) {
+                gCtx.fillStyle = 'rgba(225, 29, 72, 0.92)';
+                gCtx.beginPath();
+                gCtx.roundRect(w * 0.1, h * 0.16, w * 0.8, 64, 18);
+                gCtx.fill();
+                gCtx.fillStyle = '#ffffff';
+                gCtx.font = 'bold 17px Fredoka';
+                gCtx.textAlign = 'center';
+                gCtx.fillText('📷 ¡El aro quedó muy alto! Aléjate de la cámara para que entre en plano', w * 0.5, h * 0.16 + 38);
+            }
+
+            if (gameState.flashTimer > 0) {
+                gameState.flashTimer--;
+                gCtx.font = 'bold 34px Fredoka';
+                gCtx.textAlign = 'center';
+                gCtx.fillStyle = '#0f172a';
+                gCtx.fillText(gameState.flashMsg, w * 0.45 + 2, h * 0.35 + 2);
+                gCtx.fillStyle = '#fde047';
+                gCtx.fillText(gameState.flashMsg, w * 0.45, h * 0.35);
+            }
+        }
+
+        //         // PIXAR-STYLE CANVAS RENDERING
         // =========================
         function renderGameLoop() {
             if (!currentGame || document.getElementById('gameArena').classList.contains('hidden')) return;
@@ -1903,6 +2278,7 @@
             else if (currentGame === 'stars') drawStarsScene(w, h);
             else if (currentGame === 'rocket') drawRocketScene(w, h);
             else if (currentGame === 'penalty') drawPenaltyScene(w, h);
+            else if (currentGame === 'basketball') drawBasketballScene(w, h);
 
             gameLoopId = requestAnimationFrame(renderGameLoop);
         }
@@ -2223,6 +2599,19 @@
         document.getElementById('simKickLeftBtn').addEventListener('click', () => triggerPenaltyKick('left'));
         document.getElementById('simKickCenterBtn').addEventListener('click', () => triggerPenaltyKick('center'));
         document.getElementById('simKickRightBtn').addEventListener('click', () => triggerPenaltyKick('right'));
+        document.getElementById('simJumpHitBtn').addEventListener('click', () => {
+            gameState.simJumpAnim = 1;
+            onBasketballTouchHoop();
+        });
+        document.getElementById('simJumpMissBtn').addEventListener('click', () => {
+            gameState.simJumpAnim = 1;
+            onBasketballMissJump();
+        });
+        document.getElementById('simStepBackBtn').addEventListener('click', onBasketballStepBackConfirmed);
+        document.getElementById('langSelect').addEventListener('change', (e) => {
+            currentLang = e.target.value;
+            document.documentElement.lang = currentLang;
+        });
         document.getElementById('simLeftBtn').addEventListener('click', () => { playerNormX = Math.max(0.08, playerNormX - 0.1); });
         document.getElementById('simRightBtn').addEventListener('click', () => { playerNormX = Math.min(0.92, playerNormX + 0.1); });
 
@@ -2456,7 +2845,7 @@
                 currentGame = prevGame;
                 if (ready) {
                     poseHoldFrames++;
-                    if (poseHoldFrames >= 10) {
+                    if (poseHoldFrames >= 4) {
                         peerConn.send({ type: 'pose_ready' });
                         poseHoldFrames = 0;
                     }
@@ -2494,24 +2883,24 @@
 
             const ex = remoteTvState.targetExercise;
             if (ex === 'squat') {
-                const trip = kpMap.left_hip?.score > 0.25 && kpMap.left_knee?.score > 0.25 && kpMap.left_ankle?.score > 0.25
+                const trip = kpMap.left_hip?.score > 0.15 && kpMap.left_knee?.score > 0.15 && kpMap.left_ankle?.score > 0.15
                     ? [kpMap.left_hip, kpMap.left_knee, kpMap.left_ankle]
                     : [kpMap.right_hip, kpMap.right_knee, kpMap.right_ankle];
-                if (trip.every(p => p && p.score > 0.25)) {
+                if (trip.every(p => p && p.score > 0.15)) {
                     const ang = calculateAngle(...trip);
-                    if (ang <= 125 && stage === 'UP') stage = 'DOWN';
-                    else if (ang >= 155 && stage === 'DOWN') { stage = 'UP'; peerConn.send({ type: 'exercise_rep', exercise: 'squat' }); }
+                    if (ang <= 145 && stage === 'UP') stage = 'DOWN';
+                    else if (ang >= 158 && stage === 'DOWN') { stage = 'UP'; peerConn.send({ type: 'exercise_rep', exercise: 'squat' }); }
                 }
             } else if (ex === 'jumping_jack') {
                 const trip = [kpMap.left_hip, kpMap.left_shoulder, kpMap.left_wrist];
-                if (trip.every(p => p && p.score > 0.25)) {
+                if (trip.every(p => p && p.score > 0.15)) {
                     const ang = calculateAngle(...trip);
-                    if (ang >= 120 && stage === 'UP') stage = 'DOWN';
-                    else if (ang <= 55 && stage === 'DOWN') { stage = 'UP'; peerConn.send({ type: 'exercise_rep', exercise: 'jumping_jack' }); }
+                    if (ang >= 95 && stage === 'UP') stage = 'DOWN';
+                    else if (ang <= 70 && stage === 'DOWN') { stage = 'UP'; peerConn.send({ type: 'exercise_rep', exercise: 'jumping_jack' }); }
                 }
             } else if (ex === 'arms_up') {
                 const ls = kpMap.left_shoulder, lw = kpMap.left_wrist, rs = kpMap.right_shoulder, rw = kpMap.right_wrist;
-                if (ls?.score > 0.25 && lw?.score > 0.25 && rs?.score > 0.25 && rw?.score > 0.25) {
+                if (ls?.score > 0.15 && lw?.score > 0.15 && rs?.score > 0.15 && rw?.score > 0.15) {
                     if (lw.y < ls.y - 25 && rw.y < rs.y - 25 && stage === 'UP') stage = 'DOWN';
                     else if (lw.y > ls.y + 10 && rw.y > rs.y + 10 && stage === 'DOWN') { stage = 'UP'; peerConn.send({ type: 'exercise_rep', exercise: 'arms_up' }); }
                 }
